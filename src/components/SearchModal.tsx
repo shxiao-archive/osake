@@ -6,7 +6,7 @@ import { Check, Loader2, Plus, Search, Wine, X } from "lucide-react";
 import { useUserState } from "@/context/UserStateContext";
 import { useCatalog } from "@/context/CatalogContext";
 import { CATEGORY_META } from "@/lib/constants";
-import { evaluateCocktailMatch, getDefaultRecipe } from "@/lib/matching";
+import { evaluateCocktailMatch } from "@/lib/matching";
 import { ExternalSearchSection } from "@/components/ExternalSearchSection";
 import type { SearchResponse } from "@/app/api/search/route";
 import type { IngredientCategory } from "@/types/cocktail";
@@ -160,25 +160,21 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           </button>
         </div>
 
-        {/* Results */}
-        <div
-          ref={listRef}
-          id="search-listbox"
-          role="listbox"
-          aria-label="搜索结果"
-          className="max-h-[65vh] overflow-y-auto p-3"
-        >
+        {/* Results container (listbox only wraps selectable options; external section stays outside) */}
+        <div ref={listRef} className="max-h-[65vh] overflow-y-auto p-3">
           {options.length === 0 ? (
-            <div className="py-6 text-center text-sm text-secondary" role="status">
-              <p>{loading ? "搜索中…" : `站内未找到与「${query}」相关的鸡尾酒或原料`}</p>
-              {!loading && hasQuery && (
-                <div className="text-left">
-                  <ExternalSearchSection query={query} autoFetch compact />
-                </div>
-              )}
+            <div className="py-6 text-center text-sm text-secondary">
+              <p role="status">
+                {loading ? "搜索中…" : `站内未找到与「${query}」相关的鸡尾酒或原料`}
+              </p>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div
+              id="search-listbox"
+              role="listbox"
+              aria-label="搜索结果"
+              className="space-y-4"
+            >
               {nCocktails > 0 && (
                 <div role="group" aria-labelledby="search-group-c">
                   <div
@@ -189,7 +185,6 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                   </div>
                   <div className="space-y-1">
                     {results.cocktails.map((c, i) => {
-                      const def = getDefaultRecipe(c);
                       const match = hasBar ? evaluateCocktailMatch(c, bar) : null;
                       return (
                         <div
@@ -215,9 +210,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                                 {c.name}
                               </span>
                             </div>
-                            <div className="text-xs text-muted">
-                              {c.category} · ~{def.estimated_abv}% ABV
-                            </div>
+                            <div className="text-xs text-muted">{c.category}</div>
                           </div>
                           {match && match.missingCount === 0 && (
                             <span className="shrink-0 rounded-full bg-emerald/25 px-2 py-0.5 text-[11px] text-[#9FE0BE]">
@@ -287,11 +280,15 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                   </div>
                 </div>
               )}
-
-              {hasQuery && !loading && (
-                <ExternalSearchSection query={query} autoFetch={false} compact />
-              )}
             </div>
+          )}
+
+          {hasQuery && !loading && (
+            <ExternalSearchSection
+              query={query}
+              autoFetch={options.length === 0}
+              compact
+            />
           )}
         </div>
 

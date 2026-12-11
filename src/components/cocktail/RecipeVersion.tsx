@@ -58,7 +58,7 @@ export function CocktailActions() {
   const handleCopyRecipe = async () => {
     const lines = [
       `${cocktail.name_zh} (${cocktail.name}) — ${recipe.recipe_name}`,
-      `技法：${METHOD_LABELS[recipe.method]} | 酒杯：${GLASS_LABELS[recipe.glass]} | 估算 ABV：~${recipe.estimated_abv}%`,
+      `技法：${METHOD_LABELS[recipe.method]} | 酒杯：${GLASS_LABELS[recipe.glass]} | 冰块：${ICE_LABELS[recipe.ice]}`,
       "",
       "配料：",
       ...recipe.ingredients.map((ri) => {
@@ -128,10 +128,10 @@ export function MakeableBadge() {
 export function RecipeSpecs() {
   const { recipe } = useRecipeVersion();
   const cells = [
-    ["估算酒精度", `~${recipe.estimated_abv}% ABV`],
     ["制作技法", METHOD_LABELS[recipe.method]],
     ["推荐酒杯", GLASS_LABELS[recipe.glass]],
     ["冰块", ICE_LABELS[recipe.ice]],
+    ["装饰物", recipe.garnish_zh || "无"],
   ];
   return (
     <>

@@ -45,18 +45,17 @@ export function ExternalSearchSection({
   const [triggered, setTriggered] = useState(autoFetch);
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<ExternalCocktailResult[]>([]);
-  const [degraded, setDegraded] = useState(false);
+  const [errorKind, setErrorKind] = useState<"none" | "timeout" | "invalid">("none");
   const [fetchedFor, setFetchedFor] = useState("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
+  // Clear stale results immediately when query changes so old matches never flash.
   useEffect(() => {
     setTriggered(autoFetch);
     setExpandedId(null);
-    if (!autoFetch) {
-      setResults([]);
-      setFetchedFor("");
-      setDegraded(false);
-    }
+    setResults([]);
+    setFetchedFor("");
+    setErrorKind("none");
   }, [trimmed, autoFetch]);
 
   useEffect(() => {
@@ -73,16 +72,19 @@ export function ExternalSearchSection({
         if (res.ok) {
           const data = (await res.json()) as ExternalSearchResponse;
           setResults(data.results);
-          setDegraded(data.degraded);
+          setErrorKind(data.degraded ? "timeout" : "none");
           setFetchedFor(trimmed);
+        } else if (res.status === 400) {
+          setResults([]);
+          setErrorKind("invalid");
         } else {
           setResults([]);
-          setDegraded(true);
+          setErrorKind("timeout");
         }
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
           setResults([]);
-          setDegraded(true);
+          setErrorKind("timeout");
         }
       } finally {
         if (!controller.signal.aborted) setLoading(false);
@@ -97,10 +99,11 @@ export function ExternalSearchSection({
 
   if (trimmed.length < 2) return null;
 
-  const isChineseOnly = /[\u4e00-\u9fff]/.test(trimmed) && !/[a-zA-Z]/.test(trimmed);
+  const isChineseOnly = /[\u4e00-\u9fff]/.test(trimmed) && !/[a-zA-Z0-9]/.test(trimmed);
 
   return (
-    <div
+    <section
+      aria-label="在线扩展检索"
       className={`rounded-xl border border-subtle bg-canvas/60 ${
         compact ? "mt-3 p-3" : "mt-5 p-4 text-left"
       }`}
@@ -125,13 +128,14 @@ export function ExternalSearchSection({
         <div className="mt-2.5">
           {loading ? (
             <div className="flex items-center gap-2 py-3 text-xs text-muted">
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-amber" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-amber" aria-hidden />
               正在在线查询 TheCocktailDB…
             </div>
           ) : results.length > 0 ? (
             <div className="space-y-1.5">
               {results.map((item) => {
                 const isOpen = expandedId === item.id;
+                const panelId = `ext-recipe-${item.id}`;
                 return (
                   <div
                     key={item.id}
@@ -139,6 +143,8 @@ export function ExternalSearchSection({
                   >
                     <button
                       type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
                       onClick={() => setExpandedId(isOpen ? null : item.id)}
                       className="flex w-full cursor-pointer items-center gap-3 px-2.5 py-2 text-left transition-colors hover:bg-elevated"
                     >
@@ -166,14 +172,17 @@ export function ExternalSearchSection({
                         </div>
                       </div>
                       {isOpen ? (
-                        <ChevronUp className="h-4 w-4 shrink-0 text-muted" />
+                        <ChevronUp className="h-4 w-4 shrink-0 text-muted" aria-hidden />
                       ) : (
-                        <ChevronDown className="h-4 w-4 shrink-0 text-muted" />
+                        <ChevronDown className="h-4 w-4 shrink-0 text-muted" aria-hidden />
                       )}
                     </button>
 
                     {isOpen && (
-                      <div className="border-t border-subtle bg-canvas/70 px-3 py-2.5 text-xs">
+                      <div
+                        id={panelId}
+                        className="border-t border-subtle bg-canvas/70 px-3 py-2.5 text-xs"
+                      >
                         <div className="mb-2 flex flex-wrap gap-1.5">
                           {item.ingredients.map((ing, idx) => (
                             <span
@@ -196,9 +205,10 @@ export function ExternalSearchSection({
                             href={item.sourceUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            aria-label={`在新标签页查看 ${item.name} 原页`}
                             className="inline-flex items-center gap-1 text-amber hover:underline"
                           >
-                            查看原页 <ExternalLink className="h-3 w-3" />
+                            查看原页 <ExternalLink className="h-3 w-3" aria-hidden />
                           </a>
                         </div>
                       </div>
@@ -209,11 +219,13 @@ export function ExternalSearchSection({
             </div>
           ) : (
             <p className="py-1.5 text-xs text-muted">
-              {degraded
-                ? "TheCocktailDB 暂时响应超时，可直接通过下方权威酒谱站检索。"
-                : isChineseOnly
-                  ? "TheCocktailDB 仅支持英文酒名检索，建议输入英文名或直接点下方权威站查询。"
-                  : `TheCocktailDB 中未找到更多名为「${trimmed}」的未收录酒款。`}
+              {errorKind === "invalid"
+                ? "搜索词过长，请精简后再试。"
+                : errorKind === "timeout"
+                  ? "TheCocktailDB 暂时响应超时，可直接通过下方权威酒谱站检索。"
+                  : isChineseOnly
+                    ? "TheCocktailDB 仅支持英文酒名检索，建议输入英文名或直接点下方权威站查询。"
+                    : `TheCocktailDB 中未找到更多名为「${trimmed}」的未收录酒款。`}
             </p>
           )}
         </div>
@@ -228,13 +240,14 @@ export function ExternalSearchSection({
             href={site.buildUrl(trimmed)}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`在新标签页打开 ${site.name} 搜索「${trimmed}」`}
             className="inline-flex items-center gap-1 rounded-full border border-subtle bg-surface px-2.5 py-0.5 text-[11px] text-secondary transition-colors hover:border-accent-border hover:text-amber"
           >
             {site.name}
-            <ExternalLink className="h-2.5 w-2.5" />
+            <ExternalLink className="h-2.5 w-2.5" aria-hidden />
           </a>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

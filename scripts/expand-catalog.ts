@@ -503,7 +503,6 @@ const CURATED_EXPANSION: CuratedMeta[] = [
   { slug: "mezcal-margarita", name_zh: "梅斯卡尔玛格丽特", category: "Sour 家族", pillar: "现代经典", extraTags: ["现代经典", "烟熏酸酒"] },
   { slug: "coffee-negroni", name_zh: "咖啡内格罗尼", category: "Negroni 家族", pillar: "现代经典", extraTags: ["现代经典", "咖啡鸡尾酒"] },
   { slug: "coffee-enzoni", name_zh: "咖啡恩佐尼", category: "Negroni 家族", pillar: "现代经典", extraTags: ["现代经典", "咖啡鸡尾酒"] },
-  { slug: "8-amaro-sazerac", name_zh: "八味阿马罗萨泽拉克", category: "现代经典", pillar: "现代经典", extraTags: ["现代经典", "阿马罗控"] },
   { slug: "blinker", name_zh: "眨眼", category: "Sour 家族", pillar: "现代经典", extraTags: ["经典复兴", "莓果威士忌"] },
   { slug: "breakfast-margarita", name_zh: "早餐玛格丽特", category: "Sour 家族", pillar: "现代经典", extraTags: ["现代经典", "柑橘果香"] },
   { slug: "batanga", name_zh: "巴坦加", category: "Highball 家族", pillar: "现代经典", extraTags: ["墨西哥经典", "清爽长饮"] },
@@ -524,7 +523,6 @@ const CURATED_EXPANSION: CuratedMeta[] = [
   { slug: "the-st-germain-spritz", name_zh: "圣日耳曼接骨木花气泡", category: "Spritz 家族", pillar: "现代经典", extraTags: ["夏日清爽", "花香气泡"] },
   { slug: "morning-glory-fizz", name_zh: "牵牛花菲士", category: "Highball 家族", pillar: "现代经典", extraTags: ["经典复兴", "苏威菲士"] },
   { slug: "sin-cyn", name_zh: "辛辛", category: "Negroni 家族", pillar: "现代经典", extraTags: ["现代经典", "朝鲜蓟苦甜"] },
-  { slug: "tobacco-road", name_zh: "烟草之路", category: "现代经典", pillar: "现代经典", extraTags: ["现代经典", "烟熏草本"] },
   { slug: "kentucky-flyer", name_zh: "肯塔基飞行员", category: "Sour 家族", pillar: "现代经典", extraTags: ["现代经典", "波本酸酒"] },
 
   // === 2. Tiki & Tropical Rum (24) ===
@@ -546,8 +544,7 @@ const CURATED_EXPANSION: CuratedMeta[] = [
   { slug: "sea-legs", name_zh: "航海步", category: "Tiki 家族", pillar: "Tiki 家族", extraTags: ["现代提基", "泥煤烟熏"] },
   { slug: "pinky-gonzales", name_zh: "粉红冈萨雷斯", category: "Tiki 家族", pillar: "Tiki 家族", extraTags: ["现代提基", "龙舌兰迈泰"] },
   { slug: "ti-punch-highball", name_zh: "小潘趣高球", category: "Tiki 家族", pillar: "Tiki 家族", extraTags: ["农业朗姆", "夏日清爽"] },
-  { slug: "wray-and-ting", name_zh: "雷伊西柚汽水", category: "Tiki 家族", pillar: "Tiki 家族", extraTags: ["牙买加国民酒", "清爽长饮"] },
-  { slug: "pearl-diver", name_zh: "珍珠潜艇", category: "Tiki 家族", pillar: "Tiki 家族", extraTags: ["提基宗师秘方", "丝滑热带"] },
+  { slug: "pearl-diver", name_zh: "珍珠潜水员", category: "Tiki 家族", pillar: "Tiki 家族", extraTags: ["提基宗师秘方", "丝滑热带"] },
   { slug: "island-time", name_zh: "海岛时光", category: "Tiki 家族", pillar: "Tiki 家族", extraTags: ["现代提基", "苦甜热带"] },
   { slug: "calypso", name_zh: "卡吕普索", category: "Tiki 家族", pillar: "Tiki 家族", extraTags: ["热带果香", "朗姆特调"] },
   { slug: "absinthe-colada", name_zh: "苦艾椰林飘香", category: "Tiki 家族", pillar: "Tiki 家族", extraTags: ["现代提基", "茴香椰香"] },
@@ -559,7 +556,6 @@ const CURATED_EXPANSION: CuratedMeta[] = [
   { slug: "ume-paloma", name_zh: "梅酒帕洛玛", category: "日式特调", pillar: "日式特调", extraTags: ["日式经典", "梅酒特调"] },
   { slug: "japanese-cocktail", name_zh: "日本鸡尾酒", category: "日式特调", pillar: "日式特调", extraTags: ["百年经典", "坚果白兰地"] },
   { slug: "whisky-highball", name_zh: "日式威士忌高球", category: "日式特调", pillar: "日式特调", extraTags: ["日式经典", "清爽长饮"] },
-  { slug: "for-mezcalicus-sake", name_zh: "清酒梅斯卡尔", category: "日式特调", pillar: "日式特调", extraTags: ["日式融合", "清酒特调"] },
   { slug: "new-fashioned", name_zh: "清酒新古典", category: "日式特调", pillar: "日式特调", extraTags: ["日式融合", "低度餐前"] },
   { slug: "keystone-highball", name_zh: "茶韵高球", category: "日式特调", pillar: "日式特调", extraTags: ["茶酒特调", "清爽长饮"] },
   { slug: "amaro-highball", name_zh: "阿马罗高球", category: "Highball 家族", pillar: "日式特调", extraTags: ["日式高球变体", "苦甜清爽"] },

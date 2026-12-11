@@ -245,36 +245,6 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
         ))}
       </div>
 
-      {/* ABV Range */}
-      <div className="space-y-2">
-        <div className="font-medium text-secondary">估算酒精度（ABV）</div>
-        <div className="grid grid-cols-2 gap-1.5 [&>button:last-child:nth-child(odd)]:col-span-2">
-          {(
-            [
-              { id: "all", label: "不限" },
-              { id: "non-alcoholic", label: "无酒精 0%" },
-              { id: "low", label: "低度 <12%" },
-              { id: "medium", label: "中度 12–22%" },
-              { id: "high", label: "高度 >22%" },
-            ] as const
-          ).map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => setFilters((p) => ({ ...p, abvRange: opt.id }))}
-              aria-pressed={filters.abvRange === opt.id}
-              className={`rounded-lg border px-2 py-1.5 text-[11px] transition-colors ${
-                filters.abvRange === opt.id
-                  ? "border-amber bg-amber/20 font-medium text-amber"
-                  : "border-subtle bg-canvas/60 text-secondary hover:border-accent-border hover:text-primary"
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* Method */}
       <div className="space-y-2">
         <div className="font-medium text-secondary">制作技法</div>
@@ -453,8 +423,6 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
                 className="rounded-lg border border-subtle bg-canvas px-3 py-1.5 text-xs text-primary focus:border-accent-border focus:outline-none"
               >
                 <option value="recommended">默认精选排序</option>
-                <option value="abv-asc">酒精度：低 → 高</option>
-                <option value="abv-desc">酒精度：高 → 低</option>
                 <option value="name">中文名称排序</option>
               </select>
             </div>
@@ -479,7 +447,10 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
               </button>
               {filters.query.trim().length >= 2 && (
                 <div className="w-full max-w-xl">
-                  <ExternalSearchSection query={filters.query} autoFetch />
+                  <ExternalSearchSection
+                    query={filters.query}
+                    autoFetch={activeFilterCount <= 1}
+                  />
                 </div>
               )}
             </div>

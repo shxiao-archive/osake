@@ -8,7 +8,7 @@
     ],
     "category": "Manhattan 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合干邑、甜味美思与廊酒调制而成的 经典精调 酒款，成品酒精度约 28% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合干邑、甜味美思与廊酒调制而成的 经典精调 酒款。",
     "history_zh": "法国区（Vieux Carré）由 Walter Bergeron 于 1938 年前后创作，后被国际调酒师协会（IBA）收录为官方鸡尾酒。它归属「Manhattan 家族」，采用搅拌技法完成，风味以草本植物、香料辛香、橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal",
@@ -103,7 +103,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨青柠汁、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Highball 家族 酒款，成品酒精度约 9% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨青柠汁、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Highball 家族 酒款。",
     "history_zh": "拉莫斯金菲士（Ramos Fizz）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -224,7 +224,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合干邑、白橙皮利口酒与现榨黄柠檬汁调制而成的 Sour 家族 酒款，成品酒精度约 25.7% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合干邑、白橙皮利口酒与现榨黄柠檬汁调制而成的 Sour 家族 酒款。",
     "history_zh": "床笫之间（Between the Sheets）最早可追溯至 1929 年前后，后被国际调酒师协会（IBA）收录为官方鸡尾酒。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -311,7 +311,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "old-tom-gin",
-    "description_zh": "以老汤姆金酒为骨架，融合黑樱桃利口酒、现榨黄柠檬汁与橙味苦精调制而成的 Sour 家族 酒款，成品酒精度约 26.3% ABV。",
+    "description_zh": "以老汤姆金酒为骨架，融合黑樱桃利口酒、现榨黄柠檬汁与橙味苦精调制而成的 Sour 家族 酒款。",
     "history_zh": "赌场（Casino）由 Jacob Didier 于 1909 年前后创作，后被国际调酒师协会（IBA）收录为官方鸡尾酒。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -399,7 +399,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与苏打水调制而成的 Highball 家族 酒款，成品酒精度约 17.9% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与苏打水调制而成的 Highball 家族 酒款。",
     "history_zh": "金菲士（Gin Fizz）由 Jerry Thomas 于 1876 年前后创作，后被国际调酒师协会（IBA）收录为官方鸡尾酒。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -487,7 +487,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合菠萝汁、黑樱桃利口酒与红石榴糖浆调制而成的 Sour 家族 酒款，成品酒精度约 15.6% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合菠萝汁、黑樱桃利口酒与红石榴糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "玛丽毕克馥（Mary Pickford）由 Fred Kaufman 于 1920 年前后创作，后被国际调酒师协会（IBA）收录为官方鸡尾酒。它归属「Sour 家族」，采用摇和技法完成，风味以热带果香、果干浆果、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "tropical",
@@ -573,7 +573,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "whiskey",
-    "description_zh": "以威士忌为骨架，融合简易糖浆（1:1）、现榨黄柠檬汁与蛋白调制而成的 Sour 家族 酒款，成品酒精度约 16.9% ABV。",
+    "description_zh": "以威士忌为骨架，融合简易糖浆（1:1）、现榨黄柠檬汁与蛋白调制而成的 Sour 家族 酒款。",
     "history_zh": "纽约酸（New York Sour）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -668,7 +668,7 @@
     ],
     "category": "Martini 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合干味美思、黑樱桃利口酒与苦艾烈酒调制而成的 经典精调 酒款，成品酒精度约 27.4% ABV。",
+    "description_zh": "以金酒为骨架，融合干味美思、黑樱桃利口酒与苦艾烈酒调制而成的 经典精调 酒款。",
     "history_zh": "燕尾服（Tuxedo）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Martini 家族」，采用搅拌技法完成，风味以柑橘、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -763,7 +763,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合白朗姆酒、法勒南香料糖浆酒与黑樱桃利口酒调制而成的 Sour 家族 酒款，成品酒精度约 16.9% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合白朗姆酒、法勒南香料糖浆酒与黑樱桃利口酒调制而成的 Sour 家族 酒款。",
     "history_zh": "非法特调（Illegal）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、烟熏泥煤为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -873,7 +873,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合喜宁樱桃利口酒、君度橙酒与廊酒调制而成的 Tiki 家族 酒款，成品酒精度约 8.2% ABV。",
+    "description_zh": "以金酒为骨架，融合喜宁樱桃利口酒、君度橙酒与廊酒调制而成的 Tiki 家族 酒款。",
     "history_zh": "新加坡司令（Singapore Sling）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Tiki 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -993,7 +993,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "aged-rum",
-    "description_zh": "以陈年朗姆酒为骨架，融合加利亚诺香草利口酒、现榨青柠汁与普罗塞克起泡酒调制而成的 Tiki 家族 酒款，成品酒精度约 15.7% ABV。",
+    "description_zh": "以陈年朗姆酒为骨架，融合加利亚诺香草利口酒、现榨青柠汁与普罗塞克起泡酒调制而成的 Tiki 家族 酒款。",
     "history_zh": "梭鱼（Barracuda）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Tiki 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -1090,7 +1090,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合现榨青柠汁、蜂蜜糖浆与纯净水调制而成的 Sour 家族 酒款，成品酒精度约 15.2% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合现榨青柠汁、蜂蜜糖浆与纯净水调制而成的 Sour 家族 酒款。",
     "history_zh": "甘蔗蜜朗姆（Canchànchara）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用直调技法完成，风味以柑橘、酸爽、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -1175,7 +1175,7 @@
     ],
     "category": "Spritz 家族",
     "base_spirit_id": "cognac",
-    "description_zh": "以干邑为骨架，融合干邑、安格仕芳香苦精与柑曼怡橙酒调制而成的 Spritz 家族 酒款，成品酒精度约 15.4% ABV。",
+    "description_zh": "以干邑为骨架，融合干邑、安格仕芳香苦精与柑曼怡橙酒调制而成的 Spritz 家族 酒款。",
     "history_zh": "香槟鸡尾酒（Champagne Cocktail）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Spritz 家族」，采用直调技法完成，风味以气泡清爽、香料辛香、橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -1269,7 +1269,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "galliano",
-    "description_zh": "以加利亚诺香草利口酒为骨架，融合白橙皮利口酒、现榨橙汁与淡奶油调制而成的 Sour 家族 酒款，成品酒精度约 18.4% ABV。",
+    "description_zh": "以加利亚诺香草利口酒为骨架，融合白橙皮利口酒、现榨橙汁与淡奶油调制而成的 Sour 家族 酒款。",
     "history_zh": "金色梦想（Golden Dream）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -1353,7 +1353,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为骨架，融合现榨西柚汁、黑樱桃利口酒与现榨青柠汁调制而成的 Sour 家族 酒款，成品酒精度约 17.4% ABV。",
+    "description_zh": "以黑朗姆酒为骨架，融合现榨西柚汁、黑樱桃利口酒与现榨青柠汁调制而成的 Sour 家族 酒款。",
     "history_zh": "海明威特调（Hemingway Special）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -1440,7 +1440,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "irish-whiskey",
-    "description_zh": "以爱尔兰威士忌为骨架，融合黑咖啡、淡奶油与白砂糖调制而成的 经典精调 酒款，成品酒精度约 7.9% ABV。",
+    "description_zh": "以爱尔兰威士忌为骨架，融合黑咖啡、淡奶油与白砂糖调制而成的 经典精调 酒款。",
     "history_zh": "爱尔兰咖啡（Irish Coffee）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「经典精调」，采用直调技法完成，风味以咖啡烘焙、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "coffee",
@@ -1524,7 +1524,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与苏打水调制而成的 Highball 家族 酒款，成品酒精度约 11.4% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与苏打水调制而成的 Highball 家族 酒款。",
     "history_zh": "约翰柯林斯（John Collins）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -1613,7 +1613,7 @@
     ],
     "category": "Martini 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合甜味美思、黑樱桃利口酒与橙味苦精调制而成的 经典精调 酒款，成品酒精度约 23.2% ABV。",
+    "description_zh": "以金酒为骨架，融合甜味美思、黑樱桃利口酒与橙味苦精调制而成的 经典精调 酒款。",
     "history_zh": "马丁内斯（Martinez）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Martini 家族」，采用搅拌技法完成，风味以柑橘、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -1699,7 +1699,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨橙汁、苦艾烈酒与红石榴糖浆调制而成的 Sour 家族 酒款，成品酒精度约 16.5% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨橙汁、苦艾烈酒与红石榴糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "猴腺（Monkey Gland）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、草本植物、果干浆果为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -1785,7 +1785,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合黄夏翠丝、阿佩罗与现榨青柠汁调制而成的 Sour 家族 酒款，成品酒精度约 18.4% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合黄夏翠丝、阿佩罗与现榨青柠汁调制而成的 Sour 家族 酒款。",
     "history_zh": "赤裸与著名（Naked and Famous）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -1872,7 +1872,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "pisco",
-    "description_zh": "以皮斯科白兰地为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与蛋白调制而成的 Sour 家族 酒款，成品酒精度约 17.1% ABV。",
+    "description_zh": "以皮斯科白兰地为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与蛋白调制而成的 Sour 家族 酒款。",
     "history_zh": "皮斯科酸（Pisco Sour）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -1960,7 +1960,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与新鲜薄荷叶调制而成的 Sour 家族 酒款，成品酒精度约 19.3% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与新鲜薄荷叶调制而成的 Sour 家族 酒款。",
     "history_zh": "南区（Southside）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -2046,7 +2046,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合圣日耳曼接骨木花利口酒、现榨青柠汁与蜂蜜糖浆调制而成的 Sour 家族 酒款，成品酒精度约 20% ABV。",
+    "description_zh": "以伏特加为骨架，融合圣日耳曼接骨木花利口酒、现榨青柠汁与蜂蜜糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "辛辣五十（Spicy Fifty）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、花香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -2141,7 +2141,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "cognac",
-    "description_zh": "以干邑为骨架，融合金酒、现榨青柠汁与安格仕芳香苦精调制而成的 Tiki 家族 酒款，成品酒精度约 25.4% ABV。",
+    "description_zh": "以干邑为骨架，融合金酒、现榨青柠汁与安格仕芳香苦精调制而成的 Tiki 家族 酒款。",
     "history_zh": "苦命混蛋（Suffering Bastard）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Tiki 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -2238,7 +2238,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合白橙皮利口酒、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 24.1% ABV。",
+    "description_zh": "以金酒为骨架，融合白橙皮利口酒、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "白色佳人（White Lady）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -2326,7 +2326,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合加利亚诺香草利口酒、白橙皮利口酒与现榨青柠汁调制而成的 Sour 家族 酒款，成品酒精度约 25.5% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合加利亚诺香草利口酒、白橙皮利口酒与现榨青柠汁调制而成的 Sour 家族 酒款。",
     "history_zh": "黄鸟（Yellow Bird）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -2412,7 +2412,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合咖啡利口酒调制而成的 经典精调 酒款，成品酒精度约 27.2% ABV。",
+    "description_zh": "以伏特加为骨架，融合咖啡利口酒调制而成的 经典精调 酒款。",
     "history_zh": "黑色俄罗斯（Black Russian）由 Gustave Tops 于 1949 年前后创作，后被国际调酒师协会（IBA）收录为官方鸡尾酒。它归属「经典精调」，采用搅拌技法完成，风味以咖啡烘焙、烈酒主导、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "coffee",
@@ -2483,7 +2483,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "cognac",
-    "description_zh": "以干邑为骨架，融合杏仁利口酒调制而成的 经典精调 酒款，成品酒精度约 30.2% ABV。",
+    "description_zh": "以干邑为骨架，融合杏仁利口酒调制而成的 经典精调 酒款。",
     "history_zh": "法国贩毒网（French Connection）最早可追溯至 1976 年前后，后被国际调酒师协会（IBA）收录为官方鸡尾酒。它归属「经典精调」，采用直调技法完成，风味以坚果杏仁、橡木焦糖、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "nutty",
@@ -2553,7 +2553,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "creme-de-cacao-white",
-    "description_zh": "以白可可利口酒为骨架，融合薄荷利口酒与淡奶油调制而成的 Sour 家族 酒款，成品酒精度约 11.8% ABV。",
+    "description_zh": "以白可可利口酒为骨架，融合薄荷利口酒与淡奶油调制而成的 Sour 家族 酒款。",
     "history_zh": "绿色蚱蜢（Grasshopper）由 Philip Guichet 于 1918 年前后创作，后被国际调酒师协会（IBA）收录为官方鸡尾酒。它归属「Sour 家族」，采用摇和技法完成，风味以绵密顺滑、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "creamy",
@@ -2631,7 +2631,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合杏子白兰地与苹果白兰地调制而成的 Sour 家族 酒款，成品酒精度约 31.4% ABV。",
+    "description_zh": "以金酒为骨架，融合杏子白兰地与苹果白兰地调制而成的 Sour 家族 酒款。",
     "history_zh": "天使之颜（Angel Face）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以草本植物、橡木焦糖、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal",
@@ -2710,7 +2710,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "cachaca",
-    "description_zh": "以卡莎萨甘蔗酒为骨架，融合新鲜青柠与白砂糖调制而成的 经典精调 酒款，成品酒精度约 26.7% ABV。",
+    "description_zh": "以卡莎萨甘蔗酒为骨架，融合新鲜青柠与白砂糖调制而成的 经典精调 酒款。",
     "history_zh": "凯匹林纳（Caipirinha）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「经典精调」，采用直调技法完成，风味以柑橘、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -2787,7 +2787,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合香博树莓利口酒与菠萝汁调制而成的 Sour 家族 酒款，成品酒精度约 21.4% ABV。",
+    "description_zh": "以伏特加为骨架，融合香博树莓利口酒与菠萝汁调制而成的 Sour 家族 酒款。",
     "history_zh": "法式马天尼（French Martini）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以热带果香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "tropical"
@@ -2864,7 +2864,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合甜味美思与菲奈特布兰卡苦酒调制而成的 经典精调 酒款，成品酒精度约 23.5% ABV。",
+    "description_zh": "以金酒为骨架，融合甜味美思与菲奈特布兰卡苦酒调制而成的 经典精调 酒款。",
     "history_zh": "汉基潘基（Hanky Panky）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「经典精调」，采用搅拌技法完成，风味以苦甜、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -2942,7 +2942,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合白橙皮利口酒与现榨黄柠檬汁调制而成的 Sour 家族 酒款，成品酒精度约 24.1% ABV。",
+    "description_zh": "以伏特加为骨架，融合白橙皮利口酒与现榨黄柠檬汁调制而成的 Sour 家族 酒款。",
     "history_zh": "柠檬糖马天尼（Lemon Drop Martini）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -3019,7 +3019,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合杏子白兰地与现榨橙汁调制而成的 Sour 家族 酒款，成品酒精度约 24.1% ABV。",
+    "description_zh": "以金酒为骨架，融合杏子白兰地与现榨橙汁调制而成的 Sour 家族 酒款。",
     "history_zh": "天堂（Paradise）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、草本植物、橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -3097,7 +3097,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "jamaican-rum",
-    "description_zh": "以牙买加朗姆酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与安格仕芳香苦精调制而成的 Tiki 家族 酒款，成品酒精度约 18.5% ABV。",
+    "description_zh": "以牙买加朗姆酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与安格仕芳香苦精调制而成的 Tiki 家族 酒款。",
     "history_zh": "种植园主潘趣（Planter’s Punch）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Tiki 家族」，采用直调技法完成，风味以柑橘、酸爽、热带果香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -3183,7 +3183,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "brandy",
-    "description_zh": "以白兰地为骨架，融合红葡萄酒与全蛋调制而成的 Sour 家族 酒款，成品酒精度约 14.3% ABV。",
+    "description_zh": "以白兰地为骨架，融合红葡萄酒与全蛋调制而成的 Sour 家族 酒款。",
     "history_zh": "波特翻转（Porto Flip）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "oaky"
@@ -3259,7 +3259,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合蔓越莓汁与现榨西柚汁调制而成的 Highball 家族 酒款，成品酒精度约 7.5% ABV。",
+    "description_zh": "以伏特加为骨架，融合蔓越莓汁与现榨西柚汁调制而成的 Highball 家族 酒款。",
     "history_zh": "海风（Sea Breeze）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Highball 家族」，采用直调技法完成，风味以柑橘、果干浆果为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -3336,7 +3336,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合桃子利口酒、现榨橙汁与蔓越莓汁调制而成的 Highball 家族 酒款，成品酒精度约 12.7% ABV。",
+    "description_zh": "以伏特加为骨架，融合桃子利口酒、现榨橙汁与蔓越莓汁调制而成的 Highball 家族 酒款。",
     "history_zh": "性感海滩（Sex on the Beach）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Highball 家族」，采用直调技法完成，风味以柑橘、果干浆果、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -3420,7 +3420,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为骨架，融合现榨橙汁与红石榴糖浆调制而成的 Highball 家族 酒款，成品酒精度约 10.7% ABV。",
+    "description_zh": "以银标龙舌兰为骨架，融合现榨橙汁与红石榴糖浆调制而成的 Highball 家族 酒款。",
     "history_zh": "龙舌兰日出（Tequila Sunrise）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Highball 家族」，采用直调技法完成，风味以柑橘、果干浆果、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -3498,7 +3498,7 @@
     ],
     "category": "现代经典",
     "base_spirit_id": "irish-whiskey",
-    "description_zh": "以爱尔兰威士忌为骨架，融合甜味美思、绿夏翠丝与安格仕芳香苦精调制而成的 Modern Classics 酒款，成品酒精度约 28.3% ABV。",
+    "description_zh": "以爱尔兰威士忌为骨架，融合甜味美思、绿夏翠丝与安格仕芳香苦精调制而成的 Modern Classics 酒款。",
     "history_zh": "蒂珀雷里（Tipperary）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「现代经典」，采用搅拌技法完成，风味以草本植物、香料辛香、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal",
@@ -3584,7 +3584,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为骨架，融合现榨青柠汁与龙舌兰糖浆调制而成的 Sour 家族 酒款，成品酒精度约 17.9% ABV。",
+    "description_zh": "以银标龙舌兰为骨架，融合现榨青柠汁与龙舌兰糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "汤米玛格丽特（Tommy’s Margarita）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -3663,7 +3663,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合杏仁糖浆、现榨黄柠檬汁与黑麦威士忌调制而成的 Sour 家族 酒款，成品酒精度约 18.8% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合杏仁糖浆、现榨黄柠檬汁与黑麦威士忌调制而成的 Sour 家族 酒款。",
     "history_zh": "特立尼达酸（Trinidad Sour）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、坚果杏仁为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -3749,7 +3749,7 @@
     ],
     "category": "Martini 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合伏特加与丽叶白开胃酒调制而成的 Sour 家族 酒款，成品酒精度约 29.4% ABV。",
+    "description_zh": "以金酒为骨架，融合伏特加与丽叶白开胃酒调制而成的 Sour 家族 酒款。",
     "history_zh": "维斯珀（Vesper）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Martini 家族」，采用摇和技法完成，风味以草本植物、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal",
@@ -3827,7 +3827,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为骨架，融合现榨青柠汁、新鲜薄荷叶与简易糖浆（1:1）调制而成的 Highball 家族 酒款，成品酒精度约 12.8% ABV。",
+    "description_zh": "以黑朗姆酒为骨架，融合现榨青柠汁、新鲜薄荷叶与简易糖浆（1:1）调制而成的 Highball 家族 酒款。",
     "history_zh": "老古巴（Old Cuban）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -3931,7 +3931,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "jamaican-rum",
-    "description_zh": "以牙买加朗姆酒为骨架，融合陈年朗姆酒、德梅拉拉朗姆酒与现榨青柠汁调制而成的 Tiki 家族 酒款，成品酒精度约 21.1% ABV。",
+    "description_zh": "以牙买加朗姆酒为骨架，融合陈年朗姆酒、德梅拉拉朗姆酒与现榨青柠汁调制而成的 Tiki 家族 酒款。",
     "history_zh": "僵尸（Zombie）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Tiki 家族」，采用搅打技法完成，风味以柑橘、酸爽、热带果香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -4057,7 +4057,7 @@
     ],
     "category": "Spritz 家族",
     "base_spirit_id": "prosecco",
-    "description_zh": "以普罗塞克起泡酒为骨架，融合白桃果泥调制而成的 Spritz 家族 酒款，成品酒精度约 6% ABV。",
+    "description_zh": "以普罗塞克起泡酒为骨架，融合白桃果泥调制而成的 Spritz 家族 酒款。",
     "history_zh": "贝利尼（Bellini）由 Giuseppe Cipriani 于 1945 年前后创作，后被国际调酒师协会（IBA）收录为官方鸡尾酒。它归属「Spritz 家族」，采用搅拌技法完成，风味以气泡清爽、花香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -4129,7 +4129,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "cognac",
-    "description_zh": "以干邑为骨架，融合黑可可利口酒与淡奶油调制而成的 Sour 家族 酒款，成品酒精度约 17% ABV。",
+    "description_zh": "以干邑为骨架，融合黑可可利口酒与淡奶油调制而成的 Sour 家族 酒款。",
     "history_zh": "亚历山大（Alexander）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以绵密顺滑、橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "creamy",
@@ -4206,7 +4206,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "fernet-branca",
-    "description_zh": "以菲奈特布兰卡苦酒为骨架，融合可乐调制而成的 Highball 家族 酒款，成品酒精度约 10.2% ABV。",
+    "description_zh": "以菲奈特布兰卡苦酒为骨架，融合可乐调制而成的 Highball 家族 酒款。",
     "history_zh": "费尔南迪托（Fernandito）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Highball 家族」，采用直调技法完成，风味以气泡清爽、苦甜、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -4279,7 +4279,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "cognac",
-    "description_zh": "以干邑为骨架，融合姜汁啤酒与安格仕芳香苦精调制而成的 Highball 家族 酒款，成品酒精度约 9.1% ABV。",
+    "description_zh": "以干邑为骨架，融合姜汁啤酒与安格仕芳香苦精调制而成的 Highball 家族 酒款。",
     "history_zh": "马颈（Horse’s Neck）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Highball 家族」，采用直调技法完成，风味以气泡清爽、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -4360,7 +4360,7 @@
     ],
     "category": "Spritz 家族",
     "base_spirit_id": "white-wine",
-    "description_zh": "以白葡萄酒为骨架，融合黑加仑利口酒调制而成的 Spritz 家族 酒款，成品酒精度约 12.4% ABV。",
+    "description_zh": "以白葡萄酒为骨架，融合黑加仑利口酒调制而成的 Spritz 家族 酒款。",
     "history_zh": "基尔（Kir）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Spritz 家族」，采用直调技法完成，风味以果干浆果为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "dried-fruit"
@@ -4427,7 +4427,7 @@
     ],
     "category": "Spritz 家族",
     "base_spirit_id": "prosecco",
-    "description_zh": "以普罗塞克起泡酒为骨架，融合普罗塞克起泡酒调制而成的 Spritz 家族 酒款，成品酒精度约 5.5% ABV。",
+    "description_zh": "以普罗塞克起泡酒为骨架，融合普罗塞克起泡酒调制而成的 Spritz 家族 酒款。",
     "history_zh": "含羞草（Mimosa）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Spritz 家族」，采用直调技法完成，风味以气泡清爽、柑橘、花香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -4499,7 +4499,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "cognac",
-    "description_zh": "以干邑为骨架，融合薄荷利口酒调制而成的 经典精调 酒款，成品酒精度约 28% ABV。",
+    "description_zh": "以干邑为骨架，融合薄荷利口酒调制而成的 经典精调 酒款。",
     "history_zh": "毒刺（Stinger）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「经典精调」，采用搅拌技法完成，风味以橡木焦糖、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "oaky",
@@ -4569,7 +4569,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "brandy",
-    "description_zh": "以白兰地为骨架，融合黑樱桃利口酒、橙皮库拉索与现榨黄柠檬汁调制而成的 Sour 家族 酒款，成品酒精度约 23.7% ABV。",
+    "description_zh": "以白兰地为骨架，融合黑樱桃利口酒、橙皮库拉索与现榨黄柠檬汁调制而成的 Sour 家族 酒款。",
     "history_zh": "白兰地克鲁斯塔（Brandy Crusta）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用搅拌技法完成，风味以柑橘、酸爽、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -4671,7 +4671,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "scotch-whisky",
-    "description_zh": "以苏格兰威士忌为骨架，融合杜林标蜂蜜利口酒调制而成的 经典精调 酒款，成品酒精度约 35.6% ABV。",
+    "description_zh": "以苏格兰威士忌为骨架，融合杜林标蜂蜜利口酒调制而成的 经典精调 酒款。",
     "history_zh": "生锈钉（Rusty Nail）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「经典精调」，采用直调技法完成，风味以橡木焦糖、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "oaky",
@@ -4740,7 +4740,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合银标龙舌兰、白朗姆酒与金酒调制而成的 Highball 家族 酒款，成品酒精度约 21.3% ABV。",
+    "description_zh": "以伏特加为骨架，融合银标龙舌兰、白朗姆酒与金酒调制而成的 Highball 家族 酒款。",
     "history_zh": "长岛冰茶（Long Island Ice Tea）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Highball 家族」，采用直调技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -4859,7 +4859,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合现榨黄柠檬汁、黑加仑利口酒与简易糖浆（1:1）调制而成的 Highball 家族 酒款，成品酒精度约 14.4% ABV。",
+    "description_zh": "以伏特加为骨架，融合现榨黄柠檬汁、黑加仑利口酒与简易糖浆（1:1）调制而成的 Highball 家族 酒款。",
     "history_zh": "俄式春日潘趣（Russian Spring Punch）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -4955,7 +4955,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "grappa",
-    "description_zh": "以格拉帕为骨架，融合现榨黄柠檬汁、蜂蜜糖浆与洋甘菊利口酒调制而成的 Sour 家族 酒款，成品酒精度约 18.1% ABV。",
+    "description_zh": "以格拉帕为骨架，融合现榨黄柠檬汁、蜂蜜糖浆与洋甘菊利口酒调制而成的 Sour 家族 酒款。",
     "history_zh": "威尼托（VE.N.TO）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -5041,7 +5041,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合伏特加、菠萝汁与蓝橙利口酒调制而成的 Tiki 家族 酒款，成品酒精度约 8% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合伏特加、菠萝汁与蓝橙利口酒调制而成的 Tiki 家族 酒款。",
     "history_zh": "蓝色夏威夷（Blue Hawaii）最早可追溯至 1957 年前后。它归属「Tiki 家族」，采用搅打技法完成，风味以柑橘、酸爽、热带果香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -5152,7 +5152,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合白可可利口酒、丽叶白开胃酒与现榨黄柠檬汁调制而成的 Sour 家族 酒款，成品酒精度约 20.5% ABV。",
+    "description_zh": "以金酒为骨架，融合白可可利口酒、丽叶白开胃酒与现榨黄柠檬汁调制而成的 Sour 家族 酒款。",
     "history_zh": "二十世纪（20th Century）是国际调酒师协会（IBA）收录的官方鸡尾酒之一。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -5237,7 +5237,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合甜味美思、绿夏翠丝与橙味苦精调制而成的 经典精调 酒款，成品酒精度约 29.5% ABV。",
+    "description_zh": "以金酒为骨架，融合甜味美思、绿夏翠丝与橙味苦精调制而成的 经典精调 酒款。",
     "history_zh": "珠宝（Bijou）由 Harry Johnson 于 1890 年前后创作。它归属「经典精调」，采用搅拌技法完成，风味以柑橘、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -5323,7 +5323,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合现榨黄柠檬汁、现榨橙汁与红石榴糖浆调制而成的 Sour 家族 酒款，成品酒精度约 22.8% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合现榨黄柠檬汁、现榨橙汁与红石榴糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "第八区（Ward Eight）最早可追溯至 1898 年前后。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -5409,7 +5409,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与新鲜黄瓜调制而成的 Sour 家族 酒款，成品酒精度约 16.7% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与新鲜黄瓜调制而成的 Sour 家族 酒款。",
     "history_zh": "东区（Eastside）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -5503,7 +5503,7 @@
     ],
     "category": "Manhattan 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合甜味美思、廊酒与苦艾烈酒调制而成的 经典精调 酒款，成品酒精度约 30.9% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合甜味美思、廊酒与苦艾烈酒调制而成的 经典精调 酒款。",
     "history_zh": "路易斯安那（La Louisiane）是在国际酒吧圈流传的鸡尾酒配方。它归属「Manhattan 家族」，采用搅拌技法完成，风味以草本植物、香料辛香、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal",
@@ -5596,7 +5596,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合苹果白兰地、红石榴糖浆与现榨黄柠檬汁调制而成的 Sour 家族 酒款，成品酒精度约 19.3% ABV。",
+    "description_zh": "以金酒为骨架，融合苹果白兰地、红石榴糖浆与现榨黄柠檬汁调制而成的 Sour 家族 酒款。",
     "history_zh": "粉红佳人（Pink Lady）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -5690,7 +5690,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合干味美思、现榨黄柠檬汁与红石榴糖浆调制而成的 Sour 家族 酒款，成品酒精度约 25.8% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合干味美思、现榨黄柠檬汁与红石榴糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "藐法者（Scofflaw）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -5784,7 +5784,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为骨架，融合现榨青柠汁、简易糖浆（1:1）与现榨西柚汁调制而成的 Sour 家族 酒款，成品酒精度约 13.9% ABV。",
+    "description_zh": "以银标龙舌兰为骨架，融合现榨青柠汁、简易糖浆（1:1）与现榨西柚汁调制而成的 Sour 家族 酒款。",
     "history_zh": "午睡（Siesta）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -5879,7 +5879,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "jamaican-rum",
-    "description_zh": "以牙买加朗姆酒为骨架，融合高度朗姆酒、菠萝汁与现榨黄柠檬汁调制而成的 Tiki 家族 酒款，成品酒精度约 10.4% ABV。",
+    "description_zh": "以牙买加朗姆酒为骨架，融合高度朗姆酒、菠萝汁与现榨黄柠檬汁调制而成的 Tiki 家族 酒款。",
     "history_zh": "巴哈马妈妈（Bahama Mama）最早可追溯至 1963 年前后。它归属「Tiki 家族」，采用摇和技法完成，风味以柑橘、酸爽、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -5998,7 +5998,7 @@
     ],
     "category": "Manhattan 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合阿维纳阿马罗、安格仕芳香苦精与橙味苦精调制而成的 经典精调 酒款，成品酒精度约 33% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合阿维纳阿马罗、安格仕芳香苦精与橙味苦精调制而成的 经典精调 酒款。",
     "history_zh": "黑曼哈顿（Black Manhattan）由 George Black 于 1923 年前后创作。它归属「Manhattan 家族」，采用搅拌技法完成，风味以柑橘、苦甜、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -6085,7 +6085,7 @@
     ],
     "category": "Martini 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合干味美思与橄榄盐水调制而成的 经典精调 酒款，成品酒精度约 23.5% ABV。",
+    "description_zh": "以金酒为骨架，融合干味美思与橄榄盐水调制而成的 经典精调 酒款。",
     "history_zh": "脏马天尼（Dirty Martini）由 G. F. Steele 于 1930 年前后创作。它归属「Martini 家族」，采用搅拌技法完成，风味以草本植物、干爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal",
@@ -6161,7 +6161,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合现榨西柚汁、蜂蜜糖浆与现榨黄柠檬汁调制而成的 Sour 家族 酒款，成品酒精度约 16.3% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合现榨西柚汁、蜂蜜糖浆与现榨黄柠檬汁调制而成的 Sour 家族 酒款。",
     "history_zh": "布朗德比（Brown Derby）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -6247,7 +6247,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为骨架，融合君度橙酒、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 18.8% ABV。",
+    "description_zh": "以黑朗姆酒为骨架，融合君度橙酒、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "缆车（Cable Car）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -6333,7 +6333,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合阿佩罗、黑樱桃利口酒与现榨青柠汁调制而成的 Sour 家族 酒款，成品酒精度约 17.6% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合阿佩罗、黑樱桃利口酒与现榨青柠汁调制而成的 Sour 家族 酒款。",
     "history_zh": "钟声（Division Bell）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -6419,7 +6419,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合金巴利、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Negroni 家族 酒款，成品酒精度约 15.7% ABV。",
+    "description_zh": "以金酒为骨架，融合金巴利、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Negroni 家族 酒款。",
     "history_zh": "恩佐尼（Enzoni）是在国际酒吧圈流传的鸡尾酒配方。它归属「Negroni 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -6513,7 +6513,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合绿夏翠丝、黑樱桃利口酒与现榨黄柠檬汁调制而成的 Sour 家族 酒款，成品酒精度约 26.1% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合绿夏翠丝、黑樱桃利口酒与现榨黄柠檬汁调制而成的 Sour 家族 酒款。",
     "history_zh": "终极之语（Final Ward）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -6599,7 +6599,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合新鲜罗勒叶、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 16.7% ABV。",
+    "description_zh": "以金酒为骨架，融合新鲜罗勒叶、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "罗勒金酒粉碎（Gin Basil Smash）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -6686,7 +6686,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、君度橙酒与金巴利调制而成的 Sour 家族 酒款，成品酒精度约 21.7% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、君度橙酒与金巴利调制而成的 Sour 家族 酒款。",
     "history_zh": "茉莉花（Jasmine）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -6772,7 +6772,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合金巴利、君度橙酒与干味美思调制而成的 Negroni 家族 酒款，成品酒精度约 26.6% ABV。",
+    "description_zh": "以金酒为骨架，融合金巴利、君度橙酒与干味美思调制而成的 Negroni 家族 酒款。",
     "history_zh": "吕西安高丹（Lucien Gaudin）是在国际酒吧圈流传的鸡尾酒配方。它归属「Negroni 家族」，采用搅拌技法完成，风味以柑橘、苦甜、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -6859,7 +6859,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为骨架，融合菠萝汁、现榨橙汁与甜椰浆调制而成的 Tiki 家族 酒款，成品酒精度约 7.8% ABV。",
+    "description_zh": "以黑朗姆酒为骨架，融合菠萝汁、现榨橙汁与甜椰浆调制而成的 Tiki 家族 酒款。",
     "history_zh": "止痛药（Painkiller）是在国际酒吧圈流传的鸡尾酒配方。它归属「Tiki 家族」，采用摇和技法完成，风味以柑橘、绵密顺滑、热带果香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -6946,7 +6946,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合君度橙酒、现榨青柠汁与安格仕芳香苦精调制而成的 Sour 家族 酒款，成品酒精度约 26.7% ABV。",
+    "description_zh": "以金酒为骨架，融合君度橙酒、现榨青柠汁与安格仕芳香苦精调制而成的 Sour 家族 酒款。",
     "history_zh": "勃固俱乐部（Pegu Club）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -7040,7 +7040,7 @@
     ],
     "category": "Manhattan 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合甜味美思、喜宁樱桃利口酒与苦艾烈酒调制而成的 经典精调 酒款，成品酒精度约 29.6% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合甜味美思、喜宁樱桃利口酒与苦艾烈酒调制而成的 经典精调 酒款。",
     "history_zh": "铭记缅因号（Remember the Maine）是在国际酒吧圈流传的鸡尾酒配方。它归属「Manhattan 家族」，采用搅拌技法完成，风味以草本植物、香料辛香、果干浆果为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal",
@@ -7126,7 +7126,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、百香果糖浆与杏仁糖浆调制而成的 Sour 家族 酒款，成品酒精度约 17.5% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、百香果糖浆与杏仁糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "土星（Saturn）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -7220,7 +7220,7 @@
     ],
     "category": "Spritz 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合君度橙酒、安格仕芳香苦精与裴肖氏苦精调制而成的 Spritz 家族 酒款，成品酒精度约 19.3% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合君度橙酒、安格仕芳香苦精与裴肖氏苦精调制而成的 Spritz 家族 酒款。",
     "history_zh": "西尔巴赫（Seelbach）是在国际酒吧圈流传的鸡尾酒配方。它归属「Spritz 家族」，采用搅拌技法完成，风味以气泡清爽、柑橘、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -7315,7 +7315,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "whiskey",
-    "description_zh": "以威士忌为骨架，融合简易糖浆（1:1）、橙味苦精与新鲜薄荷叶调制而成的 Sour 家族 酒款，成品酒精度约 27.1% ABV。",
+    "description_zh": "以威士忌为骨架，融合简易糖浆（1:1）、橙味苦精与新鲜薄荷叶调制而成的 Sour 家族 酒款。",
     "history_zh": "威士忌粉碎（Whiskey Smash）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、薄荷清凉为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -7401,7 +7401,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "aged-rum",
-    "description_zh": "以陈年朗姆酒为骨架，融合牙买加朗姆酒、德梅拉拉朗姆酒与蜂蜜糖浆调制而成的 Sour 家族 酒款，成品酒精度约 10.5% ABV。",
+    "description_zh": "以陈年朗姆酒为骨架，融合牙买加朗姆酒、德梅拉拉朗姆酒与蜂蜜糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "海军格罗格（Navy Grog）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用搅打技法完成，风味以柑橘、酸爽、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -7435,7 +7435,7 @@
           "倒入预冰古典杯中，以经典柑橘或草本装饰。"
         ],
         "glass": "rocks",
-        "ice": "cubes",
+        "ice": "crushed",
         "garnish_zh": "经典柑橘或草本装饰",
         "estimated_abv": 10.5,
         "ingredients": [
@@ -7494,14 +7494,6 @@
             "unit_raw": "dash",
             "is_optional": false,
             "note_zh": null
-          },
-          {
-            "ingredient_id": "crushed-ice",
-            "amount_ml": 90,
-            "amount_raw": 3,
-            "unit_raw": "oz",
-            "is_optional": false,
-            "note_zh": null
           }
         ],
         "verification_status": "verified"
@@ -7519,7 +7511,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "rhum-agricole",
-    "description_zh": "以农业朗姆酒为骨架，融合陈年朗姆酒、干橙皮利口酒与法勒南香料糖浆酒调制而成的 Tiki 家族 酒款，成品酒精度约 20.3% ABV。",
+    "description_zh": "以农业朗姆酒为骨架，融合陈年朗姆酒、干橙皮利口酒与法勒南香料糖浆酒调制而成的 Tiki 家族 酒款。",
     "history_zh": "三点一横（Three Dots and a Dash）是在国际酒吧圈流传的鸡尾酒配方。它归属「Tiki 家族」，采用摇和技法完成，风味以柑橘、酸爽、热带果香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -7637,7 +7629,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "sherry",
-    "description_zh": "以雪莉酒为骨架，融合甜味美思与橙味苦精调制而成的 经典精调 酒款，成品酒精度约 14% ABV。",
+    "description_zh": "以雪莉酒为骨架，融合甜味美思与橙味苦精调制而成的 经典精调 酒款。",
     "history_zh": "阿多尼斯（Adonis）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用搅拌技法完成，风味以柑橘、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -7715,7 +7707,7 @@
     ],
     "category": "Martini 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合黄夏翠丝与橙味苦精调制而成的 经典精调 酒款，成品酒精度约 32.6% ABV。",
+    "description_zh": "以金酒为骨架，融合黄夏翠丝与橙味苦精调制而成的 经典精调 酒款。",
     "history_zh": "阿拉斯加（Alaska）是在国际酒吧圈流传的鸡尾酒配方。它归属「Martini 家族」，采用搅拌技法完成，风味以柑橘、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -7794,7 +7786,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "scotch-whisky",
-    "description_zh": "以苏格兰威士忌为骨架，融合喜宁樱桃利口酒、甜味美思与现榨橙汁调制而成的 Sour 家族 酒款，成品酒精度约 15.1% ABV。",
+    "description_zh": "以苏格兰威士忌为骨架，融合喜宁樱桃利口酒、甜味美思与现榨橙汁调制而成的 Sour 家族 酒款。",
     "history_zh": "血与沙（Blood and Sand）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、草本植物、橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -7880,7 +7872,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "absinthe",
-    "description_zh": "以苦艾烈酒为骨架，融合廊酒与苦艾烈酒调制而成的 经典精调 酒款，成品酒精度约 21.6% ABV。",
+    "description_zh": "以苦艾烈酒为骨架，融合廊酒与苦艾烈酒调制而成的 经典精调 酒款。",
     "history_zh": "菊花鸡尾酒（Chrysanthemum）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用搅拌技法完成，风味以草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal"
@@ -7955,7 +7947,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合干味美思、橙皮库拉索与红石榴糖浆调制而成的 经典精调 酒款，成品酒精度约 24% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合干味美思、橙皮库拉索与红石榴糖浆调制而成的 经典精调 酒款。",
     "history_zh": "总统先生（El Presidente）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用搅拌技法完成，风味以柑橘、草本植物、果干浆果为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -8041,7 +8033,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨青柠汁、柑橘罗勒糖浆与苏打水调制而成的 Highball 家族 酒款，成品酒精度约 17.9% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨青柠汁、柑橘罗勒糖浆与苏打水调制而成的 Highball 家族 酒款。",
     "history_zh": "金酒瑞奇（Gin Rickey）由调酒师 Andra Johnson 创作。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -8128,7 +8120,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合现榨橙汁与加利亚诺香草利口酒调制而成的 Highball 家族 酒款，成品酒精度约 14.4% ABV。",
+    "description_zh": "以伏特加为骨架，融合现榨橙汁与加利亚诺香草利口酒调制而成的 Highball 家族 酒款。",
     "history_zh": "哈维撞墙（Harvey Wallbanger）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用直调技法完成，风味以柑橘、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -8203,7 +8195,7 @@
     ],
     "category": "Spritz 家族",
     "base_spirit_id": "prosecco",
-    "description_zh": "以普罗塞克起泡酒为骨架，融合圣日耳曼接骨木花利口酒与苏打水调制而成的 Spritz 家族 酒款，成品酒精度约 10.8% ABV。",
+    "description_zh": "以普罗塞克起泡酒为骨架，融合圣日耳曼接骨木花利口酒与苏打水调制而成的 Spritz 家族 酒款。",
     "history_zh": "雨果橙光（Hugo Spritz）是在国际酒吧圈流传的鸡尾酒配方。它归属「Spritz 家族」，采用直调技法完成，风味以气泡清爽、花香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -8281,7 +8273,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "apple-brandy",
-    "description_zh": "以苹果白兰地为骨架，融合红石榴糖浆与现榨黄柠檬汁调制而成的 Sour 家族 酒款，成品酒精度约 17.9% ABV。",
+    "description_zh": "以苹果白兰地为骨架，融合红石榴糖浆与现榨黄柠檬汁调制而成的 Sour 家族 酒款。",
     "history_zh": "杰克玫瑰（Jack Rose）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -8359,7 +8351,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合金巴利、甜味美思与安格仕可可苦精调制而成的 经典精调 酒款，成品酒精度约 26.8% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合金巴利、甜味美思与安格仕可可苦精调制而成的 经典精调 酒款。",
     "history_zh": "左手（Left Hand）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用搅拌技法完成，风味以苦甜、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -8446,7 +8438,7 @@
     ],
     "category": "Manhattan 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合奇娜朝鲜蓟苦酒与甜味美思调制而成的 经典精调 酒款，成品酒精度约 28.2% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合奇娜朝鲜蓟苦酒与甜味美思调制而成的 经典精调 酒款。",
     "history_zh": "小意大利（Little Italy）是在国际酒吧圈流传的鸡尾酒配方。它归属「Manhattan 家族」，采用搅拌技法完成，风味以苦甜、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -8526,7 +8518,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为骨架，融合现榨青柠汁、红石榴糖浆与安格仕芳香苦精调制而成的 Sour 家族 酒款，成品酒精度约 18.7% ABV。",
+    "description_zh": "以银标龙舌兰为骨架，融合现榨青柠汁、红石榴糖浆与安格仕芳香苦精调制而成的 Sour 家族 酒款。",
     "history_zh": "墨西哥行刑队（Mexican Firing Squad）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -8612,7 +8604,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "sweet-vermouth",
-    "description_zh": "以甜味美思为骨架，融合金巴利与普罗塞克起泡酒调制而成的 Negroni 家族 酒款，成品酒精度约 15.4% ABV。",
+    "description_zh": "以甜味美思为骨架，融合金巴利与普罗塞克起泡酒调制而成的 Negroni 家族 酒款。",
     "history_zh": "误打误撞内格罗尼（Negroni Sbagliato）是在国际酒吧圈流传的鸡尾酒配方。它归属「Negroni 家族」，采用直调技法完成，风味以气泡清爽、苦甜、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -8692,7 +8684,7 @@
     ],
     "category": "Old Fashioned 家族",
     "base_spirit_id": "tequila-reposado",
-    "description_zh": "以微陈龙舌兰为骨架，融合梅斯卡尔、龙舌兰糖浆与墨西哥可可香料苦精调制而成的 Old Fashioned 家族 酒款，成品酒精度约 30% ABV。",
+    "description_zh": "以微陈龙舌兰为骨架，融合梅斯卡尔、龙舌兰糖浆与墨西哥可可香料苦精调制而成的 Old Fashioned 家族 酒款。",
     "history_zh": "瓦哈卡古典（Oaxaca Old Fashioned）是在国际酒吧圈流传的鸡尾酒配方。它归属「Old Fashioned 家族」，采用搅拌技法完成，风味以烟熏泥煤、香料辛香、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "smoky",
@@ -8778,7 +8770,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合干味美思与金巴利调制而成的 Negroni 家族 酒款，成品酒精度约 26.1% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合干味美思与金巴利调制而成的 Negroni 家族 酒款。",
     "history_zh": "老伙计（Old Pal）是在国际酒吧圈流传的鸡尾酒配方。它归属「Negroni 家族」，采用搅拌技法完成，风味以苦甜、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -8858,7 +8850,7 @@
     ],
     "category": "Manhattan 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合黑樱桃利口酒与甜味美思调制而成的 经典精调 酒款，成品酒精度约 31.6% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合黑樱桃利口酒与甜味美思调制而成的 经典精调 酒款。",
     "history_zh": "红钩（Red Hook）是在国际酒吧圈流传的鸡尾酒配方。它归属「Manhattan 家族」，采用搅拌技法完成，风味以草本植物、香料辛香、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal",
@@ -8937,7 +8929,7 @@
     ],
     "category": "Manhattan 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合咖啡利口酒与橙味苦精调制而成的 经典精调 酒款，成品酒精度约 32.6% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合咖啡利口酒与橙味苦精调制而成的 经典精调 酒款。",
     "history_zh": "左轮手枪（Revolver）是在国际酒吧圈流传的鸡尾酒配方。它归属「Manhattan 家族」，采用搅拌技法完成，风味以柑橘、咖啡烘焙、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -9016,7 +9008,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "rhum-agricole",
-    "description_zh": "以农业朗姆酒为骨架，融合简易糖浆（1:1）与新鲜青柠调制而成的 经典精调 酒款，成品酒精度约 38.1% ABV。",
+    "description_zh": "以农业朗姆酒为骨架，融合简易糖浆（1:1）与新鲜青柠调制而成的 经典精调 酒款。",
     "history_zh": "提潘趣（Ti’ Punch）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用直调技法完成，风味以柑橘、烈酒主导、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -9094,7 +9086,7 @@
     ],
     "category": "Manhattan 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合菲奈特布兰卡苦酒、简易糖浆（1:1）与安格仕芳香苦精调制而成的 经典精调 酒款，成品酒精度约 33.4% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合菲奈特布兰卡苦酒、简易糖浆（1:1）与安格仕芳香苦精调制而成的 经典精调 酒款。",
     "history_zh": "多伦多（Toronto）是在国际酒吧圈流传的鸡尾酒配方。它归属「Manhattan 家族」，采用搅拌技法完成，风味以苦甜、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -9181,7 +9173,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合苏滋龙胆草苦酒与丽叶白开胃酒调制而成的 Negroni 家族 酒款，成品酒精度约 19.6% ABV。",
+    "description_zh": "以金酒为骨架，融合苏滋龙胆草苦酒与丽叶白开胃酒调制而成的 Negroni 家族 酒款。",
     "history_zh": "白色内格罗尼（White Negroni）是在国际酒吧圈流传的鸡尾酒配方。它归属「Negroni 家族」，采用搅拌技法完成，风味以苦甜、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -9258,7 +9250,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合姜汁啤酒、现榨青柠汁与百香果糖浆调制而成的 Highball 家族 酒款，成品酒精度约 12.7% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合姜汁啤酒、现榨青柠汁与百香果糖浆调制而成的 Highball 家族 酒款。",
     "history_zh": "梅斯卡尔骡子（Mezcal Mule）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用直调技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -9360,7 +9352,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合蜂蜜糖浆、现榨青柠汁与新鲜薄荷叶调制而成的 Tiki 家族 酒款，成品酒精度约 11.4% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合蜂蜜糖浆、现榨青柠汁与新鲜薄荷叶调制而成的 Tiki 家族 酒款。",
     "history_zh": "传教士的陨落（Missionary’s Downfall）是在国际酒吧圈流传的鸡尾酒配方。它归属「Tiki 家族」，采用搅打技法完成，风味以柑橘、酸爽、薄荷清凉为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -9462,7 +9454,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与新鲜薄荷叶调制而成的 Tiki 家族 酒款，成品酒精度约 19.7% ABV。",
+    "description_zh": "以黑朗姆酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与新鲜薄荷叶调制而成的 Tiki 家族 酒款。",
     "history_zh": "女王公园碎冰（Queens Park Swizzle）是在国际酒吧圈流传的鸡尾酒配方。它归属「Tiki 家族」，采用直调技法完成，风味以柑橘、酸爽、薄荷清凉为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -9563,7 +9555,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "coffee-liqueur",
-    "description_zh": "以咖啡利口酒为骨架，融合百利甜酒与柑曼怡橙酒调制而成的 经典精调 酒款，成品酒精度约 22.8% ABV。",
+    "description_zh": "以咖啡利口酒为骨架，融合百利甜酒与柑曼怡橙酒调制而成的 经典精调 酒款。",
     "history_zh": "B-52 轰炸机（B-52）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用直调技法完成，风味以咖啡烘焙、绵密顺滑、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "coffee",
@@ -9639,7 +9631,7 @@
     ],
     "category": "Martini 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合干味美思调制而成的 经典精调 酒款，成品酒精度约 27.5% ABV。",
+    "description_zh": "以金酒为骨架，融合干味美思调制而成的 经典精调 酒款。",
     "history_zh": "吉布森（Gibson）是在国际酒吧圈流传的鸡尾酒配方。它归属「Martini 家族」，采用搅拌技法完成，风味以草本植物、烈酒主导、干爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal",
@@ -9709,7 +9701,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为骨架，融合百香果糖浆与现榨黄柠檬汁调制而成的 Tiki 家族 酒款，成品酒精度约 15.7% ABV。",
+    "description_zh": "以黑朗姆酒为骨架，融合百香果糖浆与现榨黄柠檬汁调制而成的 Tiki 家族 酒款。",
     "history_zh": "飓风（Hurricane）是在国际酒吧圈流传的鸡尾酒配方。它归属「Tiki 家族」，采用摇和技法完成，风味以柑橘、酸爽、橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -9789,7 +9781,7 @@
     ],
     "category": "Old Fashioned 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为骨架，融合简易糖浆（1:1）与安格仕芳香苦精调制而成的 Old Fashioned 家族 酒款，成品酒精度约 30% ABV。",
+    "description_zh": "以黑朗姆酒为骨架，融合简易糖浆（1:1）与安格仕芳香苦精调制而成的 Old Fashioned 家族 酒款。",
     "history_zh": "朗姆古典（Rum Old Fashioned）是在国际酒吧圈流传的鸡尾酒配方。它归属「Old Fashioned 家族」，采用搅拌技法完成，风味以香料辛香、橡木焦糖、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "spiced",
@@ -9868,7 +9860,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合现榨橙汁调制而成的 Highball 家族 酒款，成品酒精度约 14.2% ABV。",
+    "description_zh": "以伏特加为骨架，融合现榨橙汁调制而成的 Highball 家族 酒款。",
     "history_zh": "螺丝刀（Screwdriver）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用直调技法完成，风味以柑橘、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -9935,7 +9927,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "scotch-whisky",
-    "description_zh": "以苏格兰威士忌为骨架，融合杏仁利口酒调制而成的 经典精调 酒款，成品酒精度约 30.2% ABV。",
+    "description_zh": "以苏格兰威士忌为骨架，融合杏仁利口酒调制而成的 经典精调 酒款。",
     "history_zh": "教父（Godfather）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用搅拌技法完成，风味以坚果杏仁、橡木焦糖、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "nutty",
@@ -10005,7 +9997,7 @@
     ],
     "category": "Old Fashioned 家族",
     "base_spirit_id": "tequila-reposado",
-    "description_zh": "以微陈龙舌兰为骨架，融合龙舌兰糖浆与安格仕芳香苦精调制而成的 Old Fashioned 家族 酒款，成品酒精度约 26.4% ABV。",
+    "description_zh": "以微陈龙舌兰为骨架，融合龙舌兰糖浆与安格仕芳香苦精调制而成的 Old Fashioned 家族 酒款。",
     "history_zh": "龙舌兰古典（Tequila Old Fashioned）是在国际酒吧圈流传的鸡尾酒配方。它归属「Old Fashioned 家族」，采用搅拌技法完成，风味以香料辛香、烈酒主导、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "spiced",
@@ -10083,7 +10075,7 @@
     ],
     "category": "Spritz 家族",
     "base_spirit_id": "campari",
-    "description_zh": "以金巴利为骨架，融合现榨橙汁与普罗塞克起泡酒调制而成的 Spritz 家族 酒款，成品酒精度约 6.1% ABV。",
+    "description_zh": "以金巴利为骨架，融合现榨橙汁与普罗塞克起泡酒调制而成的 Spritz 家族 酒款。",
     "history_zh": "加里波第橙光（Garibaldi Spritz）是在国际酒吧圈流传的鸡尾酒配方。它归属「Spritz 家族」，采用搅拌技法完成，风味以气泡清爽、柑橘、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -10165,7 +10157,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "campari",
-    "description_zh": "以金巴利为骨架，融合现榨橙汁调制而成的 Highball 家族 酒款，成品酒精度约 6.1% ABV。",
+    "description_zh": "以金巴利为骨架，融合现榨橙汁调制而成的 Highball 家族 酒款。",
     "history_zh": "但丁的加里波第（Dante’s Garibaldi）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用直调技法完成，风味以柑橘、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -10234,7 +10226,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为骨架，融合现榨黄柠檬汁、姜汁糖浆与苏滋龙胆草苦酒调制而成的 Sour 家族 酒款，成品酒精度约 16.6% ABV。",
+    "description_zh": "以银标龙舌兰为骨架，融合现榨黄柠檬汁、姜汁糖浆与苏滋龙胆草苦酒调制而成的 Sour 家族 酒款。",
     "history_zh": "绽放五号（Bloom No. 5）由调酒师 Shelby Abell 创作。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -10328,7 +10320,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与苏打水调制而成的 Highball 家族 酒款，成品酒精度约 13.9% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与苏打水调制而成的 Highball 家族 酒款。",
     "history_zh": "电流菲士（Electric Current Fizz）由调酒师 Michael Madrusan 创作。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -10423,7 +10415,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合绿夏翠丝、菠萝汁与现榨青柠汁调制而成的 Highball 家族 酒款，成品酒精度约 17.3% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合绿夏翠丝、菠萝汁与现榨青柠汁调制而成的 Highball 家族 酒款。",
     "history_zh": "糖蜜能量平衡（Molasses Energy Balances）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -10517,7 +10509,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合现榨青柠汁、现榨橙汁与蜂蜜糖浆调制而成的 Sour 家族 酒款，成品酒精度约 16.2% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合现榨青柠汁、现榨橙汁与蜂蜜糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "圣路易斯酸酒（San Luis Sour）由调酒师 Steve The Bartender 创作。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、烟熏泥煤为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -10611,7 +10603,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、绿夏翠丝与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 21.1% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、绿夏翠丝与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "西班牙修士（Spanish Monk）最早可追溯至 1951 年前后。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -10705,7 +10697,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合白砂糖、波本威士忌与干邑调制而成的 经典精调 酒款，成品酒精度约 9.8% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合白砂糖、波本威士忌与干邑调制而成的 经典精调 酒款。",
     "history_zh": "蛋酒（Eggnog）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用直调技法完成，风味以绵密顺滑、橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "creamy",
@@ -10820,7 +10812,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "jamaican-rum",
-    "description_zh": "以牙买加朗姆酒为骨架，融合陈年朗姆酒、苹果白兰地与红石榴糖浆调制而成的 Tiki 家族 酒款，成品酒精度约 18.2% ABV。",
+    "description_zh": "以牙买加朗姆酒为骨架，融合陈年朗姆酒、苹果白兰地与红石榴糖浆调制而成的 Tiki 家族 酒款。",
     "history_zh": "僵尸末日（Zombie Apocalypse）是在国际酒吧圈流传的鸡尾酒配方。它归属「Tiki 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -10978,7 +10970,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为骨架，融合阿佩罗、黑朗姆酒与苦艾烈酒调制而成的 Tiki 家族 酒款，成品酒精度约 12.8% ABV。",
+    "description_zh": "以黑朗姆酒为骨架，融合阿佩罗、黑朗姆酒与苦艾烈酒调制而成的 Tiki 家族 酒款。",
     "history_zh": "僵尸橙光（Zombie Spritz）是在国际酒吧圈流传的鸡尾酒配方。它归属「Tiki 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -11128,7 +11120,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "cask-proof-whiskey",
-    "description_zh": "以桶强威士忌为骨架，融合桶强威士忌、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 19.1% ABV。",
+    "description_zh": "以桶强威士忌为骨架，融合桶强威士忌、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "杏仁酸酒（摩根塔勒版）（Amaretto Sour (Jeffrey Morgenthaler)）由 Jeffrey Morgenthaler 于 2012 年前后创作。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -11222,7 +11214,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合干味美思、紫罗兰利口酒与橙味苦精调制而成的 经典精调 酒款，成品酒精度约 26.9% ABV。",
+    "description_zh": "以金酒为骨架，融合干味美思、紫罗兰利口酒与橙味苦精调制而成的 经典精调 酒款。",
     "history_zh": "砒霜与旧蕾丝（Arsenic and Old Lace）由 Crosby Gaige 于 1941 年前后创作。它归属「经典精调」，采用搅拌技法完成，风味以柑橘、苦甜、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -11309,7 +11301,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合现榨黄柠檬汁、黑加仑利口酒与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 20.2% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合现榨黄柠檬汁、黑加仑利口酒与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "波本新生（Bourbon Renewal）由 Jeffrey Morgenthaler 于 2001 年前后创作。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -11403,7 +11395,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合现榨橙汁、简易糖浆（1:1）与现榨黄柠檬汁调制而成的 Highball 家族 酒款，成品酒精度约 16.6% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合现榨橙汁、简易糖浆（1:1）与现榨黄柠檬汁调制而成的 Highball 家族 酒款。",
     "history_zh": "波本石头酸酒（Bourbon Stone Sour）由 Vincent Sardi 于 1988 年前后创作。它归属「Highball 家族」，采用摇和技法完成，风味以柑橘、酸爽、橡木焦糖为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -11489,7 +11481,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为骨架，融合咖啡利口酒、橙皮库拉索与简易糖浆（1:1）调制而成的 Highball 家族 酒款，成品酒精度约 21.7% ABV。",
+    "description_zh": "以黑朗姆酒为骨架，融合咖啡利口酒、橙皮库拉索与简易糖浆（1:1）调制而成的 Highball 家族 酒款。",
     "history_zh": "咖啡考布勒（Coffee Cobbler）由 Steve The Bartender 于 2023 年前后创作。它归属「Highball 家族」，采用直调技法完成，风味以柑橘、酸爽、咖啡烘焙为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -11582,7 +11574,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "cognac",
-    "description_zh": "以干邑为骨架，融合干邑、简易糖浆（1:1）与全蛋调制而成的 Sour 家族 酒款，成品酒精度约 20% ABV。",
+    "description_zh": "以干邑为骨架，融合干邑、简易糖浆（1:1）与全蛋调制而成的 Sour 家族 酒款。",
     "history_zh": "咖啡鸡尾酒（Coffee Cocktail）最早可追溯至 1887 年前后。它归属「Sour 家族」，采用摇和技法完成，风味以橡木焦糖、果干浆果、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "oaky",
@@ -11667,7 +11659,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "overproof-rum",
-    "description_zh": "以高度朗姆酒为骨架，融合现榨青柠汁、绿夏翠丝与法勒南香料糖浆酒调制而成的 Sour 家族 酒款，成品酒精度约 24.6% ABV。",
+    "description_zh": "以高度朗姆酒为骨架，融合现榨青柠汁、绿夏翠丝与法勒南香料糖浆酒调制而成的 Sour 家族 酒款。",
     "history_zh": "核能代基里（Nuclear Daiquiri）最早可追溯至 2005 年前后。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -11753,7 +11745,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合新鲜薄荷叶、圣日耳曼接骨木花利口酒与现榨青柠汁调制而成的 Highball 家族 酒款，成品酒精度约 21.7% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合新鲜薄荷叶、圣日耳曼接骨木花利口酒与现榨青柠汁调制而成的 Highball 家族 酒款。",
     "history_zh": "巴黎莫吉托（Parisien Mojito）由 Simon Difford 于 2006 年前后创作。它归属「Highball 家族」，采用直调技法完成，风味以柑橘、酸爽、薄荷清凉为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -11838,7 +11830,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "vanilla-vodka",
-    "description_zh": "以香草伏特加为骨架，融合百香果利口酒、简易糖浆（1:1）与现榨青柠汁调制而成的 Highball 家族 酒款，成品酒精度约 19.8% ABV。",
+    "description_zh": "以香草伏特加为骨架，融合百香果利口酒、简易糖浆（1:1）与现榨青柠汁调制而成的 Highball 家族 酒款。",
     "history_zh": "百香果马天尼（Porn Star Martini）由 Douglas Ankrah 于 2002 年前后创作。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -11934,7 +11926,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为骨架，融合现榨青柠汁、黑樱桃利口酒与蛋白调制而成的 Sour 家族 酒款，成品酒精度约 17% ABV。",
+    "description_zh": "以银标龙舌兰为骨架，融合现榨青柠汁、黑樱桃利口酒与蛋白调制而成的 Sour 家族 酒款。",
     "history_zh": "普拉多（Prado）最早可追溯至 1977 年前后。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -12020,7 +12012,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为骨架，融合高度朗姆酒、法勒南香料糖浆酒与现榨青柠汁调制而成的 Sour 家族 酒款，成品酒精度约 24.5% ABV。",
+    "description_zh": "以黑朗姆酒为骨架，融合高度朗姆酒、法勒南香料糖浆酒与现榨青柠汁调制而成的 Sour 家族 酒款。",
     "history_zh": "朗格鲁姆（Ranglum）由 Gonçalo de Sousa 于 2006 年前后创作。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -12106,7 +12098,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合金巴利、甜味美思与苦艾烈酒调制而成的 Negroni 家族 酒款，成品酒精度约 23.5% ABV。",
+    "description_zh": "以金酒为骨架，融合金巴利、甜味美思与苦艾烈酒调制而成的 Negroni 家族 酒款。",
     "history_zh": "羽毛笔（The Quill）由 Frank C. Payne 于 1930 年前后创作。它归属「Negroni 家族」，采用搅拌技法完成，风味以苦甜、草本植物、干爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -12191,7 +12183,7 @@
     ],
     "category": "Martini 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合干味美思、橙味苦精与纯净水调制而成的 经典精调 酒款，成品酒精度约 24% ABV。",
+    "description_zh": "以金酒为骨架，融合干味美思、橙味苦精与纯净水调制而成的 经典精调 酒款。",
     "history_zh": "鲜味马天尼（Umami Martini）由调酒师 Steve The Bartender 创作。它归属「Martini 家族」，采用搅拌技法完成，风味以柑橘、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -12277,7 +12269,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "absinthe",
-    "description_zh": "以苦艾烈酒为骨架，融合苦艾烈酒、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 16.1% ABV。",
+    "description_zh": "以苦艾烈酒为骨架，融合苦艾烈酒、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "二比二（2 to 2）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -12372,7 +12364,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合雪莉酒、现榨青柠汁与简易糖浆（1:1）调制而成的 Highball 家族 酒款，成品酒精度约 9.6% ABV。",
+    "description_zh": "以金酒为骨架，融合雪莉酒、现榨青柠汁与简易糖浆（1:1）调制而成的 Highball 家族 酒款。",
     "history_zh": "安达卢西亚霸克（Andalusian Buck）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -12468,7 +12460,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合甜味美思、简易糖浆（1:1）与黑咖啡调制而成的 Sour 家族 酒款，成品酒精度约 5.9% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合甜味美思、简易糖浆（1:1）与黑咖啡调制而成的 Sour 家族 酒款。",
     "history_zh": "阿帕帕乔咖啡（Apapacho Café）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以草本植物、咖啡烘焙、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal",
@@ -12562,7 +12554,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "apple-brandy",
-    "description_zh": "以苹果白兰地为骨架，融合苹果白兰地、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 16.1% ABV。",
+    "description_zh": "以苹果白兰地为骨架，融合苹果白兰地、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "苹果杏仁酸酒（Apple Amaretto Sour）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -12656,7 +12648,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "jamaican-rum",
-    "description_zh": "以牙买加朗姆酒为骨架，融合奇娜朝鲜蓟苦酒、圣日耳曼接骨木花利口酒与现榨青柠汁调制而成的 Tiki 家族 酒款，成品酒精度约 13.2% ABV。",
+    "description_zh": "以牙买加朗姆酒为骨架，融合奇娜朝鲜蓟苦酒、圣日耳曼接骨木花利口酒与现榨青柠汁调制而成的 Tiki 家族 酒款。",
     "history_zh": "朝鲜蓟擒抱（Artichoke Hold）是在国际酒吧圈流传的鸡尾酒配方。它归属「Tiki 家族」，采用搅拌技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -12751,7 +12743,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "overproof-rum",
-    "description_zh": "以高度朗姆酒为骨架，融合金巴利、甜味美思与雪莉酒调制而成的 Negroni 家族 酒款，成品酒精度约 24.8% ABV。",
+    "description_zh": "以高度朗姆酒为骨架，融合金巴利、甜味美思与雪莉酒调制而成的 Negroni 家族 酒款。",
     "history_zh": "金斯敦内格罗尼（A.S. Kingston Negroni）是在国际酒吧圈流传的鸡尾酒配方。它归属「Negroni 家族」，采用搅拌技法完成，风味以苦甜、草本植物、咖啡烘焙为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -12845,7 +12837,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合金巴利、姜汁糖浆与现榨青柠汁调制而成的 Highball 家族 酒款，成品酒精度约 18.9% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合金巴利、姜汁糖浆与现榨青柠汁调制而成的 Highball 家族 酒款。",
     "history_zh": "堕落的长老会（Backsliding Presbyterian）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -12941,7 +12933,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与新鲜薄荷叶调制而成的 Highball 家族 酒款，成品酒精度约 17.9% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与新鲜薄荷叶调制而成的 Highball 家族 酒款。",
     "history_zh": "巴尔的摩南区（Baltimore Southside）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -13036,7 +13028,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "jamaican-rum",
-    "description_zh": "以牙买加朗姆酒为骨架，融合牙买加朗姆酒、君度橙酒与杏仁糖浆调制而成的 Sour 家族 酒款，成品酒精度约 15.3% ABV。",
+    "description_zh": "以牙买加朗姆酒为骨架，融合牙买加朗姆酒、君度橙酒与杏仁糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "苦味迈泰（Bitter Mai Tai）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -13130,7 +13122,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合白朗姆酒、简易糖浆（1:1）与苹果白兰地调制而成的 Sour 家族 酒款，成品酒精度约 12.5% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合白朗姆酒、简易糖浆（1:1）与苹果白兰地调制而成的 Sour 家族 酒款。",
     "history_zh": "蓝鸟蛋酒（Bluebird Eggnog）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以绵密顺滑、橡木焦糖、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "creamy",
@@ -13223,7 +13215,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合咖啡利口酒、淡奶油与杏仁糖浆调制而成的 Highball 家族 酒款，成品酒精度约 20.3% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合咖啡利口酒、淡奶油与杏仁糖浆调制而成的 Highball 家族 酒款。",
     "history_zh": "波本提升（Bourbon Lift）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、咖啡烘焙、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -13318,7 +13310,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合圣日耳曼接骨木花利口酒、梅斯卡尔与苏打水调制而成的 Highball 家族 酒款，成品酒精度约 14.5% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合圣日耳曼接骨木花利口酒、梅斯卡尔与苏打水调制而成的 Highball 家族 酒款。",
     "history_zh": "卡梅伦公园橙光（Cameron Park Spritz）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用直调技法完成，风味以气泡清爽、苦甜、烟熏泥煤为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -13413,7 +13405,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合干邑、黑麦威士忌与甜味美思调制而成的 经典精调 酒款，成品酒精度约 29% ABV。",
+    "description_zh": "以金酒为骨架，融合干邑、黑麦威士忌与甜味美思调制而成的 经典精调 酒款。",
     "history_zh": "昌西（Chauncey）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用搅拌技法完成，风味以柑橘、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -13507,7 +13499,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合香博树莓利口酒、现榨青柠汁与姜汁糖浆调制而成的 Highball 家族 酒款，成品酒精度约 11.3% ABV。",
+    "description_zh": "以伏特加为骨架，融合香博树莓利口酒、现榨青柠汁与姜汁糖浆调制而成的 Highball 家族 酒款。",
     "history_zh": "苹果酒坊骡子（Ciderhouse Mule）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -13603,7 +13595,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合鲜牛奶、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 17.5% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合鲜牛奶、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "澄清纽约酸（Clarified New York Sour）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用直调技法完成，风味以柑橘、酸爽、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -13696,7 +13688,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为骨架，融合黄夏翠丝、野格草本利口酒与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 29.9% ABV。",
+    "description_zh": "以银标龙舌兰为骨架，融合黄夏翠丝、野格草本利口酒与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "死亡弗利普（Death Flip）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以草本植物、烈酒主导、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal",
@@ -13789,7 +13781,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合现榨青柠汁、杏仁糖浆与君度橙酒调制而成的 Sour 家族 酒款，成品酒精度约 17.4% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合现榨青柠汁、杏仁糖浆与君度橙酒调制而成的 Sour 家族 酒款。",
     "history_zh": "双倍加好（Doubleplusgood）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -13883,7 +13875,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "absinthe",
-    "description_zh": "以苦艾烈酒为骨架，融合现榨青柠汁、杏仁糖浆与金巴利调制而成的 Sour 家族 酒款，成品酒精度约 13.4% ABV。",
+    "description_zh": "以苦艾烈酒为骨架，融合现榨青柠汁、杏仁糖浆与金巴利调制而成的 Sour 家族 酒款。",
     "history_zh": "仙女糖妈妈（Fairy Sugar Momma）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -13977,7 +13969,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合奇娜朝鲜蓟苦酒、干橙皮利口酒与梅斯卡尔调制而成的 Highball 家族 酒款，成品酒精度约 5.8% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合奇娜朝鲜蓟苦酒、干橙皮利口酒与梅斯卡尔调制而成的 Highball 家族 酒款。",
     "history_zh": "软磁盘（Floppydisk）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -14074,7 +14066,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨青柠汁、覆盆子糖浆与姜汁糖浆调制而成的 Highball 家族 酒款，成品酒精度约 8.2% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨青柠汁、覆盆子糖浆与姜汁糖浆调制而成的 Highball 家族 酒款。",
     "history_zh": "弗洛拉多拉（Floradora）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -14170,7 +14162,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与新鲜薄荷叶调制而成的 Sour 家族 酒款，成品酒精度约 19.9% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与新鲜薄荷叶调制而成的 Sour 家族 酒款。",
     "history_zh": "法式珍珠（French Pearl）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -14264,7 +14256,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为骨架，融合君度橙酒、现榨青柠汁与现榨橙汁调制而成的 Sour 家族 酒款，成品酒精度约 18.5% ABV。",
+    "description_zh": "以银标龙舌兰为骨架，融合君度橙酒、现榨青柠汁与现榨橙汁调制而成的 Sour 家族 酒款。",
     "history_zh": "冰冻玛格丽特（Frozen Margarita）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用搅打技法完成，风味以柑橘、酸爽、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -14356,7 +14348,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、红石榴糖浆与简易糖浆（1:1）调制而成的 Highball 家族 酒款，成品酒精度约 18.8% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、红石榴糖浆与简易糖浆（1:1）调制而成的 Highball 家族 酒款。",
     "history_zh": "金酒雏菊（新派）（Gin Daisy (New School)）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -14451,7 +14443,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与新鲜薄荷叶调制而成的 Highball 家族 酒款，成品酒精度约 11.1% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与新鲜薄荷叶调制而成的 Highball 家族 酒款。",
     "history_zh": "金金骡子（Gin-Gin Mule）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -14547,7 +14539,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨青柠汁、绿夏翠丝与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 19.9% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨青柠汁、绿夏翠丝与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "绿眼睛（Green Eyes）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -14641,7 +14633,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与苦艾烈酒调制而成的 Sour 家族 酒款，成品酒精度约 21% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与苦艾烈酒调制而成的 Sour 家族 酒款。",
     "history_zh": "葛丽泰·嘉宝（Greta Garbo）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -14735,7 +14727,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合阿佩罗、现榨黄柠檬汁与菠萝汁调制而成的 Sour 家族 酒款，成品酒精度约 14.4% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合阿佩罗、现榨黄柠檬汁与菠萝汁调制而成的 Sour 家族 酒款。",
     "history_zh": "障眼法（Hoodwinked）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -14829,7 +14821,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "apple-brandy",
-    "description_zh": "以苹果白兰地为骨架，融合甜味美思、奇娜朝鲜蓟苦酒与红糖浆（德梅拉拉）调制而成的 经典精调 酒款，成品酒精度约 23% ABV。",
+    "description_zh": "以苹果白兰地为骨架，融合甜味美思、奇娜朝鲜蓟苦酒与红糖浆（德梅拉拉）调制而成的 经典精调 酒款。",
     "history_zh": "咸味苹果（How Bout Them Salty Apples）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用搅拌技法完成，风味以苦甜、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -14923,7 +14915,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、杏仁糖浆与裴肖氏苦精调制而成的 Sour 家族 酒款，成品酒精度约 15.9% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨黄柠檬汁、杏仁糖浆与裴肖氏苦精调制而成的 Sour 家族 酒款。",
     "history_zh": "夏威夷扳机鱼（Humuhumunukunukuapua'a）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -15017,7 +15009,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "irish-whiskey",
-    "description_zh": "以爱尔兰威士忌为骨架，融合圣日耳曼接骨木花利口酒、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 17.6% ABV。",
+    "description_zh": "以爱尔兰威士忌为骨架，融合圣日耳曼接骨木花利口酒、现榨黄柠檬汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "爱尔兰女仆（Irish Maid）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、花香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -15111,7 +15103,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "campari",
-    "description_zh": "以金巴利为骨架，融合甜味美思、黑咖啡与现榨黄柠檬汁调制而成的 Highball 家族 酒款，成品酒精度约 6.9% ABV。",
+    "description_zh": "以金巴利为骨架，融合甜味美思、黑咖啡与现榨黄柠檬汁调制而成的 Highball 家族 酒款。",
     "history_zh": "冷萃美式鸡尾酒（J & Tony’s Kold Brew Americano）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用直调技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -15207,7 +15199,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与新鲜黄瓜调制而成的 Sour 家族 酒款，成品酒精度约 17.9% ABV。",
+    "description_zh": "以金酒为骨架，融合现榨青柠汁、简易糖浆（1:1）与新鲜黄瓜调制而成的 Sour 家族 酒款。",
     "history_zh": "朱丽叶与罗密欧（Juliet & Romeo）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -15301,7 +15293,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合咖啡利口酒、奇娜朝鲜蓟苦酒与淡奶油调制而成的 经典精调 酒款，成品酒精度约 25.6% ABV。",
+    "description_zh": "以伏特加为骨架，融合咖啡利口酒、奇娜朝鲜蓟苦酒与淡奶油调制而成的 经典精调 酒款。",
     "history_zh": "轻叛逆（Lite Treason）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用搅拌技法完成，风味以苦甜、咖啡烘焙、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -15396,7 +15388,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合雪莉酒、杏仁糖浆与现榨黄柠檬汁调制而成的 Sour 家族 酒款，成品酒精度约 15.1% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合雪莉酒、杏仁糖浆与现榨黄柠檬汁调制而成的 Sour 家族 酒款。",
     "history_zh": "渴望生活（Lust for Life）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、烟熏泥煤为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -15490,7 +15482,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为骨架，融合现榨青柠汁、蜂蜜糖浆与姜汁糖浆调制而成的 Sour 家族 酒款，成品酒精度约 19.1% ABV。",
+    "description_zh": "以银标龙舌兰为骨架，融合现榨青柠汁、蜂蜜糖浆与姜汁糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "拉丁良药（Medicina Latina）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -15584,7 +15576,7 @@
     ],
     "category": "无酒精特调",
     "base_spirit_id": null,
-    "description_zh": "以无酒精基底为骨架，融合现榨橙汁、现榨青柠汁与苏打水调制而成的 无酒精特调 酒款，成品酒精度约 0% ABV。",
+    "description_zh": "以无酒精基底为骨架，融合现榨橙汁、现榨青柠汁与苏打水调制而成的 无酒精特调 酒款。",
     "history_zh": "脐橙之责（Navel Duties）是在国际酒吧圈流传的鸡尾酒配方。它归属「无酒精特调」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -15680,7 +15672,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合牙买加朗姆酒、金巴利与干味美思调制而成的 Negroni 家族 酒款，成品酒精度约 25.2% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合牙买加朗姆酒、金巴利与干味美思调制而成的 Negroni 家族 酒款。",
     "history_zh": "橡木同族（OAK->KIN）是在国际酒吧圈流传的鸡尾酒配方。它归属「Negroni 家族」，采用搅拌技法完成，风味以苦甜、草本植物、烟熏泥煤为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -15775,7 +15767,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合甜味美思、奇娜朝鲜蓟苦酒与阿佩罗调制而成的 经典精调 酒款，成品酒精度约 20.1% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合甜味美思、奇娜朝鲜蓟苦酒与阿佩罗调制而成的 经典精调 酒款。",
     "history_zh": "瓦哈卡内格罗尼（Oaxaca Negroni）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用搅拌技法完成，风味以苦甜、草本植物、烟熏泥煤为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -15869,7 +15861,7 @@
     ],
     "category": "Spritz 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为骨架，融合阿佩罗、现榨青柠汁与现榨西柚汁调制而成的 Spritz 家族 酒款，成品酒精度约 8.3% ABV。",
+    "description_zh": "以银标龙舌兰为骨架，融合阿佩罗、现榨青柠汁与现榨西柚汁调制而成的 Spritz 家族 酒款。",
     "history_zh": "帕多瓦帕洛玛（Padua Paloma）是在国际酒吧圈流传的鸡尾酒配方。它归属「Spritz 家族」，采用搅拌技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -15966,7 +15958,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合姜汁糖浆、新鲜黄柠檬与新鲜薄荷叶调制而成的 Highball 家族 酒款，成品酒精度约 14.1% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合姜汁糖浆、新鲜黄柠檬与新鲜薄荷叶调制而成的 Highball 家族 酒款。",
     "history_zh": "老爸的骄傲（Poppa’s Pride）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -16061,7 +16053,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合黑樱桃利口酒、现榨青柠汁与现榨西柚汁调制而成的 Sour 家族 酒款，成品酒精度约 16.9% ABV。",
+    "description_zh": "以伏特加为骨架，融合黑樱桃利口酒、现榨青柠汁与现榨西柚汁调制而成的 Sour 家族 酒款。",
     "history_zh": "牛仔竞技女王（Queen of the Rodeo）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用搅拌技法完成，风味以柑橘、酸爽、果干浆果为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -16155,7 +16147,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为骨架，融合现榨青柠汁、姜汁糖浆与甜味美思调制而成的 Highball 家族 酒款，成品酒精度约 15.2% ABV。",
+    "description_zh": "以银标龙舌兰为骨架，融合现榨青柠汁、姜汁糖浆与甜味美思调制而成的 Highball 家族 酒款。",
     "history_zh": "兔子季（Rabbit Szn）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -16250,7 +16242,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与苦艾烈酒调制而成的 Sour 家族 酒款，成品酒精度约 21.1% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合现榨黄柠檬汁、简易糖浆（1:1）与苦艾烈酒调制而成的 Sour 家族 酒款。",
     "history_zh": "响尾蛇（Rattlesnake）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -16344,7 +16336,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "dry-vermouth",
-    "description_zh": "以干味美思为骨架，融合苏滋龙胆草苦酒、圣日耳曼接骨木花利口酒与简易糖浆（1:1）调制而成的 Highball 家族 酒款，成品酒精度约 12.8% ABV。",
+    "description_zh": "以干味美思为骨架，融合苏滋龙胆草苦酒、圣日耳曼接骨木花利口酒与简易糖浆（1:1）调制而成的 Highball 家族 酒款。",
     "history_zh": "捧腹大笑（Rib Tickler）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、苦甜、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -16440,7 +16432,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合金巴利、现榨橙汁与红石榴糖浆调制而成的 Highball 家族 酒款，成品酒精度约 11.3% ABV。",
+    "description_zh": "以金酒为骨架，融合金巴利、现榨橙汁与红石榴糖浆调制而成的 Highball 家族 酒款。",
     "history_zh": "意大利复兴（Risorgimento d’Italia）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用搅拌技法完成，风味以柑橘、苦甜、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -16535,7 +16527,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "cognac",
-    "description_zh": "以干邑为骨架，融合君度橙酒、现榨黄柠檬汁与黑樱桃利口酒调制而成的 Highball 家族 酒款，成品酒精度约 17.2% ABV。",
+    "description_zh": "以干邑为骨架，融合君度橙酒、现榨黄柠檬汁与黑樱桃利口酒调制而成的 Highball 家族 酒款。",
     "history_zh": "丽兹鸡尾酒（Ritz Cocktail）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -16630,7 +16622,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "campari",
-    "description_zh": "以金巴利为骨架，融合干味美思、现榨青柠汁与简易糖浆（1:1）调制而成的 Highball 家族 酒款，成品酒精度约 9% ABV。",
+    "description_zh": "以金巴利为骨架，融合干味美思、现榨青柠汁与简易糖浆（1:1）调制而成的 Highball 家族 酒款。",
     "history_zh": "看得见风景的罗马（Rome With a View）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -16727,7 +16719,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为骨架，融合银标龙舌兰、现榨西柚汁与现榨青柠汁调制而成的 Highball 家族 酒款，成品酒精度约 9.3% ABV。",
+    "description_zh": "以银标龙舌兰为骨架，融合银标龙舌兰、现榨西柚汁与现榨青柠汁调制而成的 Highball 家族 酒款。",
     "history_zh": "帕洛玛（特贝版）（Shannon Tebay’s Paloma）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -16824,7 +16816,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合椰子水、现榨青柠汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 11.5% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合椰子水、现榨青柠汁与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "蛇眼（Snake Eyes）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、烟熏泥煤为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -16918,7 +16910,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合阿佩罗、丽叶白开胃酒与君度橙酒调制而成的 Sour 家族 酒款，成品酒精度约 17.1% ABV。",
+    "description_zh": "以金酒为骨架，融合阿佩罗、丽叶白开胃酒与君度橙酒调制而成的 Sour 家族 酒款。",
     "history_zh": "南坡（South Slope）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、苦甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -17012,7 +17004,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合牙买加朗姆酒、红糖浆（德梅拉拉）与红石榴糖浆调制而成的 经典精调 酒款，成品酒精度约 33.9% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合牙买加朗姆酒、红糖浆（德梅拉拉）与红石榴糖浆调制而成的 经典精调 酒款。",
     "history_zh": "瑞吉朱莉普（St. Regis Julep）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用直调技法完成，风味以薄荷清凉、香料辛香、果干浆果为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "minty",
@@ -17105,7 +17097,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合简易糖浆（1:1）、雪莉酒与现榨青柠汁调制而成的 Sour 家族 酒款，成品酒精度约 17.1% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合简易糖浆（1:1）、雪莉酒与现榨青柠汁调制而成的 Sour 家族 酒款。",
     "history_zh": "草莓代基里（Strawberry Daiquiri）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、果干浆果为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -17199,7 +17191,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合圣日耳曼接骨木花利口酒、君度橙酒与现榨黄柠檬汁调制而成的 Sour 家族 酒款，成品酒精度约 19.6% ABV。",
+    "description_zh": "以金酒为骨架，融合圣日耳曼接骨木花利口酒、君度橙酒与现榨黄柠檬汁调制而成的 Sour 家族 酒款。",
     "history_zh": "向日葵（Sunflower）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -17293,7 +17285,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合现榨西柚汁、椰子水与现榨青柠汁调制而成的 Sour 家族 酒款，成品酒精度约 9% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合现榨西柚汁、椰子水与现榨青柠汁调制而成的 Sour 家族 酒款。",
     "history_zh": "老人与海（The Old Man and the Sea）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、绵密顺滑为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -17388,7 +17380,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合甜味美思、干味美思与绿夏翠丝调制而成的 经典精调 酒款，成品酒精度约 30.6% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合甜味美思、干味美思与绿夏翠丝调制而成的 经典精调 酒款。",
     "history_zh": "完美 BQE（The Perfect BQE）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用搅拌技法完成，风味以草本植物、香料辛香、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal",
@@ -17482,7 +17474,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合牙买加朗姆酒、君度橙酒与杏仁糖浆调制而成的 Sour 家族 酒款，成品酒精度约 21.5% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合牙买加朗姆酒、君度橙酒与杏仁糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "蒂亚米娅（Tia Mia）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、烟熏泥煤为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -17576,7 +17568,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合干味美思、黑樱桃利口酒与苦艾烈酒调制而成的 经典精调 酒款，成品酒精度约 28.2% ABV。",
+    "description_zh": "以金酒为骨架，融合干味美思、黑樱桃利口酒与苦艾烈酒调制而成的 经典精调 酒款。",
     "history_zh": "草地俱乐部（Turf Club）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用搅拌技法完成，风味以柑橘、草本植物、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -17670,7 +17662,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为骨架，融合黑麦威士忌、干邑与红石榴糖浆调制而成的 Sour 家族 酒款，成品酒精度约 21.7% ABV。",
+    "description_zh": "以白朗姆酒为骨架，融合黑麦威士忌、干邑与红石榴糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "十二海里界限（Twelve Mile Limit）是在国际酒吧圈流传的鸡尾酒配方。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -17764,7 +17756,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合绿夏翠丝、黑樱桃利口酒与菠萝汁调制而成的 Sour 家族 酒款，成品酒精度约 20.4% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合绿夏翠丝、黑樱桃利口酒与菠萝汁调制而成的 Sour 家族 酒款。",
     "history_zh": "最后一语（龙舌兰版）（Ultima Palabra）由调酒师 Simone De Luca 创作。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -17858,7 +17850,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为骨架，融合咖啡利口酒、冷萃咖啡与香草糖浆调制而成的 经典精调 酒款，成品酒精度约 19.4% ABV。",
+    "description_zh": "以伏特加为骨架，融合咖啡利口酒、冷萃咖啡与香草糖浆调制而成的 经典精调 酒款。",
     "history_zh": "白色俄罗斯（格斯酒吧版）（White Russian (Gus’ Sip and Dip)）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用直调技法完成，风味以咖啡烘焙、绵密顺滑、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "coffee",
@@ -17950,7 +17942,7 @@
     ],
     "category": "Manhattan 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为骨架，融合甜味美思、廊酒与苦艾烈酒调制而成的 经典精调 酒款，成品酒精度约 26.7% ABV。",
+    "description_zh": "以黑麦威士忌为骨架，融合甜味美思、廊酒与苦艾烈酒调制而成的 经典精调 酒款。",
     "history_zh": "桶陈路易斯安那（Barrel-finished La Louisiane）由调酒师 Steve The Bartender 创作。它归属「Manhattan 家族」，采用搅拌技法完成，风味以草本植物、香料辛香、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "herbal",
@@ -18051,7 +18043,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "green-chartreuse",
-    "description_zh": "以绿夏翠丝为骨架，融合现榨青柠汁、黑樱桃利口酒与蛋白调制而成的 Sour 家族 酒款，成品酒精度约 29.6% ABV。",
+    "description_zh": "以绿夏翠丝为骨架，融合现榨青柠汁、黑樱桃利口酒与蛋白调制而成的 Sour 家族 酒款。",
     "history_zh": "博伊泽与安格斯特调（Beuser & Angus Special）由 Gonçalo de Sousa 于 2007 年前后创作。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -18153,7 +18145,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "jamaican-rum",
-    "description_zh": "以牙买加朗姆酒为骨架，融合德梅拉拉朗姆酒、白朗姆酒与现榨橙汁调制而成的 Tiki 家族 酒款，成品酒精度约 4.3% ABV。",
+    "description_zh": "以牙买加朗姆酒为骨架，融合德梅拉拉朗姆酒、白朗姆酒与现榨橙汁调制而成的 Tiki 家族 酒款。",
     "history_zh": "浪花飞沫（Spindrift）最早可追溯至 2005 年前后。它归属「Tiki 家族」，采用搅打技法完成，风味以柑橘、酸爽、热带果香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -18188,7 +18180,7 @@
           "倒入预冰古典杯中，以简约素净（可选柑橘皮喷油）装饰。"
         ],
         "glass": "rocks",
-        "ice": "cubes",
+        "ice": "crushed",
         "garnish_zh": "简约素净（可选柑橘皮喷油）",
         "estimated_abv": 4.3,
         "ingredients": [
@@ -18255,14 +18247,6 @@
             "unit_raw": "ml",
             "is_optional": false,
             "note_zh": null
-          },
-          {
-            "ingredient_id": "crushed-ice",
-            "amount_ml": 600,
-            "amount_raw": 600,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
           }
         ],
         "verification_status": "verified"
@@ -18280,7 +18264,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "navy-strength-gin",
-    "description_zh": "以海军强度金酒为骨架，融合菠萝汁、喜宁樱桃利口酒与红石榴糖浆调制而成的 Highball 家族 酒款，成品酒精度约 19.4% ABV。",
+    "description_zh": "以海军强度金酒为骨架，融合菠萝汁、喜宁樱桃利口酒与红石榴糖浆调制而成的 Highball 家族 酒款。",
     "history_zh": "新加坡司令（德巴里版）（John deBary’s Singapore Sling）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -18398,7 +18382,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合金酒、现榨黄柠檬汁与蜂蜜糖浆调制而成的 Tiki 家族 酒款，成品酒精度约 8.1% ABV。",
+    "description_zh": "以金酒为骨架，融合金酒、现榨黄柠檬汁与蜂蜜糖浆调制而成的 Tiki 家族 酒款。",
     "history_zh": "修士的歇息（Monk’s Respite）是在国际酒吧圈流传的鸡尾酒配方。它归属「Tiki 家族」，采用搅打技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -18509,7 +18493,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "jamaican-rum",
-    "description_zh": "以牙买加朗姆酒为骨架，融合蓬特梅斯苦味美思、金巴利与高度朗姆酒调制而成的 Negroni 家族 酒款，成品酒精度约 27.1% ABV。",
+    "description_zh": "以牙买加朗姆酒为骨架，融合蓬特梅斯苦味美思、金巴利与高度朗姆酒调制而成的 Negroni 家族 酒款。",
     "history_zh": "夜班护士（Night Nurse）是在国际酒吧圈流传的鸡尾酒配方。它归属「Negroni 家族」，采用搅拌技法完成，风味以苦甜、咖啡烘焙、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -18620,7 +18604,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为骨架，融合金酒、杏子白兰地与喜宁樱桃利口酒调制而成的 Highball 家族 酒款，成品酒精度约 21.7% ABV。",
+    "description_zh": "以黑朗姆酒为骨架，融合金酒、杏子白兰地与喜宁樱桃利口酒调制而成的 Highball 家族 酒款。",
     "history_zh": "潘乔·维拉（Pancho Villa）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -18731,7 +18715,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合黑樱桃利口酒、现榨橙汁与现榨黄柠檬汁调制而成的 Highball 家族 酒款，成品酒精度约 14.1% ABV。",
+    "description_zh": "以金酒为骨架，融合黑樱桃利口酒、现榨橙汁与现榨黄柠檬汁调制而成的 Highball 家族 酒款。",
     "history_zh": "雷鸟（Thunderbird）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -18841,7 +18825,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合曼萨尼亚雪莉酒、柑曼怡橙酒与现榨西柚汁调制而成的 Highball 家族 酒款，成品酒精度约 13.7% ABV。",
+    "description_zh": "以金酒为骨架，融合曼萨尼亚雪莉酒、柑曼怡橙酒与现榨西柚汁调制而成的 Highball 家族 酒款。",
     "history_zh": "跨大西洋菲士（Trasatlántico Fizz）是在国际酒吧圈流传的鸡尾酒配方。它归属「Highball 家族」，采用摇和技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -18968,7 +18952,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合白兰地、苏滋龙胆草苦酒与干味美思调制而成的 经典精调 酒款，成品酒精度约 24.3% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合白兰地、苏滋龙胆草苦酒与干味美思调制而成的 经典精调 酒款。",
     "history_zh": "老广场（Vieille Place）是在国际酒吧圈流传的鸡尾酒配方。它归属「经典精调」，采用搅拌技法完成，风味以苦甜、草本植物、坚果杏仁为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -19086,7 +19070,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "limoncello",
-    "description_zh": "以意大利柠檬利口酒为骨架，融合现榨黄柠檬汁、斯特雷加草本利口酒与简易糖浆（1:1）调制而成的 Highball 家族 酒款，成品酒精度约 15.6% ABV。",
+    "description_zh": "以意大利柠檬利口酒为骨架，融合现榨黄柠檬汁、斯特雷加草本利口酒与简易糖浆（1:1）调制而成的 Highball 家族 酒款。",
     "history_zh": "阿马尔菲冰沙（Amalfi Frappe）由 Ross Simon 于 2019 年前后创作。它归属「Highball 家族」，采用搅拌技法完成，风味以柑橘、酸爽、香料辛香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -19180,7 +19164,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为骨架，融合甜菜根汁、现榨青柠汁与龙舌兰糖浆调制而成的 Sour 家族 酒款，成品酒精度约 14.2% ABV。",
+    "description_zh": "以梅斯卡尔为骨架，融合甜菜根汁、现榨青柠汁与龙舌兰糖浆调制而成的 Sour 家族 酒款。",
     "history_zh": "甜菜根特调（Beet It）由 Chris D'Apice 于 2023 年前后创作。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、烟熏泥煤为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -19266,7 +19250,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "limoncello",
-    "description_zh": "以意大利柠檬利口酒为骨架，融合意大利柠檬利口酒与简易糖浆（1:1）调制而成的 Sour 家族 酒款，成品酒精度约 9.4% ABV。",
+    "description_zh": "以意大利柠檬利口酒为骨架，融合意大利柠檬利口酒与简易糖浆（1:1）调制而成的 Sour 家族 酒款。",
     "history_zh": "酒香冰摇咖啡（Boozy Shakerato）由 Heather Perkins 于 2017 年前后创作。它归属「Sour 家族」，采用摇和技法完成，风味以咖啡烘焙、微甜为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "coffee",
@@ -19343,7 +19327,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合苹果汁、现榨黄柠檬汁与汤力水调制而成的 Highball 家族 酒款，成品酒精度约 14.8% ABV。",
+    "description_zh": "以金酒为骨架，融合苹果汁、现榨黄柠檬汁与汤力水调制而成的 Highball 家族 酒款。",
     "history_zh": "明亮果园金汤力（Bright Orchard Gin and Tonic）由调酒师 Hugh Anderson 创作。它归属「Highball 家族」，采用搅拌技法完成，风味以气泡清爽、柑橘、酸爽为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "effervescent",
@@ -19431,7 +19415,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合圣日耳曼接骨木花利口酒与金巴利调制而成的 Negroni 家族 酒款，成品酒精度约 26.2% ABV。",
+    "description_zh": "以金酒为骨架，融合圣日耳曼接骨木花利口酒与金巴利调制而成的 Negroni 家族 酒款。",
     "history_zh": "接骨木伯爵（Comte de Sureau）由 Gonçalo de Sousa 于 2007 年前后创作。它归属「Negroni 家族」，采用搅拌技法完成，风味以苦甜、草本植物、花香为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -19511,7 +19495,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为骨架，融合法勒南香料糖浆酒、青柠甘露与裴肖氏苦精调制而成的 Sour 家族 酒款，成品酒精度约 25.5% ABV。",
+    "description_zh": "以金酒为骨架，融合法勒南香料糖浆酒、青柠甘露与裴肖氏苦精调制而成的 Sour 家族 酒款。",
     "history_zh": "克里奥尔吉姆莱特（Creole Gimlet）由 Gonçalo de Sousa 于 2009 年前后创作。它归属「Sour 家族」，采用摇和技法完成，风味以柑橘、酸爽、草本植物为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "citrus",
@@ -19597,7 +19581,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为骨架，融合蜂蜜糖浆、安格仕芳香苦精与纯净水调制而成的 经典精调 酒款，成品酒精度约 28.9% ABV。",
+    "description_zh": "以波本威士忌为骨架，融合蜂蜜糖浆、安格仕芳香苦精与纯净水调制而成的 经典精调 酒款。",
     "history_zh": "蜂蜜坚果古典（Honey Nut Old Fashioned）由 Marcos Tello 于 2010 年前后创作。它归属「经典精调」，采用搅拌技法完成，风味以香料辛香、橡木焦糖、烈酒主导为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "spiced",
@@ -19683,7 +19667,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "scotch-whisky",
-    "description_zh": "以苏格兰威士忌为骨架，融合金巴利、甜味美思与咖啡利口酒调制而成的 Negroni 家族 酒款，成品酒精度约 22.6% ABV。",
+    "description_zh": "以苏格兰威士忌为骨架，融合金巴利、甜味美思与咖啡利口酒调制而成的 Negroni 家族 酒款。",
     "history_zh": "山间小屋内格罗尼（Lodge Negroni）由 James Grant 于 2018 年前后创作。它归属「Negroni 家族」，采用搅拌技法完成，风味以苦甜、草本植物、咖啡烘焙为主。本站配方依据 IBA 与 Bar Assistant 开源调酒档案整理，并按居家吧台常用规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -19763,14 +19747,14 @@
   {
     "id": "industry-sour",
     "name": "Industry Sour",
-    "name_zh": "行业酸",
+    "name_zh": "调酒师酸酒",
     "aliases": [
       "Industry Sour"
     ],
     "category": "现代经典",
     "base_spirit_id": "fernet-branca",
-    "description_zh": "以菲奈特布兰卡苦酒为核心，搭配绿夏翠丝、简易糖浆（1:1）、现榨青柠汁调制的现代经典代表酒款，成品约 18.4% ABV。",
-    "history_zh": "行业酸（Industry Sour）归属「现代经典」，是颇受欢迎的现代经典配方之一。配方参考 theeducatedbarfly.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
+    "description_zh": "以菲奈特布兰卡苦酒为核心，搭配绿夏翠丝、简易糖浆（1:1）、现榨青柠汁调制的现代经典代表酒款。",
+    "history_zh": "调酒师酸酒（Industry Sour）归属「现代经典」，是颇受欢迎的现代经典配方之一。配方参考 theeducatedbarfly.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
       "citrus",
@@ -19857,7 +19841,7 @@
     ],
     "category": "现代经典",
     "base_spirit_id": "cynar",
-    "description_zh": "以奇娜朝鲜蓟苦酒为核心，搭配甜味美思、现榨黄柠檬汁、橙味苦精调制的现代经典代表酒款，成品约 13.4% ABV。",
+    "description_zh": "以奇娜朝鲜蓟苦酒为核心，搭配甜味美思、现榨黄柠檬汁、橙味苦精调制的现代经典代表酒款。",
     "history_zh": "苦味朱塞佩（Bitter Giuseppe）归属「现代经典」，是颇受欢迎的现代经典配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -19945,7 +19929,7 @@
     ],
     "category": "现代经典",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为核心，搭配橘子果酱、现榨黄柠檬汁、君度橙酒调制的现代经典代表酒款，成品约 24% ABV。",
+    "description_zh": "以金酒为核心，搭配橘子果酱、现榨黄柠檬汁、君度橙酒调制的现代经典代表酒款。",
     "history_zh": "早餐马天尼（Breakfast Martini）归属「现代经典」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -20025,14 +20009,15 @@
   },
   {
     "id": "kingstone-negroni",
-    "name": "Kingstone Negroni",
+    "name": "Kingston Negroni",
     "name_zh": "金斯顿内格罗尼",
     "aliases": [
+      "Kingston Negroni",
       "Kingstone Negroni"
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "jamaican-rum",
-    "description_zh": "以牙买加朗姆酒为核心，搭配甜味美思、金巴利调制的现代经典代表酒款，成品约 22% ABV。",
+    "description_zh": "以牙买加朗姆酒为核心，搭配甜味美思、金巴利调制的现代经典代表酒款。",
     "history_zh": "金斯顿内格罗尼（Kingstone Negroni）归属「Negroni 家族」，是颇受欢迎的现代经典配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -20110,7 +20095,7 @@
     ],
     "category": "Manhattan 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为核心，搭配甜味美思、黄夏翠丝、安格仕芳香苦精调制的现代经典代表酒款，成品约 32.7% ABV。",
+    "description_zh": "以黑麦威士忌为核心，搭配甜味美思、黄夏翠丝、安格仕芳香苦精调制的现代经典代表酒款。",
     "history_zh": "绿点（The Greenpoint）归属「Manhattan 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -20204,7 +20189,7 @@
     ],
     "category": "Old Fashioned 家族",
     "base_spirit_id": "bacon-fat-infused-bourbon",
-    "description_zh": "以培根脂洗波本威士忌为核心，搭配枫糖浆、安格仕芳香苦精调制的现代经典代表酒款，成品约 31.4% ABV。",
+    "description_zh": "以培根脂洗波本威士忌为核心，搭配枫糖浆、安格仕芳香苦精调制的现代经典代表酒款。",
     "history_zh": "本顿培根古典（Benton’s Old-Fashioned）归属「Old Fashioned 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -20284,7 +20269,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为核心，搭配金巴利、白味美思、奇娜朝鲜蓟苦酒调制的现代经典代表酒款，成品约 20.6% ABV。",
+    "description_zh": "以金酒为核心，搭配金巴利、白味美思、奇娜朝鲜蓟苦酒调制的现代经典代表酒款。",
     "history_zh": "屹耳安魂曲（Eeyore’s Requiem）归属「Negroni 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -20386,7 +20371,7 @@
     ],
     "category": "现代经典",
     "base_spirit_id": "green-chartreuse",
-    "description_zh": "以绿夏翠丝为核心，搭配菠萝汁、甜椰浆、现榨青柠汁调制的现代经典代表酒款，成品约 15.2% ABV。",
+    "description_zh": "以绿夏翠丝为核心，搭配菠萝汁、甜椰浆、现榨青柠汁调制的现代经典代表酒款。",
     "history_zh": "绿菠萝（Piña Verde）归属「现代经典」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -20474,7 +20459,7 @@
     ],
     "category": "现代经典",
     "base_spirit_id": "licor-43",
-    "description_zh": "以43 号利口酒为核心，搭配意式浓缩咖啡调制的现代经典代表酒款，成品约 12.2% ABV。",
+    "description_zh": "以43 号利口酒为核心，搭配意式浓缩咖啡调制的现代经典代表酒款。",
     "history_zh": "卡拉希洛（Carajillo）归属「现代经典」，是颇受欢迎的现代经典配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "coffee",
@@ -20500,33 +20485,31 @@
         "is_default": true,
         "creator": null,
         "source_name": "imbibemagazine.com / Bar Assistant",
-        "method": "shake",
+        "method": "build",
         "steps_zh": [
-          "在古典杯中装入足量冰块。",
-          "将43 号利口酒、意式浓缩咖啡依次倒入摇酒壶，加满冰块。",
-          "用力摇和 10–12 秒直至壶壁起霜冰凉。",
-          "双重滤冰倒入古典杯中，以橙皮或鲜橙片装饰。"
+          "在装有大冰块的古典杯中倒入 43 号利口酒。",
+          "缓缓浇入现萃意式浓缩咖啡形成漂亮分层，饮前轻搅即可（也可参考摇和起泡版）。"
         ],
         "glass": "rocks",
-        "ice": "cubes",
+        "ice": "large-cube",
         "garnish_zh": "橙皮或鲜橙片",
         "estimated_abv": 12.2,
         "ingredients": [
           {
             "ingredient_id": "licor-43",
-            "amount_ml": 90,
-            "amount_raw": 3,
-            "unit_raw": "oz",
+            "amount_ml": 45,
+            "amount_raw": 45,
+            "unit_raw": "ml",
             "is_optional": false,
             "note_zh": null
           },
           {
             "ingredient_id": "espresso",
-            "amount_ml": 90,
-            "amount_raw": 3,
-            "unit_raw": "oz",
+            "amount_ml": 45,
+            "amount_raw": 45,
+            "unit_raw": "ml",
             "is_optional": false,
-            "note_zh": null
+            "note_zh": "现萃意式浓缩"
           }
         ],
         "verification_status": "verified"
@@ -20538,14 +20521,14 @@
   {
     "id": "army-navy",
     "name": "Army & Navy",
-    "name_zh": "陆海空",
+    "name_zh": "陆海军",
     "aliases": [
       "Army & Navy"
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为核心，搭配现榨黄柠檬汁、杏仁糖浆、安格仕芳香苦精调制的现代经典代表酒款，成品约 18.1% ABV。",
-    "history_zh": "陆海空（Army & Navy）归属「Sour 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
+    "description_zh": "以金酒为核心，搭配现榨黄柠檬汁、杏仁糖浆、安格仕芳香苦精调制的现代经典代表酒款。",
+    "history_zh": "陆海军（Army & Navy）归属「Sour 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
       "tart",
@@ -20631,7 +20614,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为核心，搭配蜂蜜糖浆、纯净水调制的现代经典代表酒款，成品约 8.8% ABV。",
+    "description_zh": "以波本威士忌为核心，搭配蜂蜜糖浆、纯净水调制的现代经典代表酒款。",
     "history_zh": "热托迪（Hot Toddy）归属「经典精调」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "oaky",
@@ -20657,13 +20640,13 @@
         "is_default": true,
         "creator": null,
         "source_name": "punchdrink.com / Bar Assistant",
-        "method": "stir",
+        "method": "build",
         "steps_zh": [
-          "先用热水温热提基杯后倒掉温杯水。",
-          "依次加入波本威士忌、蜂蜜糖浆、纯净水，注入适量热水并轻轻搅拌至融合。",
-          "以黄柠檬皮装饰后趁热享用。"
+          "先用热水温热耐热玻璃杯或马克杯后倒掉温杯水。",
+          "倒入威士忌、蜂蜜（或糖浆）与鲜榨柠檬汁，注入约 90ml 热水搅匀溶解。",
+          "放入插有丁香的柠檬片与肉桂棒趁热享用。"
         ],
-        "glass": "tiki",
+        "glass": "rocks",
         "ice": "neat",
         "garnish_zh": "黄柠檬皮",
         "estimated_abv": 8.8,
@@ -20708,7 +20691,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为核心，搭配现榨青柠汁、简易糖浆（1:1）、安格仕芳香苦精调制的现代经典代表酒款，成品约 23.6% ABV。",
+    "description_zh": "以金酒为核心，搭配现榨青柠汁、简易糖浆（1:1）、安格仕芳香苦精调制的现代经典代表酒款。",
     "history_zh": "索耶（Sawyer）归属「Sour 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -20811,7 +20794,7 @@
     ],
     "category": "Old Fashioned 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为核心，搭配黑樱桃利口酒、安格仕芳香苦精、橙味苦精调制的现代经典代表酒款，成品约 34.6% ABV。",
+    "description_zh": "以波本威士忌为核心，搭配黑樱桃利口酒、安格仕芳香苦精、橙味苦精调制的现代经典代表酒款。",
     "history_zh": "无拘无束（Fancy Free）归属「Old Fashioned 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -20897,7 +20880,7 @@
     ],
     "category": "现代经典",
     "base_spirit_id": "scotch-whisky",
-    "description_zh": "以苏格兰威士忌为核心，搭配苹果西打、阿维纳阿马罗、现榨黄柠檬汁调制的现代经典代表酒款，成品约 17.2% ABV。",
+    "description_zh": "以苏格兰威士忌为核心，搭配苹果西打、阿维纳阿马罗、现榨黄柠檬汁调制的现代经典代表酒款。",
     "history_zh": "法兰绒衬衫（Flannel Shirt）归属「现代经典」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -21003,14 +20986,14 @@
   {
     "id": "hard-sell",
     "name": "Hard Sell",
-    "name_zh": "硬推销",
+    "name_zh": "硬核草本酸",
     "aliases": [
       "Hard Sell"
     ],
     "category": "Sour 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为核心，搭配圣日耳曼接骨木花利口酒、马洛特苦艾利口酒、现榨黄柠檬汁调制的现代经典代表酒款，成品约 19.3% ABV。",
-    "history_zh": "硬推销（Hard Sell）归属「Sour 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
+    "description_zh": "以金酒为核心，搭配圣日耳曼接骨木花利口酒、马洛特苦艾利口酒、现榨黄柠檬汁调制的现代经典代表酒款。",
+    "history_zh": "硬核草本酸（Hard Sell）归属「Sour 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
       "citrus",
@@ -21097,7 +21080,7 @@
     ],
     "category": "Martini 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为核心，搭配干味美思、廊酒、橙味苦精调制的现代经典代表酒款，成品约 26.1% ABV。",
+    "description_zh": "以金酒为核心，搭配干味美思、廊酒、橙味苦精调制的现代经典代表酒款。",
     "history_zh": "诗人梦境（Poet’s Dream）归属「Martini 家族」，是颇受欢迎的现代经典配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -21184,7 +21167,7 @@
     ],
     "category": "Spritz 家族",
     "base_spirit_id": "prosecco",
-    "description_zh": "以普罗塞克起泡酒为核心，搭配苏滋龙胆草苦酒、白味美思调制的现代经典代表酒款，成品约 11.1% ABV。",
+    "description_zh": "以普罗塞克起泡酒为核心，搭配苏滋龙胆草苦酒、白味美思调制的现代经典代表酒款。",
     "history_zh": "误打误撞白内格罗尼（White Negroni Sbagliato）归属「Spritz 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -21263,7 +21246,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为核心，搭配白味美思、极苦龙胆开胃酒调制的现代经典代表酒款，成品约 25.1% ABV。",
+    "description_zh": "以梅斯卡尔为核心，搭配白味美思、极苦龙胆开胃酒调制的现代经典代表酒款。",
     "history_zh": "白梅斯卡尔内格罗尼（White Mezcal Negroni）归属「Negroni 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -21343,7 +21326,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为核心，搭配君度橙酒、现榨青柠汁调制的现代经典代表酒款，成品约 26.4% ABV。",
+    "description_zh": "以梅斯卡尔为核心，搭配君度橙酒、现榨青柠汁调制的现代经典代表酒款。",
     "history_zh": "梅斯卡尔玛格丽特（Mezcal Margarita）归属「Sour 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -21423,7 +21406,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为核心，搭配金巴利、咖啡利口酒调制的现代经典代表酒款，成品约 23.1% ABV。",
+    "description_zh": "以金酒为核心，搭配金巴利、咖啡利口酒调制的现代经典代表酒款。",
     "history_zh": "咖啡内格罗尼（Coffee Negroni）归属「Negroni 家族」，是颇受欢迎的现代经典配方之一。配方参考 cocktailsdistilled.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -21501,7 +21484,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为核心，搭配咖啡利口酒、金巴利、现榨黄柠檬汁调制的现代经典代表酒款，成品约 15.3% ABV。",
+    "description_zh": "以金酒为核心，搭配咖啡利口酒、金巴利、现榨黄柠檬汁调制的现代经典代表酒款。",
     "history_zh": "咖啡恩佐尼（Coffee Enzoni）归属「Negroni 家族」，是颇受欢迎的现代经典配方之一。配方参考 stevethebartender.com.au 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -21597,140 +21580,6 @@
     "featured": false
   },
   {
-    "id": "8-amaro-sazerac",
-    "name": "8 Amaro Sazerac",
-    "name_zh": "八味阿马罗萨泽拉克",
-    "aliases": [
-      "8 Amaro Sazerac"
-    ],
-    "category": "现代经典",
-    "base_spirit_id": "amaro-meletti",
-    "description_zh": "以梅莱蒂阿马罗为核心，搭配阿佩罗、拉扎罗尼阿马罗、拉马佐蒂阿马罗调制的现代经典代表酒款，成品约 22% ABV。",
-    "history_zh": "八味阿马罗萨泽拉克（8 Amaro Sazerac）归属「现代经典」，是颇受欢迎的现代经典配方之一。配方参考 kindredcocktails.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
-    "flavor_notes": [
-      "bittersweet",
-      "herbal"
-    ],
-    "tags": [
-      "现代经典",
-      "阿马罗控",
-      "平衡适口"
-    ],
-    "difficulty": "hard",
-    "image": {
-      "url": "/images/cocktails/8-amaro-sazerac.webp",
-      "author": "AI (Gemini)",
-      "license": "MIT / Bar Assistant Data",
-      "source_url": "https://kindredcocktails.com/cocktail/8-amaro-sazerac"
-    },
-    "recipes": [
-      {
-        "id": "8-amaro-sazerac-standard",
-        "cocktail_id": "8-amaro-sazerac",
-        "recipe_name": "标准版",
-        "is_default": true,
-        "creator": null,
-        "source_name": "kindredcocktails.com / Bar Assistant",
-        "method": "stir",
-        "steps_zh": [
-          "在古典杯中放入大冰块备用。",
-          "在调酒杯中加满厚实方块冰，依次倒入梅莱蒂阿马罗、阿佩罗、拉扎罗尼阿马罗、拉马佐蒂阿马罗、金巴利、乔查罗阿马罗。",
-          "用吧勺平稳搅拌 20–25 秒，直至酒液清澈冰凉、稀释到位。",
-          "滤冰倒入古典杯中，以柑橘皮装饰。"
-        ],
-        "glass": "rocks",
-        "ice": "large-cube",
-        "garnish_zh": "柑橘皮",
-        "estimated_abv": 22,
-        "ingredients": [
-          {
-            "ingredient_id": "amaro-meletti",
-            "amount_ml": 7.5,
-            "amount_raw": 7.5,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "aperol",
-            "amount_ml": 7.5,
-            "amount_raw": 7.5,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "amaro-lazzaroni",
-            "amount_ml": 7.5,
-            "amount_raw": 7.5,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "amaro-ramazzotti",
-            "amount_ml": 7.5,
-            "amount_raw": 7.5,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "campari",
-            "amount_ml": 7.5,
-            "amount_raw": 7.5,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "amaro-ciociaro",
-            "amount_ml": 7.5,
-            "amount_raw": 7.5,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "amaro-montenegro",
-            "amount_ml": 7.5,
-            "amount_raw": 7.5,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "amaro-sibilla",
-            "amount_ml": 7.5,
-            "amount_raw": 7.5,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "peychauds-bitters",
-            "amount_ml": 4,
-            "amount_raw": 4,
-            "unit_raw": "dash",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "orange-bitters",
-            "amount_ml": 1,
-            "amount_raw": 1,
-            "unit_raw": "dash",
-            "is_optional": false,
-            "note_zh": null
-          }
-        ],
-        "verification_status": "verified"
-      }
-    ],
-    "verification_status": "verified",
-    "featured": false
-  },
-  {
     "id": "blinker",
     "name": "Blinker",
     "name_zh": "眨眼",
@@ -21739,7 +21588,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为核心，搭配现榨西柚汁、红石榴糖浆调制的现代经典代表酒款，成品约 12% ABV。",
+    "description_zh": "以黑麦威士忌为核心，搭配现榨西柚汁、红石榴糖浆调制的现代经典代表酒款。",
     "history_zh": "眨眼（Blinker）归属「Sour 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -21818,7 +21667,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为核心，搭配现榨青柠汁、柑曼怡橙酒、龙舌兰糖浆调制的现代经典代表酒款，成品约 17.6% ABV。",
+    "description_zh": "以银标龙舌兰为核心，搭配现榨青柠汁、柑曼怡橙酒、龙舌兰糖浆调制的现代经典代表酒款。",
     "history_zh": "早餐玛格丽特（Breakfast Margarita）归属「Sour 家族」，是颇受欢迎的现代经典配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -21913,7 +21762,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为核心，搭配现榨青柠汁、可乐调制的现代经典代表酒款，成品约 24.5% ABV。",
+    "description_zh": "以银标龙舌兰为核心，搭配现榨青柠汁、可乐调制的现代经典代表酒款。",
     "history_zh": "巴坦加（Batanga）归属「Highball 家族」，是颇受欢迎的现代经典配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -21992,7 +21841,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为核心，搭配金巴利、干味美思调制的现代经典代表酒款，成品约 22.6% ABV。",
+    "description_zh": "以金酒为核心，搭配金巴利、干味美思调制的现代经典代表酒款。",
     "history_zh": "红衣主教（Cardinale）归属「Negroni 家族」，是颇受欢迎的现代经典配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -22071,7 +21920,7 @@
     ],
     "category": "现代经典",
     "base_spirit_id": "fernet-branca",
-    "description_zh": "以菲奈特布兰卡苦酒为核心，搭配金巴利调制的现代经典代表酒款，成品约 32% ABV。",
+    "description_zh": "以菲奈特布兰卡苦酒为核心，搭配金巴利调制的现代经典代表酒款。",
     "history_zh": "法拉利（Ferrari）归属「现代经典」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -22140,7 +21989,7 @@
     ],
     "category": "Martini 家族",
     "base_spirit_id": "navy-strength-gin",
-    "description_zh": "以海军强度金酒为核心，搭配绿夏翠丝、干味美思、白味美思调制的现代经典代表酒款，成品约 33.4% ABV。",
+    "description_zh": "以海军强度金酒为核心，搭配绿夏翠丝、干味美思、白味美思调制的现代经典代表酒款。",
     "history_zh": "白珠宝（Bijou Blanc）归属「Martini 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -22236,7 +22085,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "scotch-whisky",
-    "description_zh": "以苏格兰威士忌为核心，搭配黄夏翠丝、姜汁糖浆、现榨黄柠檬汁调制的现代经典代表酒款，成品约 23.8% ABV。",
+    "description_zh": "以苏格兰威士忌为核心，搭配黄夏翠丝、姜汁糖浆、现榨黄柠檬汁调制的现代经典代表酒款。",
     "history_zh": "阿莫西林（Amoxicillin）归属「Sour 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -22324,7 +22173,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为核心，搭配安丘辣椒利口酒、现榨青柠汁、红糖浆（德梅拉拉）调制的现代经典代表酒款，成品约 20.9% ABV。",
+    "description_zh": "以银标龙舌兰为核心，搭配安丘辣椒利口酒、现榨青柠汁、红糖浆（德梅拉拉）调制的现代经典代表酒款。",
     "history_zh": "安丘难题（Ancho Problem）归属「Sour 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -22411,7 +22260,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为核心，搭配现榨青柠汁、杏仁糖浆、玫瑰花水调制的现代经典代表酒款，成品约 17.6% ABV。",
+    "description_zh": "以银标龙舌兰为核心，搭配现榨青柠汁、杏仁糖浆、玫瑰花水调制的现代经典代表酒款。",
     "history_zh": "西班牙王子（The Infante）归属「Sour 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -22499,7 +22348,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "pineapple-rum",
-    "description_zh": "以菠萝风味朗姆酒为核心，搭配金巴利、蓬特梅斯苦味美思调制的现代经典代表酒款，成品约 28.1% ABV。",
+    "description_zh": "以菠萝风味朗姆酒为核心，搭配金巴利、蓬特梅斯苦味美思调制的现代经典代表酒款。",
     "history_zh": "踏入液境（Step Into Liquid）归属「Negroni 家族」，是颇受欢迎的现代经典配方之一。配方参考 cocktailvirgin.blogspot.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -22579,7 +22428,7 @@
     ],
     "category": "现代经典",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为核心，搭配廊酒、黄夏翠丝、现榨黄柠檬汁调制的现代经典代表酒款，成品约 24.7% ABV。",
+    "description_zh": "以黑麦威士忌为核心，搭配廊酒、黄夏翠丝、现榨黄柠檬汁调制的现代经典代表酒款。",
     "history_zh": "蒙特卡西诺（Monte Cassino）归属「现代经典」，是颇受欢迎的现代经典配方之一。配方参考 liquor.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -22667,7 +22516,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "tequila-reposado",
-    "description_zh": "以微陈龙舌兰为核心，搭配甜味美思、干味美思、金巴利调制的现代经典代表酒款，成品约 24.5% ABV。",
+    "description_zh": "以微陈龙舌兰为核心，搭配甜味美思、干味美思、金巴利调制的现代经典代表酒款。",
     "history_zh": "小玫瑰（La Rosita）归属「Negroni 家族」，是颇受欢迎的现代经典配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -22763,7 +22612,7 @@
     ],
     "category": "经典精调",
     "base_spirit_id": "cachaca",
-    "description_zh": "以卡莎萨甘蔗酒为核心，搭配甜味美思、奇娜朝鲜蓟苦酒调制的现代经典代表酒款，成品约 24.9% ABV。",
+    "description_zh": "以卡莎萨甘蔗酒为核心，搭配甜味美思、奇娜朝鲜蓟苦酒调制的现代经典代表酒款。",
     "history_zh": "公鸡尾（Rabo de Galo）归属「经典精调」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -22843,7 +22692,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "vodka",
-    "description_zh": "以伏特加为核心，搭配蛤蜊番茄汁、伍斯特酱、塔巴斯科辣椒酱调制的现代经典代表酒款，成品约 8.1% ABV。",
+    "description_zh": "以伏特加为核心，搭配蛤蜊番茄汁、伍斯特酱、塔巴斯科辣椒酱调制的现代经典代表酒款。",
     "history_zh": "血腥凯撒（Bloody Caesar）归属「Highball 家族」，是颇受欢迎的现代经典配方之一。配方参考 liquor.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spiced",
@@ -22869,15 +22718,14 @@
         "is_default": true,
         "creator": null,
         "source_name": "liquor.com / Bar Assistant",
-        "method": "shake",
+        "method": "roll",
         "steps_zh": [
-          "提前冰镇碟形香槟杯备用。",
-          "将伏特加、蛤蜊番茄汁、伍斯特酱、塔巴斯科辣椒酱、辣根酱依次倒入摇酒壶，加满冰块。",
-          "用力摇和 10–12 秒直至壶壁起霜冰凉。",
-          "双重滤冰倒入碟形香槟杯中，以柑橘皮装饰。"
+          "高球杯口抹一圈芹菜盐并装满方块冰。",
+          "在调酒杯中混合伏特加、蛤蜊番茄汁、柠檬汁、辣酱与辣根酱，加冰在两杯间轻柔滚和（Roll）3–4 次。",
+          "滤入装满冰块的高球杯中，插上西芹杆与柠檬角装饰。"
         ],
-        "glass": "coupe",
-        "ice": "neat",
+        "glass": "highball",
+        "ice": "cubes",
         "garnish_zh": "柑橘皮",
         "estimated_abv": 8.1,
         "ingredients": [
@@ -22937,7 +22785,7 @@
     ],
     "category": "Martini 家族",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为核心，搭配干味美思、苦艾烈酒调制的现代经典代表酒款，成品约 31% ABV。",
+    "description_zh": "以金酒为核心，搭配干味美思、苦艾烈酒调制的现代经典代表酒款。",
     "history_zh": "讣告（Obituary）归属「Martini 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -23017,7 +22865,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "scotch-whisky",
-    "description_zh": "以苏格兰威士忌为核心，搭配现榨青柠汁、姜汁啤酒调制的现代经典代表酒款，成品约 11.3% ABV。",
+    "description_zh": "以苏格兰威士忌为核心，搭配现榨青柠汁、姜汁啤酒调制的现代经典代表酒款。",
     "history_zh": "玛米泰勒（Mamie Taylor）归属「Highball 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -23096,7 +22944,7 @@
     ],
     "category": "Spritz 家族",
     "base_spirit_id": "limoncello",
-    "description_zh": "以意大利柠檬利口酒为核心，搭配普罗塞克起泡酒、苏打水调制的现代经典代表酒款，成品约 12.9% ABV。",
+    "description_zh": "以意大利柠檬利口酒为核心，搭配普罗塞克起泡酒、苏打水调制的现代经典代表酒款。",
     "history_zh": "柠檬酒气泡（Limoncello Spritz）归属「Spritz 家族」，是颇受欢迎的现代经典配方之一。配方参考 diffordsguide.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "floral",
@@ -23122,15 +22970,14 @@
         "is_default": true,
         "creator": null,
         "source_name": "diffordsguide.com / Bar Assistant",
-        "method": "stir",
+        "method": "build",
         "steps_zh": [
-          "提前将碟形香槟杯冰镇备用。",
-          "在调酒杯中加满厚实方块冰，依次倒入意大利柠檬利口酒、普罗塞克起泡酒、苏打水。",
-          "用吧勺平稳搅拌 20–25 秒，直至酒液清澈冰凉、稀释到位。",
-          "滤冰倒入碟形香槟杯中，以黄柠檬皮装饰。"
+          "在大肚葡萄酒杯或高球杯中装满冰块。",
+          "先倒入冰镇普罗塞克起泡酒，再缓缓加入柠檬酒与苏打水。",
+          "用吧勺轻提 1 下混合，以新鲜柠檬片与薄荷枝装饰。"
         ],
-        "glass": "coupe",
-        "ice": "neat",
+        "glass": "highball",
+        "ice": "cubes",
         "garnish_zh": "黄柠檬皮",
         "estimated_abv": 12.9,
         "ingredients": [
@@ -23174,7 +23021,7 @@
     ],
     "category": "Spritz 家族",
     "base_spirit_id": "champagne",
-    "description_zh": "以香槟为核心，搭配圣日耳曼接骨木花利口酒、苏打水调制的现代经典代表酒款，成品约 8% ABV。",
+    "description_zh": "以香槟为核心，搭配圣日耳曼接骨木花利口酒、苏打水调制的现代经典代表酒款。",
     "history_zh": "圣日耳曼接骨木花气泡（The St-Germain Spritz）归属「Spritz 家族」，是颇受欢迎的现代经典配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "floral",
@@ -23252,7 +23099,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "scotch-whisky",
-    "description_zh": "以苏格兰威士忌为核心，搭配现榨黄柠檬汁、现榨青柠汁、简易糖浆（1:1）调制的现代经典代表酒款，成品约 19.2% ABV。",
+    "description_zh": "以苏格兰威士忌为核心，搭配现榨黄柠檬汁、现榨青柠汁、简易糖浆（1:1）调制的现代经典代表酒款。",
     "history_zh": "牵牛花菲士（Morning Glory Fizz）归属「Highball 家族」，是颇受欢迎的现代经典配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -23364,7 +23211,7 @@
     ],
     "category": "Negroni 家族",
     "base_spirit_id": "scotch-whisky",
-    "description_zh": "以苏格兰威士忌为核心，搭配奇娜朝鲜蓟苦酒、甜味美思调制的现代经典代表酒款，成品约 20.5% ABV。",
+    "description_zh": "以苏格兰威士忌为核心，搭配奇娜朝鲜蓟苦酒、甜味美思调制的现代经典代表酒款。",
     "history_zh": "辛辛（Sin Cyn）归属「Negroni 家族」，是颇受欢迎的现代经典配方之一。配方参考 liquor.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -23435,94 +23282,6 @@
     "featured": false
   },
   {
-    "id": "tobacco-road",
-    "name": "Tobacco Road",
-    "name_zh": "烟草之路",
-    "aliases": [
-      "Tobacco Road"
-    ],
-    "category": "现代经典",
-    "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为核心，搭配奇娜朝鲜蓟苦酒、菲诺干雪莉酒、裴肖氏苦精调制的现代经典代表酒款，成品约 23.4% ABV。",
-    "history_zh": "烟草之路（Tobacco Road）归属「现代经典」，是颇受欢迎的现代经典配方之一。配方参考 seriouseats.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
-    "flavor_notes": [
-      "bittersweet",
-      "herbal",
-      "smoky",
-      "nutty"
-    ],
-    "tags": [
-      "现代经典",
-      "烟熏草本",
-      "平衡适口"
-    ],
-    "difficulty": "medium",
-    "image": {
-      "url": "/images/cocktails/tobacco-road.webp",
-      "author": "AI (Gemini)",
-      "license": "MIT / Bar Assistant Data",
-      "source_url": "https://www.seriouseats.com/mezcal-drink-recipes-beginners-cocktails-with-mezcal"
-    },
-    "recipes": [
-      {
-        "id": "tobacco-road-standard",
-        "cocktail_id": "tobacco-road",
-        "recipe_name": "标准版",
-        "is_default": true,
-        "creator": null,
-        "source_name": "seriouseats.com / Bar Assistant",
-        "method": "stir",
-        "steps_zh": [
-          "在古典杯中放入大冰块备用。",
-          "在调酒杯中加满厚实方块冰，依次倒入梅斯卡尔、奇娜朝鲜蓟苦酒、菲诺干雪莉酒、裴肖氏苦精。",
-          "用吧勺平稳搅拌 20–25 秒，直至酒液清澈冰凉、稀释到位。",
-          "滤冰倒入古典杯中，以西柚皮装饰。"
-        ],
-        "glass": "rocks",
-        "ice": "large-cube",
-        "garnish_zh": "西柚皮",
-        "estimated_abv": 23.4,
-        "ingredients": [
-          {
-            "ingredient_id": "mezcal",
-            "amount_ml": 45,
-            "amount_raw": 45,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "cynar",
-            "amount_ml": 37.5,
-            "amount_raw": 37.5,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "fino",
-            "amount_ml": 15,
-            "amount_raw": 15,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "peychauds-bitters",
-            "amount_ml": 2,
-            "amount_raw": 2,
-            "unit_raw": "dash",
-            "is_optional": false,
-            "note_zh": null
-          }
-        ],
-        "verification_status": "verified"
-      }
-    ],
-    "verification_status": "verified",
-    "featured": false
-  },
-  {
     "id": "kentucky-flyer",
     "name": "Kentucky Flyer",
     "name_zh": "肯塔基飞行员",
@@ -23531,7 +23290,7 @@
     ],
     "category": "Sour 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为核心，搭配黑樱桃利口酒、现榨黄柠檬汁调制的现代经典代表酒款，成品约 28% ABV。",
+    "description_zh": "以黑麦威士忌为核心，搭配黑樱桃利口酒、现榨黄柠檬汁调制的现代经典代表酒款。",
     "history_zh": "肯塔基飞行员（Kentucky Flyer）归属「Sour 家族」，是颇受欢迎的现代经典配方之一。配方参考 liquor.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -23611,7 +23370,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "jamaican-rum",
-    "description_zh": "以牙买加朗姆酒为核心，搭配现榨西柚汁、橙皮库拉索、现榨青柠汁调制的Tiki 家族代表酒款，成品约 15.6% ABV。",
+    "description_zh": "以牙买加朗姆酒为核心，搭配现榨西柚汁、橙皮库拉索、现榨青柠汁调制的Tiki 家族代表酒款。",
     "history_zh": "唐氏迈泰（Don’s Mai Tai）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -23731,7 +23490,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "overproof-rum",
-    "description_zh": "以高度朗姆酒为核心，搭配阿佩罗、现榨青柠汁、杏仁糖浆调制的Tiki 家族代表酒款，成品约 16% ABV。",
+    "description_zh": "以高度朗姆酒为核心，搭配阿佩罗、现榨青柠汁、杏仁糖浆调制的Tiki 家族代表酒款。",
     "history_zh": "怨念迈泰（Disgruntled Mai Tai）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -23835,7 +23594,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为核心，搭配红糖浆（德梅拉拉）、红石榴糖浆、现榨橙汁调制的Tiki 家族代表酒款，成品约 14.6% ABV。",
+    "description_zh": "以波本威士忌为核心，搭配红糖浆（德梅拉拉）、红石榴糖浆、现榨橙汁调制的Tiki 家族代表酒款。",
     "history_zh": "哈勒库拉尼（Halekulani）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 tuxedono2.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -23947,7 +23706,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "jamaican-rum",
-    "description_zh": "以牙买加朗姆酒为核心，搭配现榨青柠汁、菠萝汁、百香果糖浆调制的Tiki 家族代表酒款，成品约 16.4% ABV。",
+    "description_zh": "以牙买加朗姆酒为核心，搭配现榨青柠汁、菠萝汁、百香果糖浆调制的Tiki 家族代表酒款。",
     "history_zh": "失落之湖（Lost Lake）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -24051,7 +23810,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为核心，搭配现榨橙汁、现榨黄柠檬汁、杏仁糖浆调制的Tiki 家族代表酒款，成品约 6% ABV。",
+    "description_zh": "以白朗姆酒为核心，搭配现榨橙汁、现榨黄柠檬汁、杏仁糖浆调制的Tiki 家族代表酒款。",
     "history_zh": "蝎子碗（Scorpion Bowl）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 Bar Assistant 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -24129,14 +23888,6 @@
             "unit_raw": "ml",
             "is_optional": false,
             "note_zh": null
-          },
-          {
-            "ingredient_id": "crushed-ice",
-            "amount_ml": 480,
-            "amount_raw": 480,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
           }
         ],
         "verification_status": "verified"
@@ -24154,7 +23905,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "bourbon",
-    "description_zh": "以波本威士忌为核心，搭配现榨黄柠檬汁、百香果糖浆、红石榴糖浆调制的Tiki 家族代表酒款，成品约 18.8% ABV。",
+    "description_zh": "以波本威士忌为核心，搭配现榨黄柠檬汁、百香果糖浆、红石榴糖浆调制的Tiki 家族代表酒款。",
     "history_zh": "左舷灯（Port Light）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 Bar Assistant 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -24242,7 +23993,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "aquavit",
-    "description_zh": "以阿夸维特为核心，搭配杏仁糖浆、红糖浆（德梅拉拉）、现榨黄柠檬汁调制的Tiki 家族代表酒款，成品约 9% ABV。",
+    "description_zh": "以阿夸维特为核心，搭配杏仁糖浆、红糖浆（德梅拉拉）、现榨黄柠檬汁调制的Tiki 家族代表酒款。",
     "history_zh": "挪威麻痹（Norwegian Paralysis）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 grouchy-bartender.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -24346,7 +24097,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "aged-rum",
-    "description_zh": "以陈年朗姆酒为核心，搭配杏仁糖浆、现榨青柠汁、菠萝汁调制的Tiki 家族代表酒款，成品约 17.3% ABV。",
+    "description_zh": "以陈年朗姆酒为核心，搭配杏仁糖浆、现榨青柠汁、菠萝汁调制的Tiki 家族代表酒款。",
     "history_zh": "班布里奇（The Bainbridge）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 old.reddit.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -24442,7 +24193,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "overproof-rum",
-    "description_zh": "以高度朗姆酒为核心，搭配现榨青柠汁、简易糖浆（1:1）、纯净水调制的Tiki 家族代表酒款，成品约 17.7% ABV。",
+    "description_zh": "以高度朗姆酒为核心，搭配现榨青柠汁、简易糖浆（1:1）、纯净水调制的Tiki 家族代表酒款。",
     "history_zh": "海军格罗格（Grog）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 Bar Assistant 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -24537,7 +24288,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为核心，搭配香料黄油面糊、纯净水调制的Tiki 家族代表酒款，成品约 27.4% ABV。",
+    "description_zh": "以黑朗姆酒为核心，搭配香料黄油面糊、纯净水调制的Tiki 家族代表酒款。",
     "history_zh": "热黄油朗姆（Hot Buttered Rum）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -24614,7 +24365,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "jamaican-rum",
-    "description_zh": "以牙买加朗姆酒为核心，搭配鲜牛奶、淡奶油、红糖浆（德梅拉拉）调制的Tiki 家族代表酒款，成品约 8.6% ABV。",
+    "description_zh": "以牙买加朗姆酒为核心，搭配鲜牛奶、淡奶油、红糖浆（德梅拉拉）调制的Tiki 家族代表酒款。",
     "history_zh": "牙买加牛奶潘趣（Jamaican Milk Punch）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "tropical",
@@ -24643,44 +24394,44 @@
         "source_name": "imbibemagazine.com / Bar Assistant",
         "method": "blend",
         "steps_zh": [
-          "将牙买加朗姆酒、鲜牛奶、淡奶油、红糖浆（德梅拉拉）、香草精、安格仕芳香苦精与适量碎冰一并放入搅拌机中。",
-          "高速搅打 10–15 秒至呈现绵密冰沙质地。",
-          "倒入碟形香槟杯中，以现磨肉豆蔻粉装饰。"
+          "将牙买加朗姆、牛奶、淡奶油与红糖浆按单杯份量倒入摇酒壶。",
+          "加满冰块大力摇和 12–15 秒至起泡绵密冰凉。",
+          "滤入装有大冰块的古典杯中，表面现磨少许肉豆蔻粉装饰。"
         ],
-        "glass": "coupe",
-        "ice": "neat",
+        "glass": "rocks",
+        "ice": "large-cube",
         "garnish_zh": "现磨肉豆蔻粉",
         "estimated_abv": 8.6,
         "ingredients": [
           {
             "ingredient_id": "jamaican-rum",
-            "amount_ml": 300,
-            "amount_raw": 10,
-            "unit_raw": "oz",
+            "amount_ml": 60,
+            "amount_raw": 60,
+            "unit_raw": "ml",
             "is_optional": false,
             "note_zh": null
           },
           {
             "ingredient_id": "milk",
-            "amount_ml": 300,
-            "amount_raw": 10,
-            "unit_raw": "oz",
+            "amount_ml": 60,
+            "amount_raw": 60,
+            "unit_raw": "ml",
             "is_optional": false,
             "note_zh": null
           },
           {
             "ingredient_id": "heavy-cream",
-            "amount_ml": 300,
-            "amount_raw": 10,
-            "unit_raw": "oz",
+            "amount_ml": 60,
+            "amount_raw": 60,
+            "unit_raw": "ml",
             "is_optional": false,
             "note_zh": null
           },
           {
             "ingredient_id": "demerara-syrup",
-            "amount_ml": 150,
-            "amount_raw": 5,
-            "unit_raw": "oz",
+            "amount_ml": 30,
+            "amount_raw": 30,
+            "unit_raw": "ml",
             "is_optional": false,
             "note_zh": null
           },
@@ -24716,7 +24467,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为核心，搭配香蕉利口酒、新鲜香蕉、现榨青柠汁调制的Tiki 家族代表酒款，成品约 17.5% ABV。",
+    "description_zh": "以黑朗姆酒为核心，搭配香蕉利口酒、新鲜香蕉、现榨青柠汁调制的Tiki 家族代表酒款。",
     "history_zh": "香蕉代基里（Banana Daiquiri）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -24745,12 +24496,12 @@
         "source_name": "imbibemagazine.com / Bar Assistant",
         "method": "blend",
         "steps_zh": [
-          "将黑朗姆酒、香蕉利口酒、新鲜香蕉、现榨青柠汁、简易糖浆（1:1）、碎冰与适量碎冰一并放入搅拌机中。",
-          "高速搅打 10–15 秒至呈现绵密冰沙质地。",
-          "倒入碟形香槟杯中，以柑橘皮装饰。"
+          "将黑朗姆、香蕉甜酒、新鲜熟香蕉与鲜榨青柠汁连同约 1 杯碎冰放入搅拌机。",
+          "高速搅打 10–15 秒至呈现绵密丝滑的冰沙质地。",
+          "倒入冰镇飓风杯中，以青柠片或薄荷枝装饰。"
         ],
-        "glass": "coupe",
-        "ice": "neat",
+        "glass": "hurricane",
+        "ice": "crushed",
         "garnish_zh": "柑橘皮",
         "estimated_abv": 17.5,
         "ingredients": [
@@ -24793,14 +24544,6 @@
             "unit_raw": "oz",
             "is_optional": false,
             "note_zh": null
-          },
-          {
-            "ingredient_id": "crushed-ice",
-            "amount_ml": 1,
-            "amount_raw": 1,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
           }
         ],
         "verification_status": "verified"
@@ -24818,7 +24561,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为核心，搭配阿维纳阿马罗、绿夏翠丝、法勒南香料糖浆酒调制的Tiki 家族代表酒款，成品约 30.6% ABV。",
+    "description_zh": "以黑朗姆酒为核心，搭配阿维纳阿马罗、绿夏翠丝、法勒南香料糖浆酒调制的Tiki 家族代表酒款。",
     "history_zh": "拜沃特（Bywater）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -24922,7 +24665,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "drambuie",
-    "description_zh": "以杜林标蜂蜜利口酒为核心，搭配菠萝汁、现榨青柠汁、菲奈特布兰卡苦酒调制的Tiki 家族代表酒款，成品约 11.1% ABV。",
+    "description_zh": "以杜林标蜂蜜利口酒为核心，搭配菠萝汁、现榨青柠汁、菲奈特布兰卡苦酒调制的Tiki 家族代表酒款。",
     "history_zh": "金斯顿俱乐部（Kingston Club）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -25026,7 +24769,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为核心，搭配牙买加朗姆酒、菠萝汁、现榨黄柠檬汁调制的Tiki 家族代表酒款，成品约 17.5% ABV。",
+    "description_zh": "以梅斯卡尔为核心，搭配牙买加朗姆酒、菠萝汁、现榨黄柠檬汁调制的Tiki 家族代表酒款。",
     "history_zh": "蝎子礁（Scorpion Reef）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 stevethebartender.com.au 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -25137,7 +24880,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "islay-scotch",
-    "description_zh": "以艾雷岛泥煤威士忌为核心，搭配梅斯卡尔、杏仁糖浆、现榨青柠汁调制的Tiki 家族代表酒款，成品约 20.2% ABV。",
+    "description_zh": "以艾雷岛泥煤威士忌为核心，搭配梅斯卡尔、杏仁糖浆、现榨青柠汁调制的Tiki 家族代表酒款。",
     "history_zh": "航海步（Sea Legs）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 elevatedcraft.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -25153,7 +24896,7 @@
     "difficulty": "medium",
     "image": {
       "url": "/images/cocktails/sea-legs.webp",
-      "author": "Liber &amp;amp; Co.",
+      "author": "Liber & Co.",
       "license": "MIT / Bar Assistant Data",
       "source_url": "https://elevatedcraft.com/blogs/cocktail-recipes/sea-legs"
     },
@@ -25233,7 +24976,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "tequila-reposado",
-    "description_zh": "以微陈龙舌兰为核心，搭配现榨青柠汁、干橙皮利口酒、杏仁糖浆调制的Tiki 家族代表酒款，成品约 16.5% ABV。",
+    "description_zh": "以微陈龙舌兰为核心，搭配现榨青柠汁、干橙皮利口酒、杏仁糖浆调制的Tiki 家族代表酒款。",
     "history_zh": "粉红冈萨雷斯（Pinky Gonzales）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -25320,7 +25063,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "rhum-agricole",
-    "description_zh": "以农业朗姆酒为核心，搭配红糖浆（德梅拉拉）、椰子水、汤力水调制的Tiki 家族代表酒款，成品约 10.8% ABV。",
+    "description_zh": "以农业朗姆酒为核心，搭配红糖浆（德梅拉拉）、椰子水、汤力水调制的Tiki 家族代表酒款。",
     "history_zh": "小潘趣高球（Ti’ Punch Highball）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -25408,87 +25151,16 @@
     "featured": false
   },
   {
-    "id": "wray-and-ting",
-    "name": "Wray and Ting",
-    "name_zh": "雷伊西柚汽水",
-    "aliases": [
-      "Wray and Ting"
-    ],
-    "category": "Tiki 家族",
-    "base_spirit_id": "white-rum",
-    "description_zh": "以白朗姆酒为核心，搭配牙买加西柚汽水调制的Tiki 家族代表酒款，成品约 9.7% ABV。",
-    "history_zh": "雷伊西柚汽水（Wray and Ting）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 drinkinghobby.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
-    "flavor_notes": [
-      "citrus",
-      "tropical",
-      "effervescent",
-      "dried-fruit"
-    ],
-    "tags": [
-      "牙买加国民酒",
-      "清爽长饮",
-      "低度易饮"
-    ],
-    "difficulty": "easy",
-    "image": {
-      "url": "/images/cocktails/wray-and-ting.webp",
-      "author": "AI (Gemini)",
-      "license": "MIT / Bar Assistant Data",
-      "source_url": "https://drinkinghobby.com/wray-and-ting-cocktail/"
-    },
-    "recipes": [
-      {
-        "id": "wray-and-ting-standard",
-        "cocktail_id": "wray-and-ting",
-        "recipe_name": "标准版",
-        "is_default": true,
-        "creator": null,
-        "source_name": "drinkinghobby.com / Bar Assistant",
-        "method": "build",
-        "steps_zh": [
-          "在高球杯中装满晶莹方块冰。",
-          "依次倒入白朗姆酒、牙买加西柚汽水，如有气泡水或汽水请沿杯壁轻缓补满。",
-          "用吧勺轻提搅拌 2–3 下混合均匀，以柑橘皮装饰。"
-        ],
-        "glass": "highball",
-        "ice": "cubes",
-        "garnish_zh": "柑橘皮",
-        "estimated_abv": 9.7,
-        "ingredients": [
-          {
-            "ingredient_id": "white-rum",
-            "amount_ml": 45,
-            "amount_raw": 1.5,
-            "unit_raw": "oz",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "ting",
-            "amount_ml": 120,
-            "amount_raw": 4,
-            "unit_raw": "oz",
-            "is_optional": false,
-            "note_zh": null
-          }
-        ],
-        "verification_status": "verified"
-      }
-    ],
-    "verification_status": "verified",
-    "featured": false
-  },
-  {
     "id": "pearl-diver",
     "name": "Pearl Diver",
-    "name_zh": "珍珠潜艇",
+    "name_zh": "珍珠潜水员",
     "aliases": [
       "Pearl Diver"
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "aged-rum",
-    "description_zh": "以陈年朗姆酒为核心，搭配现榨青柠汁、现榨橙汁、栀子花黄油糖浆调制的Tiki 家族代表酒款，成品约 7.5% ABV。",
-    "history_zh": "珍珠潜艇（Pearl Diver）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
+    "description_zh": "以陈年朗姆酒为核心，搭配现榨青柠汁、现榨橙汁、栀子花黄油糖浆调制的Tiki 家族代表酒款。",
+    "history_zh": "珍珠潜水员（Pearl Diver）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
       "tart",
@@ -25581,14 +25253,6 @@
             "unit_raw": "barspoon",
             "is_optional": false,
             "note_zh": null
-          },
-          {
-            "ingredient_id": "crushed-ice",
-            "amount_ml": 180,
-            "amount_raw": 6,
-            "unit_raw": "oz",
-            "is_optional": false,
-            "note_zh": null
           }
         ],
         "verification_status": "verified"
@@ -25606,7 +25270,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "dark-rum",
-    "description_zh": "以黑朗姆酒为核心，搭配甜味美思、金巴利、香蕉利口酒调制的Tiki 家族代表酒款，成品约 21.4% ABV。",
+    "description_zh": "以黑朗姆酒为核心，搭配甜味美思、金巴利、香蕉利口酒调制的Tiki 家族代表酒款。",
     "history_zh": "海岛时光（Island Time）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -25694,7 +25358,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "barbados-rum",
-    "description_zh": "以巴巴多斯朗姆酒为核心，搭配茶色波特酒、菠萝汁、现榨青柠汁调制的Tiki 家族代表酒款，成品约 14% ABV。",
+    "description_zh": "以巴巴多斯朗姆酒为核心，搭配茶色波特酒、菠萝汁、现榨青柠汁调制的Tiki 家族代表酒款。",
     "history_zh": "卡吕普索（Calypso）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -25798,7 +25462,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "absinthe",
-    "description_zh": "以苦艾烈酒为核心，搭配农业朗姆酒、椰子糖浆、薄荷利口酒调制的Tiki 家族代表酒款，成品约 20.3% ABV。",
+    "description_zh": "以苦艾烈酒为核心，搭配农业朗姆酒、椰子糖浆、薄荷利口酒调制的Tiki 家族代表酒款。",
     "history_zh": "苦艾椰林飘香（Absinthe Colada）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 liberandcompany.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "herbal",
@@ -25893,7 +25557,7 @@
     ],
     "category": "Tiki 家族",
     "base_spirit_id": "jamaican-rum",
-    "description_zh": "以牙买加朗姆酒为核心，搭配奇娜朝鲜蓟苦酒、现榨黄柠檬汁、百香果糖浆调制的Tiki 家族代表酒款，成品约 11.2% ABV。",
+    "description_zh": "以牙买加朗姆酒为核心，搭配奇娜朝鲜蓟苦酒、现榨黄柠檬汁、百香果糖浆调制的Tiki 家族代表酒款。",
     "history_zh": "花篮螺丝（The Turnbuckle）归属「Tiki 家族」，是颇受欢迎的Tiki 家族配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -25989,7 +25653,7 @@
     ],
     "category": "日式特调",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为核心，搭配清酒、黑樱桃利口酒调制的日式特调代表酒款，成品约 18.2% ABV。",
+    "description_zh": "以金酒为核心，搭配清酒、黑樱桃利口酒调制的日式特调代表酒款。",
     "history_zh": "樱花马天尼（Sakura Martini）归属「日式特调」，是颇受欢迎的日式特调配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "floral",
@@ -26067,7 +25731,7 @@
     ],
     "category": "日式特调",
     "base_spirit_id": "gin",
-    "description_zh": "以金酒为核心，搭配苏滋龙胆草苦酒、科奇美式开胃酒、清酒调制的日式特调代表酒款，成品约 20.7% ABV。",
+    "description_zh": "以金酒为核心，搭配苏滋龙胆草苦酒、科奇美式开胃酒、清酒调制的日式特调代表酒款。",
     "history_zh": "柚子内格罗尼（Yuzu Negroni）归属「日式特调」，是颇受欢迎的日式特调配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -26153,7 +25817,7 @@
     ],
     "category": "日式特调",
     "base_spirit_id": "blanco-tequila",
-    "description_zh": "以银标龙舌兰为核心，搭配苏打水、现榨西柚汁、梅酒调制的日式特调代表酒款，成品约 6.3% ABV。",
+    "description_zh": "以银标龙舌兰为核心，搭配苏打水、现榨西柚汁、梅酒调制的日式特调代表酒款。",
     "history_zh": "梅酒帕洛玛（Ume Paloma）归属「日式特调」，是颇受欢迎的日式特调配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -26181,14 +25845,14 @@
         "is_default": true,
         "creator": null,
         "source_name": "punchdrink.com / Bar Assistant",
-        "method": "blend",
+        "method": "build",
         "steps_zh": [
-          "将苏打水、银标龙舌兰、现榨西柚汁、梅酒、现榨青柠汁与适量碎冰一并放入搅拌机中。",
-          "高速搅打 10–15 秒至呈现绵密冰沙质地。",
-          "倒入碟形香槟杯中，以盐口杯缘装饰。"
+          "在高球杯中装满晶莹方块冰。",
+          "依次倒入银标龙舌兰、梅酒与鲜榨西柚汁，轻搅混合后沿杯壁补满苏打水。",
+          "轻提搅拌 2 下，以西柚角或青柠片装饰。"
         ],
-        "glass": "coupe",
-        "ice": "neat",
+        "glass": "highball",
+        "ice": "cubes",
         "garnish_zh": "盐口杯缘",
         "estimated_abv": 6.3,
         "ingredients": [
@@ -26246,9 +25910,9 @@
     "aliases": [
       "Japanese cocktail"
     ],
-    "category": "日式特调",
+    "category": "经典精调",
     "base_spirit_id": "brandy",
-    "description_zh": "以白兰地为核心，搭配杏仁糖浆、安格仕芳香苦精调制的日式特调代表酒款，成品约 26.4% ABV。",
+    "description_zh": "1862 年收录于 Jerry Thomas 经典的百年白兰地鸡尾酒，以干邑、杏仁糖浆与安格仕苦精勾勒出顺滑坚果与橡木韵味。",
     "history_zh": "日本鸡尾酒（Japanese cocktail）归属「日式特调」，是颇受欢迎的日式特调配方之一。配方参考 Bar Assistant 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -26326,7 +25990,7 @@
     ],
     "category": "日式特调",
     "base_spirit_id": "whiskey",
-    "description_zh": "以威士忌为核心，搭配苏打水、现榨黄柠檬汁调制的日式特调代表酒款，成品约 35.1% ABV。",
+    "description_zh": "以威士忌为核心，搭配苏打水、现榨黄柠檬汁调制的日式特调代表酒款。",
     "history_zh": "日式威士忌高球（Whisky Highball）归属「日式特调」，是颇受欢迎的日式特调配方之一。配方参考 cocktailclub.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "spirit-forward",
@@ -26354,12 +26018,11 @@
         "is_default": true,
         "creator": null,
         "source_name": "cocktailclub.com / Bar Assistant",
-        "method": "stir",
+        "method": "build",
         "steps_zh": [
-          "在高球杯中放入足量冰块备用。",
-          "在调酒杯中加满厚实方块冰，依次倒入威士忌、苏打水、现榨黄柠檬汁。",
-          "用吧勺平稳搅拌 20–25 秒，直至酒液清澈冰凉、稀释到位。",
-          "滤冰倒入高球杯中，以柑橘皮装饰。"
+          "提前将高球杯冰镇，装满硬质方块冰或整根冰柱。",
+          "倒入威士忌与少量鲜榨柠檬汁轻搅降温，再沿杯壁缓缓补满极冰苏打水。",
+          "用吧勺竖直轻提 1 下即可（切勿大力搅拌散气），以柠檬皮喷香装饰。"
         ],
         "glass": "highball",
         "ice": "cubes",
@@ -26398,102 +26061,6 @@
     "featured": false
   },
   {
-    "id": "for-mezcalicus-sake",
-    "name": "For Mezcalicus Sake",
-    "name_zh": "清酒梅斯卡尔",
-    "aliases": [
-      "For Mezcalicus Sake"
-    ],
-    "category": "日式特调",
-    "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为核心，搭配清酒、意塔利库斯佛手柑利口酒、苦精调制的日式特调代表酒款，成品约 17.3% ABV。",
-    "history_zh": "清酒梅斯卡尔（For Mezcalicus Sake）归属「日式特调」，是颇受欢迎的日式特调配方之一。配方参考 diffordsguide.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
-    "flavor_notes": [
-      "herbal",
-      "smoky",
-      "floral",
-      "dry"
-    ],
-    "tags": [
-      "日式融合",
-      "清酒特调",
-      "平衡适口"
-    ],
-    "difficulty": "medium",
-    "image": {
-      "url": "/images/cocktails/for-mezcalicus-sake.webp",
-      "author": "AI (Gemini)",
-      "license": "MIT / Bar Assistant Data",
-      "source_url": "https://www.diffordsguide.com/cocktails/recipe/31894/for-mezcalicus-sake"
-    },
-    "recipes": [
-      {
-        "id": "for-mezcalicus-sake-standard",
-        "cocktail_id": "for-mezcalicus-sake",
-        "recipe_name": "标准版",
-        "is_default": true,
-        "creator": null,
-        "source_name": "diffordsguide.com / Bar Assistant",
-        "method": "stir",
-        "steps_zh": [
-          "提前将尼克诺拉杯冰镇备用。",
-          "在调酒杯中加满厚实方块冰，依次倒入清酒、梅斯卡尔、意塔利库斯佛手柑利口酒、苦精、盐水溶液。",
-          "用吧勺平稳搅拌 20–25 秒，直至酒液清澈冰凉、稀释到位。",
-          "滤冰倒入尼克诺拉杯中，以青柠片或青柠角装饰。"
-        ],
-        "glass": "nick-and-nora",
-        "ice": "neat",
-        "garnish_zh": "青柠片或青柠角",
-        "estimated_abv": 17.3,
-        "ingredients": [
-          {
-            "ingredient_id": "sake",
-            "amount_ml": 50,
-            "amount_raw": 50,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "mezcal",
-            "amount_ml": 15,
-            "amount_raw": 15,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "italicus-rosolio-di-bergamotto",
-            "amount_ml": 15,
-            "amount_raw": 15,
-            "unit_raw": "ml",
-            "is_optional": false,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "bitters",
-            "amount_ml": 0.2,
-            "amount_raw": 4,
-            "unit_raw": "drop",
-            "is_optional": true,
-            "note_zh": null
-          },
-          {
-            "ingredient_id": "saline-solution",
-            "amount_ml": 0.15,
-            "amount_raw": 3,
-            "unit_raw": "drop",
-            "is_optional": true,
-            "note_zh": null
-          }
-        ],
-        "verification_status": "verified"
-      }
-    ],
-    "verification_status": "verified",
-    "featured": false
-  },
-  {
     "id": "new-fashioned",
     "name": "New Fashioned",
     "name_zh": "清酒新古典",
@@ -26502,7 +26069,7 @@
     ],
     "category": "日式特调",
     "base_spirit_id": "sake",
-    "description_zh": "以清酒为核心，搭配科奇美式开胃酒、红葡萄酒、西柚苦精调制的日式特调代表酒款，成品约 12.3% ABV。",
+    "description_zh": "以清酒为核心，搭配科奇美式开胃酒、红葡萄酒、西柚苦精调制的日式特调代表酒款。",
     "history_zh": "清酒新古典（New Fashioned）归属「日式特调」，是颇受欢迎的日式特调配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -26596,7 +26163,7 @@
     ],
     "category": "日式特调",
     "base_spirit_id": "whiskey",
-    "description_zh": "以威士忌为核心，搭配圣日耳曼接骨木花利口酒、现泡茶汤、苏打水调制的日式特调代表酒款，成品约 9.4% ABV。",
+    "description_zh": "以威士忌为核心，搭配圣日耳曼接骨木花利口酒、现泡茶汤、苏打水调制的日式特调代表酒款。",
     "history_zh": "茶韵高球（Keystone Highball）归属「日式特调」，是颇受欢迎的日式特调配方之一。配方参考 punchdrink.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "citrus",
@@ -26684,7 +26251,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "mezcal",
-    "description_zh": "以梅斯卡尔为核心，搭配黑山阿马罗、奇娜朝鲜蓟苦酒、现榨黄柠檬汁调制的日式特调代表酒款，成品约 8.2% ABV。",
+    "description_zh": "以梅斯卡尔为核心，搭配黑山阿马罗、奇娜朝鲜蓟苦酒、现榨黄柠檬汁调制的日式特调代表酒款。",
     "history_zh": "阿马罗高球（Amaro Highball）归属「Highball 家族」，是颇受欢迎的日式特调配方之一。配方参考 imbibemagazine.com 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "bittersweet",
@@ -26788,7 +26355,7 @@
     ],
     "category": "Highball 家族",
     "base_spirit_id": "rye-whiskey",
-    "description_zh": "以黑麦威士忌为核心，搭配苹果汁调制的日式特调代表酒款，成品约 7.5% ABV。",
+    "description_zh": "以黑麦威士忌为核心，搭配苹果汁调制的日式特调代表酒款。",
     "history_zh": "苹果威士忌高球（Whiskey Apple Highball）归属「Highball 家族」，是颇受欢迎的日式特调配方之一。配方参考 Bar Assistant 与 Bar Assistant 开源酒谱整理，并按居家吧台标准毫升规格校对。",
     "flavor_notes": [
       "oaky",

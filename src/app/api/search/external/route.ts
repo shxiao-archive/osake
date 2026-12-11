@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { loadCocktails } from "@/lib/db";
+import { COCKTAILS } from "@/data/cocktails";
 import { MAX_QUERY_LENGTH } from "@/lib/filters";
 
 export interface ExternalCocktailResult {
@@ -32,6 +32,23 @@ interface RawCocktailDbDrink {
   [key: string]: string | null | undefined;
 }
 
+/** Normalize drink names for accent/punctuation-insensitive dedup (e.g. Piña vs Pina, & vs and). */
+function normalizeKey(raw: string): string {
+  return raw
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/['’`]/g, "")
+    .replace(/[^a-z0-9\u4e00-\u9fff]+/g, " ")
+    .trim();
+}
+
+/** Module-level dedup set computed once (avoids per-request DB queries). */
+const LOCAL_NAME_KEYS = new Set<string>(
+  COCKTAILS.flatMap((c) => [c.name, c.name_zh, ...c.aliases].map(normalizeKey).filter(Boolean))
+);
+
 function parseDrink(d: RawCocktailDbDrink): ExternalCocktailResult | null {
   const id = d.idDrink?.trim();
   const name = d.strDrink?.trim();
@@ -45,13 +62,16 @@ function parseDrink(d: RawCocktailDbDrink): ExternalCocktailResult | null {
     ingredients.push({ name: ing, measure });
   }
 
+  const rawThumb = d.strDrinkThumb?.trim() || "";
+  const thumb = rawThumb.startsWith("https://www.thecocktaildb.com/") ? rawThumb : null;
+
   return {
     id,
     name,
     category: d.strCategory?.trim() || "Cocktail",
     alcoholic: d.strAlcoholic?.trim() || "Alcoholic",
     glass: d.strGlass?.trim() || "Cocktail glass",
-    thumb: d.strDrinkThumb?.trim() || null,
+    thumb,
     instructions: d.strInstructions?.trim() || "",
     ingredients,
     sourceName: "TheCocktailDB",
@@ -71,17 +91,20 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "query_too_long" }, { status: 400 });
   }
 
-  const [{ cocktails }] = await Promise.all([loadCocktails()]);
-  const localNames = new Set(
-    cocktails.flatMap((c) => [c.name.toLowerCase(), c.name_zh.toLowerCase(), ...c.aliases.map((a) => a.toLowerCase())])
-  );
+  // Short-circuit pure Chinese queries since TheCocktailDB only indexes English names.
+  if (/[\u4e00-\u9fff]/.test(q) && !/[a-zA-Z0-9]/.test(q)) {
+    return NextResponse.json<ExternalSearchResponse>(
+      { query: q, results: [], degraded: false },
+      { status: 200 }
+    );
+  }
 
   try {
     const endpoint = `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${encodeURIComponent(q)}`;
     const res = await fetch(endpoint, {
       signal: AbortSignal.timeout(4500),
       headers: { Accept: "application/json" },
-      next: { revalidate: 1800 },
+      cache: "no-store",
     });
 
     if (!res.ok) {
@@ -98,8 +121,7 @@ export async function GET(request: Request) {
     for (const item of rawList) {
       const parsed = parseDrink(item);
       if (!parsed) continue;
-      // Skip cocktails already present in Osake's curated catalog
-      if (localNames.has(parsed.name.toLowerCase())) continue;
+      if (LOCAL_NAME_KEYS.has(normalizeKey(parsed.name))) continue;
       results.push(parsed);
       if (results.length >= 6) break;
     }

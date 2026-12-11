@@ -851,20 +851,6 @@
     "description_zh": "多香果利口酒（Allspice dram）是酒精度约 22.5% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
   },
   {
-    "id": "crushed-ice",
-    "parent_id": null,
-    "name": "Crushed ice",
-    "name_zh": "碎冰",
-    "aliases": [
-      "刨冰"
-    ],
-    "category": "pantry",
-    "abv": 0,
-    "is_alcoholic": false,
-    "is_pantry": true,
-    "description_zh": "用于提基、朱莉普与搅打类鸡尾酒的细碎冰，可用冰袋包裹方冰敲碎自制。"
-  },
-  {
     "id": "rhum-agricole",
     "parent_id": "rum",
     "name": "Rhum agricole",
@@ -1593,16 +1579,16 @@
     "category": "mixer",
     "abv": 0,
     "is_alcoholic": false,
-    "description_zh": "浓郁未过滤苹果汁或低度苹果西打，为秋冬威士忌特调带来饱满果酸与熟苹果香。"
+    "description_zh": "未过滤鲜榨浓缩苹果汁（无酒精 Apple Cider），为秋冬威士忌特调带来饱满果酸与熟苹果香。"
   },
   {
     "id": "malort",
     "parent_id": "amaro",
     "name": "Jeppson's Malört",
-    "name_zh": "马洛特苦艾利口酒",
+    "name_zh": "马洛特草本苦酒",
     "aliases": [
       "Malört",
-      "芝加哥苦艾酒"
+      "芝加哥苦酒"
     ],
     "category": "liqueur",
     "abv": 35,
@@ -1622,71 +1608,6 @@
     "abv": 16,
     "is_alcoholic": true,
     "description_zh": "法式高苦度龙胆根开胃酒，泥土根茎气息与清新苦度鲜明，适合白内格罗尼变体。"
-  },
-  {
-    "id": "amaro-meletti",
-    "parent_id": "amaro",
-    "name": "Amaro Meletti",
-    "name_zh": "梅莱蒂阿马罗",
-    "aliases": [
-      "Meletti"
-    ],
-    "category": "liqueur",
-    "abv": 32,
-    "is_alcoholic": true,
-    "description_zh": "带有藏红花、茴香与花蜜香气的温和意式阿马罗，甜润顺口。"
-  },
-  {
-    "id": "amaro-lazzaroni",
-    "parent_id": "amaro",
-    "name": "Amaro Lazzaroni",
-    "name_zh": "拉扎罗尼阿马罗",
-    "aliases": [
-      "Lazzaroni Amaro"
-    ],
-    "category": "liqueur",
-    "abv": 25,
-    "is_alcoholic": true,
-    "description_zh": "以阿尔卑斯草本浸渍的经典意式阿马罗，焦糖与草药苦甜平衡。"
-  },
-  {
-    "id": "amaro-ramazzotti",
-    "parent_id": "amaro",
-    "name": "Amaro Ramazzotti",
-    "name_zh": "拉马佐蒂阿马罗",
-    "aliases": [
-      "Ramazzotti"
-    ],
-    "category": "liqueur",
-    "abv": 30,
-    "is_alcoholic": true,
-    "description_zh": "米兰百年阿马罗品牌，以 33 种草本和甜苦橙皮制成，带可乐般的香料与柑橘焦糖风味。"
-  },
-  {
-    "id": "amaro-ciociaro",
-    "parent_id": "amaro",
-    "name": "Amaro CioCiaro",
-    "name_zh": "乔查罗阿马罗",
-    "aliases": [
-      "CioCiaro"
-    ],
-    "category": "liqueur",
-    "abv": 30,
-    "is_alcoholic": true,
-    "description_zh": "拉齐奥产区经典阿马罗，风味偏向干橙皮、可可与柔和苦草本。"
-  },
-  {
-    "id": "amaro-sibilla",
-    "parent_id": "amaro",
-    "name": "Amaro Sibilla",
-    "name_zh": "西比拉阿马罗",
-    "aliases": [
-      "Sibilla"
-    ],
-    "category": "liqueur",
-    "abv": 34,
-    "is_alcoholic": true,
-    "description_zh": "采用蜂蜜甜化与高山根茎草本慢熬的深度干型阿马罗，烟熏草药感突出。"
   },
   {
     "id": "salers",
@@ -1788,20 +1709,6 @@
     "description_zh": "带来冲鼻辛香与厚实咸鲜风味的根茎调味料，常用于血腥玛丽和血腥凯撒。"
   },
   {
-    "id": "fino",
-    "parent_id": "sherry",
-    "name": "Fino Sherry",
-    "name_zh": "菲诺干雪莉酒",
-    "aliases": [
-      "Fino",
-      "极干雪莉酒"
-    ],
-    "category": "fortified-wine",
-    "abv": 15,
-    "is_alcoholic": true,
-    "description_zh": "在酒花酵母膜下陈酿的极干型雪莉酒，带有杏仁、海风咸鲜与青苹果脆感。"
-  },
-  {
     "id": "underberg",
     "parent_id": "bitters",
     "name": "Underberg",
@@ -1883,33 +1790,19 @@
     "description_zh": "以芹菜籽、生姜与柠檬皮浸渍的清新草本苦精，能为马天尼、金汤力与咸鲜酒款增添绿色鲜味。"
   },
   {
-    "id": "ting",
-    "parent_id": null,
-    "name": "Ting Grapefruit Soda",
-    "name_zh": "牙买加西柚汽水",
-    "aliases": [
-      "Ting",
-      "西柚汽水",
-      "Grapefruit Soda"
-    ],
-    "category": "mixer",
-    "abv": 0,
-    "is_alcoholic": false,
-    "description_zh": "牙买加国民级西柚风味碳酸饮料，酸甜微苦，与高酯牙买加朗姆是绝配（可用优质西柚汽水替代）。"
-  },
-  {
     "id": "gardenia-mix",
     "parent_id": null,
     "name": "Gardenia Mix",
-    "name_zh": "栀子花黄油糖浆",
+    "name_zh": "加德尼亚黄油蜂蜜糖浆",
     "aliases": [
+      "Gardenia Mix",
       "Donn's Gardenia Mix",
-      "提基黄油蜂蜜糖浆"
+      "提基黄油糖浆"
     ],
     "category": "syrup",
     "abv": 0,
     "is_alcoholic": false,
-    "description_zh": "提基宗师 Donn Beach 秘方，赋予珍珠潜艇丝滑馥郁口感。【居家自制】软化无盐黄油 30g + 蜂蜜 30ml + 香草糖浆 15ml + 肉桂糖浆 7.5ml + 多香果甜酒 7.5ml 充分搅打融合；冷藏保存约 2 周，用前略微回温。"
+    "description_zh": "提基宗师 Donn Beach 秘方（不含栀子花），赋予珍珠潜水员丝滑馥郁口感。【居家自制】软化无盐黄油 30g + 蜂蜜 30ml + 香草糖浆 15ml + 肉桂糖浆 7.5ml + 多香果甜酒 7.5ml 搅打融合；冷藏保存约 2 周，用前略微回温。"
   },
   {
     "id": "barbados-rum",

@@ -63,12 +63,12 @@ export function CocktailCard({ cocktail, missingLabel }: CocktailCardProps) {
           </span>
         )}
 
-        {/* Bottom-right ABV capsule */}
-        <span className="tabular-nums absolute right-2.5 bottom-2.5 rounded-full border border-subtle bg-canvas/80 px-2 py-0.5 text-[11px] font-medium text-primary/90 backdrop-blur-sm">
-          {defaultRecipe.estimated_abv === 0
-            ? "0% 无酒精"
-            : `~${defaultRecipe.estimated_abv}% ABV`}
-        </span>
+        {/* Bottom-right non-alcoholic badge (only for zero-proof drinks) */}
+        {(defaultRecipe.estimated_abv === 0 || cocktail.base_spirit_id === "non-alcoholic") && (
+          <span className="absolute right-2.5 bottom-2.5 rounded-full border border-subtle bg-canvas/80 px-2 py-0.5 text-[11px] font-medium text-primary/90 backdrop-blur-sm">
+            无酒精
+          </span>
+        )}
       </div>
 
       {/* Favorite button sits above the stretched link so it stays clickable */}

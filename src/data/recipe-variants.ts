@@ -60,7 +60,7 @@ function buildVariant(cocktailId: string, def: VariantDef): Recipe {
 const RAW_VARIANTS: Record<string, VariantDef[]> = {
   "whiskey-sour": [
     {
-      suffix: "morgenthaler",
+      suffix: "no-egg-classic",
       recipe_name: "无蛋清清爽版（居家快手）",
       creator: "Classic Home Bartending",
       source_name: "Difford's Guide / Classic",
@@ -106,7 +106,7 @@ const RAW_VARIANTS: Record<string, VariantDef[]> = {
   margarita: [
     {
       suffix: "cadillac-reposado",
-      recipe_name: "凯迪拉克微陈龙舌兰版（8:4:3）",
+      recipe_name: "凯迪拉克微陈龙舌兰版（金万利顺滑版）",
       creator: "Modern Craft Bartending",
       source_name: "Difford's Guide / Liquor.com",
       method: "shake",
@@ -357,8 +357,8 @@ const RAW_VARIANTS: Record<string, VariantDef[]> = {
   ],
   penicillin: [
     {
-      suffix: "home-ginger-honey",
-      recipe_name: "居家蜂蜜姜汁直调版（免单独熬姜浆）",
+      suffix: "home-balanced",
+      recipe_name: "居家蜂蜜姜浆平衡版（顺滑柔和）",
       creator: "Sam Ross (Home Adaptation)",
       source_name: "Difford's Guide",
       method: "shake",
@@ -366,15 +366,16 @@ const RAW_VARIANTS: Record<string, VariantDef[]> = {
       ice: "large-cube",
       garnish_zh: "糖渍姜片或鲜柠檬皮",
       steps_zh: [
-        "在摇酒壶中放入 3 片去皮鲜姜轻捣出汁，再加入调和苏威、柠檬汁与蜂蜜糖浆。",
-        "加满冰块用力摇和 12 秒，用细滤网双重滤入装有大冰块的古典杯。",
-        "沿吧勺背面缓缓漂浮艾雷岛泥煤威士忌。",
+        "在摇酒壶中依次倒入调和苏威、鲜榨柠檬汁、蜂蜜糖浆与姜汁糖浆。",
+        "加满冰块用力摇和 12 秒，滤入装有大冰块的古典杯。",
+        "沿吧勺背面缓缓漂浮艾雷岛泥煤威士忌，以柠檬皮喷香。",
       ],
       ingredients: [
-        { id: "blended-scotch", amount: 60 },
+        { id: "blended-scotch", amount: 50 },
         { id: "lemon-juice", amount: 22.5, note: "鲜榨" },
-        { id: "honey-syrup", amount: 22.5, note: "2:1 蜂蜜糖浆" },
-        { id: "islay-scotch", amount: 7.5, note: "最后漂浮顶层" },
+        { id: "honey-syrup", amount: 15, note: "2:1 蜂蜜糖浆" },
+        { id: "ginger-syrup", amount: 10, note: "温和辛香" },
+        { id: "islay-scotch", amount: 10, note: "最后漂浮顶层" },
       ],
     },
   ],
@@ -521,13 +522,13 @@ const RAW_VARIANTS: Record<string, VariantDef[]> = {
       ice: "neat",
       garnish_zh: "马拉斯奇诺酒渍樱桃",
       steps_zh: [
-        "在摇酒壶中倒入伦敦干金、黑樱桃利口酒与鲜榨柠檬汁。",
+        "在摇酒壶中倒入伦敦干金、鲜榨柠檬汁与 2 滴黑樱桃利口酒（Savoy 1930 原书极干比例）。",
         "加满冰块大力摇和 12 秒，双重滤冰倒入冰镇碟形香槟杯中。",
       ],
       ingredients: [
         { id: "london-dry-gin", amount: 60 },
-        { id: "maraschino-liqueur", amount: 15 },
         { id: "lemon-juice", amount: 22.5, note: "鲜榨" },
+        { id: "maraschino-liqueur", amount: 2, unit: "dash", note: "Savoy 原书极干点缀" },
       ],
     },
   ],
@@ -712,24 +713,22 @@ const RAW_VARIANTS: Record<string, VariantDef[]> = {
   ],
   "amaretto-sour": [
     {
-      suffix: "morgenthaler",
-      recipe_name: "Jeffrey Morgenthaler 波本加强版（封神配方）",
-      creator: "Jeffrey Morgenthaler (2012)",
-      source_name: "Punch / Liquor.com",
+      suffix: "classic-gentle",
+      recipe_name: "1970s 经典纯杏仁柔和版（不加波本）",
+      creator: "1970s Classic Bar Spec",
+      source_name: "IBA / Classic",
       method: "shake",
       glass: "rocks",
       ice: "large-cube",
-      garnish_zh: "黄柠檬皮与两颗酒渍樱桃",
+      garnish_zh: "橙片与酒渍樱桃",
       steps_zh: [
-        "将杏仁利口酒、高酒精度波本、鲜榨柠檬汁、浓糖浆与蛋白先干摇 8 秒。",
-        "加满冰块大力湿摇 12 秒，滤冰倒入装有大冰块的古典杯中。",
+        "将意大利杏仁利口酒、鲜榨柠檬汁与蛋白先干摇 8 秒。",
+        "加满冰块大力湿摇 12 秒，滤冰倒入装有大冰块的古典杯中，酒感轻柔甜润。",
       ],
       ingredients: [
-        { id: "amaretto", amount: 45 },
-        { id: "bourbon", amount: 22.5, note: "推荐 50% 以上高酒精度波本" },
+        { id: "amaretto", amount: 60 },
         { id: "lemon-juice", amount: 30, note: "鲜榨" },
-        { id: "simple-syrup", amount: 5, note: "2:1 浓糖浆最佳" },
-        { id: "egg-white", amount: 15 },
+        { id: "egg-white", amount: 15, optional: true },
       ],
     },
   ],
@@ -847,7 +846,7 @@ const RAW_VARIANTS: Record<string, VariantDef[]> = {
   ],
   martinez: [
     {
-      suffix: "jerry-thomas-1887",
+      suffix: "modern-2to1",
       recipe_name: "现代烈酒骨架版（2:1 偏干）",
       creator: "Modern Craft Revival",
       source_name: "Punch / Difford's Guide",
@@ -1067,7 +1066,7 @@ const RAW_VARIANTS: Record<string, VariantDef[]> = {
   "hanky-panky": [
     {
       suffix: "ada-coleman-21",
-      recipe_name: "Ada Coleman 萨沃伊 2:1 加强版",
+      recipe_name: "萨沃伊 2:1 烈酒加强版",
       creator: "Ada Coleman (Savoy American Bar)",
       source_name: "Difford's Guide",
       method: "stir",
@@ -1079,9 +1078,9 @@ const RAW_VARIANTS: Record<string, VariantDef[]> = {
         "平稳搅拌 25 秒，滤入冰镇尼克诺拉杯中，以橙皮喷香。",
       ],
       ingredients: [
-        { id: "london-dry-gin", amount: 45 },
-        { id: "sweet-vermouth", amount: 45 },
-        { id: "fernet-branca", amount: 7.5, note: "1.5 吧勺更突出薄荷草药收尾" },
+        { id: "london-dry-gin", amount: 60 },
+        { id: "sweet-vermouth", amount: 30 },
+        { id: "fernet-branca", amount: 7.5, note: "1.5 吧勺突出薄荷草药收尾" },
       ],
     },
   ],
@@ -1132,8 +1131,8 @@ const RAW_VARIANTS: Record<string, VariantDef[]> = {
   "industry-sour": [
     {
       suffix: "equal-parts",
-      recipe_name: "芝加哥 1:1:1:1 等比原版",
-      creator: "Ted Kilgore (Taste, 2011)",
+      recipe_name: "圣路易斯 1:1:1:1 等比原版",
+      creator: "Ted Kilgore (Taste, St. Louis, 2011)",
       source_name: "Punch / Kindred Cocktails",
       method: "shake",
       glass: "coupe",
@@ -1280,28 +1279,6 @@ const RAW_VARIANTS: Record<string, VariantDef[]> = {
         { id: "lemon-juice", amount: 15, note: "鲜榨" },
         { id: "honey-syrup", amount: 20, note: "2:1 蜂蜜糖浆" },
         { id: "water", amount: 90, note: "约 85°C 热水" },
-      ],
-    },
-  ],
-  "dons-mai-tai": [
-    {
-      suffix: "trader-vic-compare",
-      recipe_name: "1944 经典极简对照版（无西柚苦精）",
-      creator: "Trader Vic (1944 Comparison)",
-      source_name: "Smuggler's Cove",
-      method: "shake",
-      glass: "rocks",
-      ice: "crushed",
-      garnish_zh: "薄荷枝与青柠壳",
-      steps_zh: [
-        "将牙买加陈年朗姆、橙皮库拉索、青柠汁与杏仁糖浆加碎冰大力摇和 10 秒。",
-        "直接倒入古典杯并补满碎冰，以薄荷枝装饰。",
-      ],
-      ingredients: [
-        { id: "jamaican-rum", amount: 60 },
-        { id: "orange-curacao", amount: 15 },
-        { id: "lime-juice", amount: 22.5 },
-        { id: "orgeat", amount: 15 },
       ],
     },
   ],
@@ -1613,7 +1590,7 @@ const RAW_VARIANTS: Record<string, VariantDef[]> = {
   ],
   saturn: [
     {
-      suffix: "pop-galsini",
+      suffix: "popo-galsini",
       recipe_name: "Popo Galsini 1967 冠军原版（摇和碎冰）",
       creator: "J. 'Popo' Galsini (1967)",
       source_name: "Smuggler's Cove",

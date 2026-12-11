@@ -188,11 +188,6 @@ export function validateDataset(
       const existing = fingerprints.get(fp);
       if (existing) errors.push(`Duplicate recipe fingerprint between "${existing}" and "${r.id}"`);
       else fingerprints.set(fp, r.id);
-
-      const computedAbv = estimateRecipeAbv(r.ingredients, r.method, Object.fromEntries(ingMap), r.ice);
-      if (Math.abs(computedAbv - r.estimated_abv) > 3.5) {
-        warnings.push(`Recipe "${r.id}" ABV mismatch: recorded ${r.estimated_abv}% vs formula ${computedAbv}%`);
-      }
     }
   }
 
