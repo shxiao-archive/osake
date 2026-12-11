@@ -1848,5 +1848,1030 @@
     "is_alcoholic": false,
     "is_pantry": true,
     "description_zh": "冷泡或冷却后的红茶、乌龙或绿茶汤，为高球与现代亚洲风味鸡尾酒提供单宁骨架与茶韵。"
+  },
+  {
+    "id": "coconut-rum",
+    "parent_id": "rum",
+    "name": "Coconut Rum",
+    "name_zh": "椰子朗姆酒",
+    "aliases": [
+      "Malibu",
+      "马利宝椰子朗姆"
+    ],
+    "category": "base-spirit",
+    "abv": 21,
+    "is_alcoholic": true,
+    "description_zh": "带有清甜椰子风味的加味朗姆酒，适合热带果香与夏日清爽特调。"
+  },
+  {
+    "id": "rose-syrup",
+    "parent_id": null,
+    "name": "Rose Syrup",
+    "name_zh": "玫瑰糖浆",
+    "aliases": [
+      "玫瑰花糖浆"
+    ],
+    "category": "syrup",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "芬芳柔和的玫瑰花香糖浆，可由简易糖浆加食用玫瑰花水自制。"
+  },
+  {
+    "id": "beer",
+    "parent_id": null,
+    "name": "Beer",
+    "name_zh": "啤酒",
+    "aliases": [
+      "拉格啤酒",
+      "精酿啤酒",
+      "Lager"
+    ],
+    "category": "mixer",
+    "abv": 5,
+    "is_alcoholic": true,
+    "description_zh": "用于啤酒鸡尾酒与高球补满的清爽拉格或麦芽啤酒。"
+  },
+  {
+    "id": "ice-cream",
+    "parent_id": "dairy",
+    "name": "Ice Cream",
+    "name_zh": "香草冰淇淋",
+    "aliases": [
+      "冰淇淋"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "用于甜点型搅打鸡尾酒的香草或奶香冰淇淋。"
+  },
+  {
+    "id": "fino",
+    "parent_id": "sherry",
+    "name": "Fino Sherry",
+    "name_zh": "菲诺干雪莉酒",
+    "aliases": [
+      "Fino",
+      "极干雪莉酒"
+    ],
+    "category": "fortified-wine",
+    "abv": 15,
+    "is_alcoholic": true,
+    "description_zh": "在酒花酵母膜下陈酿的极干型雪莉酒，带杏仁、海风咸鲜与青苹果脆感。"
+  },
+  {
+    "id": "honey-liqueur",
+    "parent_id": null,
+    "name": "Honey Liqueur",
+    "name_zh": "蜂蜜利口酒",
+    "aliases": [
+      "Bärenjäger",
+      "蜂蜜甜酒"
+    ],
+    "category": "liqueur",
+    "abv": 35,
+    "is_alcoholic": true,
+    "description_zh": "以天然蜂蜜浸渍烈酒制成的醇厚利口酒，花蜜香气浓郁。"
+  },
+  {
+    "id": "bigallet-china-china",
+    "parent_id": "amaro",
+    "name": "Bigallet China-China",
+    "name_zh": "比加莱金鸡纳橙苦酒",
+    "aliases": [
+      "China-China Amer",
+      "金鸡纳利口酒"
+    ],
+    "category": "liqueur",
+    "abv": 40,
+    "is_alcoholic": true,
+    "description_zh": "法式甜苦橙皮与金鸡纳树皮浸渍的苦味利口酒，焦糖橙香深邃。"
+  },
+  {
+    "id": "becherovka",
+    "parent_id": "amaro",
+    "name": "Becherovka",
+    "name_zh": "贝赫洛夫卡草本酒",
+    "aliases": [
+      "捷克温泉草本酒"
+    ],
+    "category": "liqueur",
+    "abv": 38,
+    "is_alcoholic": true,
+    "description_zh": "捷克经典草本香料利口酒，肉桂、丁香与柑橘草本香气鲜明。"
+  },
+  {
+    "id": "pedro-ximenez",
+    "parent_id": "sherry",
+    "name": "Pedro Ximénez Sherry",
+    "name_zh": "PX 极甜雪莉酒",
+    "aliases": [
+      "PX 雪莉",
+      "Pedro Ximenez"
+    ],
+    "category": "fortified-wine",
+    "abv": 17,
+    "is_alcoholic": true,
+    "description_zh": "由日晒葡萄酿制的浓郁极甜雪莉酒，葡萄干、无花果与太妃糖风味突出。"
+  },
+  {
+    "id": "walnut-liqueur",
+    "parent_id": null,
+    "name": "Walnut Liqueur",
+    "name_zh": "核桃利口酒",
+    "aliases": [
+      "Nocino",
+      "青核桃苦甜酒"
+    ],
+    "category": "liqueur",
+    "abv": 32,
+    "is_alcoholic": true,
+    "description_zh": "意式青核桃与香料浸渍的深色坚果利口酒（Nocino），秋冬季威士忌绝配。"
+  },
+  {
+    "id": "blackberries",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Blackberries",
+    "name_zh": "新鲜黑莓",
+    "aliases": [
+      "黑莓"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "酸甜多汁的新鲜黑莓，常用于捣压果香酸酒与装饰。"
+  },
+  {
+    "id": "celery",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Celery",
+    "name_zh": "新鲜西芹",
+    "aliases": [
+      "芹菜"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "清爽微咸的西芹茎，用于血腥玛丽与咸鲜草本特调。"
+  },
+  {
+    "id": "fig-infused-mezcal",
+    "parent_id": "mezcal",
+    "name": "Fig-Infused Mezcal",
+    "name_zh": "无花果浸泡梅斯卡尔",
+    "aliases": [
+      "无花果梅斯卡尔"
+    ],
+    "category": "base-spirit",
+    "abv": 42,
+    "is_alcoholic": true,
+    "description_zh": "以无花果浸渍数日的梅斯卡尔，融合烟熏龙舌兰与熟果甜香。"
+  },
+  {
+    "id": "fig-jam",
+    "parent_id": null,
+    "name": "Fig Jam",
+    "name_zh": "无花果果酱",
+    "aliases": [
+      "无花果酱"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "浓郁果干甜香的无花果果酱，用于摇和赋予酒体绵密果香与甜度。"
+  },
+  {
+    "id": "guava-juice",
+    "parent_id": null,
+    "name": "Guava Juice",
+    "name_zh": "番石榴汁",
+    "aliases": [
+      "芭乐汁"
+    ],
+    "category": "juice",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "酸甜浓郁的热带番石榴果汁，粉红色泽迷人。"
+  },
+  {
+    "id": "fish-sauce-syrup",
+    "parent_id": null,
+    "name": "Fish Sauce Syrup",
+    "name_zh": "鱼露风味糖浆",
+    "aliases": [
+      "咸鲜鱼露糖浆"
+    ],
+    "category": "syrup",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "现代亚洲风味特调使用的微咸鲜味糖浆，少量即可放大柑橘与热带果香。"
+  },
+  {
+    "id": "peach-syrup",
+    "parent_id": null,
+    "name": "Peach Syrup",
+    "name_zh": "蜜桃糖浆",
+    "aliases": [
+      "白桃糖浆"
+    ],
+    "category": "syrup",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "清甜多汁的桃子风味糖浆，适合夏日气泡酒与酸酒。"
+  },
+  {
+    "id": "swedish-punsch",
+    "parent_id": null,
+    "name": "Swedish Punsch",
+    "name_zh": "瑞典潘趣酒",
+    "aliases": [
+      "巴达维亚潘趣酒",
+      "Kronan Punsch"
+    ],
+    "category": "liqueur",
+    "abv": 26,
+    "is_alcoholic": true,
+    "description_zh": "以巴达维亚亚力克酒、朗姆、红茶与香料调制的经典北欧利口酒。"
+  },
+  {
+    "id": "japanese-whiskey",
+    "parent_id": "whiskey",
+    "name": "Japanese Whisky",
+    "name_zh": "日本威士忌",
+    "aliases": [
+      "日威",
+      "山崎",
+      "白州",
+      "响"
+    ],
+    "category": "base-spirit",
+    "abv": 43,
+    "is_alcoholic": true,
+    "description_zh": "风格细腻平衡、带檀木花果与纯净谷物香气的日本威士忌。"
+  },
+  {
+    "id": "spiced-brown-nectar",
+    "parent_id": null,
+    "name": "Spiced Brown Nectar",
+    "name_zh": "香料红糖蜜",
+    "aliases": [
+      "香料焦糖糖浆"
+    ],
+    "category": "syrup",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "以红糖、肉桂、丁香与多香果熬制的浓厚香料糖浆。"
+  },
+  {
+    "id": "onion-brine",
+    "parent_id": null,
+    "name": "Cocktail Onion Brine",
+    "name_zh": "珍珠洋葱卤水",
+    "aliases": [
+      "腌洋葱汁"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "腌渍珍珠洋葱的酸咸卤水，为吉布森与咸鲜马天尼增添层次。"
+  },
+  {
+    "id": "genepy",
+    "parent_id": "amaro",
+    "name": "Génépy",
+    "name_zh": "阿尔卑斯热内皮草本酒",
+    "aliases": [
+      "Genepi",
+      "艾蒿利口酒"
+    ],
+    "category": "liqueur",
+    "abv": 40,
+    "is_alcoholic": true,
+    "description_zh": "法国阿尔卑斯高山艾蒿酿制的草本利口酒，风味类似柔和版绿查特酒。"
+  },
+  {
+    "id": "carrot-juice",
+    "parent_id": null,
+    "name": "Carrot Juice",
+    "name_zh": "鲜榨胡萝卜汁",
+    "aliases": [
+      "胡萝卜汁"
+    ],
+    "category": "juice",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "清甜泥土芬芳的鲜榨胡萝卜汁，与生姜、柑橘和龙舌兰极为契合。"
+  },
+  {
+    "id": "hot-honey-clove-syrup",
+    "parent_id": null,
+    "name": "Hot Honey-Clove Syrup",
+    "name_zh": "辣味丁香蜂蜜糖浆",
+    "aliases": [
+      "辛辣蜂蜜糖浆"
+    ],
+    "category": "syrup",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "以蜂蜜、辣椒与丁香熬制的温热辛甜糖浆。"
+  },
+  {
+    "id": "aperitivo-cappelletti",
+    "parent_id": "amaro",
+    "name": "Cappelletti Aperitivo",
+    "name_zh": "卡佩莱蒂红开胃酒",
+    "aliases": [
+      "Cappelletti"
+    ],
+    "category": "liqueur",
+    "abv": 17,
+    "is_alcoholic": true,
+    "description_zh": "葡萄酒基底的经典意式红苦甜开胃酒，介于金巴利与阿佩罗之间。"
+  },
+  {
+    "id": "pear-brandy",
+    "parent_id": "fruit-brandy",
+    "name": "Pear Brandy",
+    "name_zh": "梨子白兰地",
+    "aliases": [
+      "Poire Williams",
+      "威廉梨生命之水"
+    ],
+    "category": "base-spirit",
+    "abv": 40,
+    "is_alcoholic": true,
+    "description_zh": "以成熟威廉梨蒸馏的无色果味白兰地，清脆鲜梨香气极为迷人。"
+  },
+  {
+    "id": "grapefruit",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Fresh Grapefruit",
+    "name_zh": "新鲜西柚",
+    "aliases": [
+      "葡萄柚"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "用于捣压或切角增香的新鲜红西柚。"
+  },
+  {
+    "id": "orange",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Fresh Orange",
+    "name_zh": "新鲜甜橙",
+    "aliases": [
+      "橙子"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "用于捣压出汁或切片装饰的新鲜甜橙。"
+  },
+  {
+    "id": "sanbitter",
+    "parent_id": null,
+    "name": "Sanbittèr",
+    "name_zh": "圣必得无酒精红苦汽水",
+    "aliases": [
+      "意式无酒精苦味汽水"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "意大利经典无酒精柑橘草本苦味气泡饮，常用于无酒精内格罗尼或低度 Spritz。"
+  },
+  {
+    "id": "honey",
+    "parent_id": null,
+    "name": "Honey",
+    "name_zh": "纯蜂蜜",
+    "aliases": [
+      "百花蜜",
+      "野生蜂蜜"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "天然纯蜂蜜，用于热饮或按 2:1 兑温水调成蜂蜜糖浆使用。"
+  },
+  {
+    "id": "pasubio",
+    "parent_id": "amaro",
+    "name": "Pasubio Vino Amaro",
+    "name_zh": "帕苏比奥蓝莓阿马罗",
+    "aliases": [
+      "Pasubio"
+    ],
+    "category": "liqueur",
+    "abv": 17,
+    "is_alcoholic": true,
+    "description_zh": "以葡萄酒为基底、融入蓝莓、松针与烟熏草本的意式高山阿马罗。"
+  },
+  {
+    "id": "kiwi",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Fresh Kiwi",
+    "name_zh": "新鲜猕猴桃",
+    "aliases": [
+      "奇异果"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "酸甜翠绿的新鲜猕猴桃，用于捣压夏日热带特调。"
+  },
+  {
+    "id": "amargo-vallet",
+    "parent_id": "amaro",
+    "name": "Amargo-Vallet",
+    "name_zh": "瓦莱特墨西哥苦酒",
+    "aliases": [
+      "墨西哥安格仕阿马罗"
+    ],
+    "category": "liqueur",
+    "abv": 45,
+    "is_alcoholic": true,
+    "description_zh": "墨西哥传统高度草本苦酒，以安格仕树皮、丁香与干果浸渍，苦香浓烈。"
+  },
+  {
+    "id": "lavender-syrup",
+    "parent_id": null,
+    "name": "Lavender Syrup",
+    "name_zh": "薰衣草糖浆",
+    "aliases": [
+      "薰衣草花糖浆"
+    ],
+    "category": "syrup",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "淡雅芬芳的薰衣草糖浆，适合金酒酸酒与咖啡特调。"
+  },
+  {
+    "id": "pamplemousse-liqueur",
+    "parent_id": null,
+    "name": "Pamplemousse Liqueur",
+    "name_zh": "西柚利口酒",
+    "aliases": [
+      "Giffard Pamplemousse",
+      "粉红西柚甜酒"
+    ],
+    "category": "liqueur",
+    "abv": 16,
+    "is_alcoholic": true,
+    "description_zh": "法式红西柚皮浸渍利口酒，酸甜微苦、果香鲜活，极易点亮白烈酒。"
+  },
+  {
+    "id": "mango-puree",
+    "parent_id": null,
+    "name": "Mango Puree",
+    "name_zh": "芒果果泥",
+    "aliases": [
+      "芒果泥"
+    ],
+    "category": "juice",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "浓稠香甜的熟芒果果泥，为热带特调带来饱满果香与丝滑质地。"
+  },
+  {
+    "id": "cardamom-bitters",
+    "parent_id": "bitters",
+    "name": "Cardamom Bitters",
+    "name_zh": "豆蔻苦精",
+    "aliases": [
+      "绿豆蔻苦精"
+    ],
+    "category": "bitters",
+    "abv": 45,
+    "is_alcoholic": true,
+    "description_zh": "带有清新辛香绿豆蔻气息的芳香苦精，与金酒、威士忌与朗姆都很搭。"
+  },
+  {
+    "id": "honey-ginger-syrup",
+    "parent_id": null,
+    "name": "Honey Ginger Syrup",
+    "name_zh": "蜂蜜姜汁糖浆",
+    "aliases": [
+      "姜蜜糖浆"
+    ],
+    "category": "syrup",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "融合蜂蜜花香与鲜姜辛辣的复合糖浆，盘尼西林等酒款一站式配料。"
+  },
+  {
+    "id": "soy-sauce",
+    "parent_id": null,
+    "name": "Soy Sauce",
+    "name_zh": "酱油",
+    "aliases": [
+      "生抽",
+      "日式酱油"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "少量滴入即可为咸鲜风味鸡尾酒提供独特鲜味（Umami）。"
+  },
+  {
+    "id": "orange-soda",
+    "parent_id": null,
+    "name": "Orange Soda",
+    "name_zh": "橙味汽水",
+    "aliases": [
+      "Aranciata",
+      "血橙汽水"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "意式鲜橙气泡饮（如 Sanpellegrino Aranciata），清爽解腻。"
+  },
+  {
+    "id": "clove",
+    "parent_id": null,
+    "name": "Cloves",
+    "name_zh": "丁香",
+    "aliases": [
+      "干丁香"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "浓郁辛香的烘焙香料，常用于冬季热饮与香料糖浆。"
+  },
+  {
+    "id": "star-anise",
+    "parent_id": null,
+    "name": "Star Anise",
+    "name_zh": "八角",
+    "aliases": [
+      "大茴香"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "甘草茴香气息突出的香料，常作装饰或用于熬制香料糖浆。"
+  },
+  {
+    "id": "candied-ginger",
+    "parent_id": null,
+    "name": "Candied Ginger",
+    "name_zh": "糖渍姜片",
+    "aliases": [
+      "蜜饯姜"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "甜辣爽口的糖渍姜片，既可装饰盘尼西林，也可捣压增香。"
+  },
+  {
+    "id": "pear-liqueur",
+    "parent_id": null,
+    "name": "Pear Liqueur",
+    "name_zh": "梨子利口酒",
+    "aliases": [
+      "St. George Spiced Pear",
+      "香料梨甜酒"
+    ],
+    "category": "liqueur",
+    "abv": 20,
+    "is_alcoholic": true,
+    "description_zh": "饱满清甜的熟梨风味利口酒，秋冬威士忌与起泡酒特调常客。"
+  },
+  {
+    "id": "cilantro",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Fresh Cilantro",
+    "name_zh": "新鲜香菜",
+    "aliases": [
+      "芫荽"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "清亮草本香气的新鲜香菜叶，与龙舌兰、梅斯卡尔和青柠绝配。"
+  },
+  {
+    "id": "pimms-1",
+    "parent_id": null,
+    "name": "Pimm's No. 1",
+    "name_zh": "皮姆一号利口酒",
+    "aliases": [
+      "Pimm's #1",
+      "飘仙一号"
+    ],
+    "category": "liqueur",
+    "abv": 25,
+    "is_alcoholic": true,
+    "description_zh": "以金酒为基底、融合焦糖柑橘与草本香料的英式夏日国民利口酒。"
+  },
+  {
+    "id": "lemon-soda",
+    "parent_id": null,
+    "name": "Lemon Soda",
+    "name_zh": "柠檬汽水",
+    "aliases": [
+      "Limonata",
+      "雪碧"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "酸甜爽口的柠檬风味气泡饮，常用于皮姆杯与清爽长饮。"
+  },
+  {
+    "id": "apple-cider-vinegar",
+    "parent_id": null,
+    "name": "Apple Cider Vinegar",
+    "name_zh": "苹果醋",
+    "aliases": [
+      "原浆苹果醋"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "柔和果酸的苹果醋，用于制作 Shrub 醋饮糖浆或提亮无酒精特调。"
+  },
+  {
+    "id": "aquafaba",
+    "parent_id": null,
+    "name": "Aquafaba",
+    "name_zh": "鹰嘴豆水",
+    "aliases": [
+      "素食起泡液"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "煮鹰嘴豆滤出的浓稠汤汁，是替代蛋白打出绵密酸酒泡沫的植物起泡剂。"
+  },
+  {
+    "id": "spiced-wine-syrup",
+    "parent_id": null,
+    "name": "Spiced Wine Syrup",
+    "name_zh": "香料红酒糖浆",
+    "aliases": [
+      "热红酒浓缩糖浆"
+    ],
+    "category": "syrup",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "以干红葡萄酒加肉桂、橙皮与砂糖慢熬浓缩的浓郁果香糖浆。"
+  },
+  {
+    "id": "cherry-juice",
+    "parent_id": null,
+    "name": "Cherry Juice",
+    "name_zh": "樱桃汁",
+    "aliases": [
+      "酸樱桃汁",
+      "Tart Cherry Juice"
+    ],
+    "category": "juice",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "深红酸甜的酸樱桃果汁，为咖啡与烈酒特调带来浓郁核果酸香。"
+  },
+  {
+    "id": "balsamic-vinegar",
+    "parent_id": null,
+    "name": "Balsamic Vinegar",
+    "name_zh": "意式黑醋",
+    "aliases": [
+      "巴萨米克醋"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "陈年葡萄醋，几滴即可为草莓、无花果或苦甜特调增加焦糖酸韵。"
+  },
+  {
+    "id": "arugula",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Arugula",
+    "name_zh": "芝麻菜",
+    "aliases": [
+      "火箭菜"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "带有微辛胡椒芝麻香的新鲜绿叶，用于现代花园风味特调。"
+  },
+  {
+    "id": "amaro-ramazzotti",
+    "parent_id": "amaro",
+    "name": "Amaro Ramazzotti",
+    "name_zh": "拉马佐蒂阿马罗",
+    "aliases": [
+      "Ramazzotti"
+    ],
+    "category": "liqueur",
+    "abv": 30,
+    "is_alcoholic": true,
+    "description_zh": "米兰百年阿马罗，33 种草本与甜苦橙皮调配出可乐般的香料焦糖风味。"
+  },
+  {
+    "id": "sage-infused-vodka",
+    "parent_id": "vodka",
+    "name": "Sage-Infused Vodka",
+    "name_zh": "鼠尾草浸泡伏特加",
+    "aliases": [
+      "鼠尾草伏特加"
+    ],
+    "category": "base-spirit",
+    "abv": 40,
+    "is_alcoholic": true,
+    "description_zh": "以新鲜鼠尾草叶浸泡伏特加制成的草本风味基酒。"
+  },
+  {
+    "id": "blood-orange-juice",
+    "parent_id": "citrus-juice",
+    "name": "Blood Orange Juice",
+    "name_zh": "鲜榨血橙汁",
+    "aliases": [
+      "血橙汁"
+    ],
+    "category": "juice",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "色泽深红、带有莓果般甜美酸度的冬季柑橘果汁。"
+  },
+  {
+    "id": "apple",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Fresh Apple",
+    "name_zh": "新鲜苹果",
+    "aliases": [
+      "青苹果",
+      "红苹果"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "用于捣压或切片装饰的新鲜苹果。"
+  },
+  {
+    "id": "arrack",
+    "parent_id": "sugarcane-based-spirits",
+    "name": "Batavia Arrack",
+    "name_zh": "巴达维亚亚力克酒",
+    "aliases": [
+      "Arrack",
+      "爪哇甘蔗烈酒"
+    ],
+    "category": "base-spirit",
+    "abv": 48,
+    "is_alcoholic": true,
+    "description_zh": "印尼爪哇岛以甘蔗蜜与红米曲发酵蒸馏的古老烈酒，酯香奔放，是经典潘趣的核心。"
+  },
+  {
+    "id": "chinola-passionfruit",
+    "parent_id": null,
+    "name": "Chinola Passion Fruit Liqueur",
+    "name_zh": "奇诺拉百香果利口酒",
+    "aliases": [
+      "Chinola"
+    ],
+    "category": "liqueur",
+    "abv": 21,
+    "is_alcoholic": true,
+    "description_zh": "多米尼加鲜百香果酿制的低甜度高品质百香果利口酒。"
+  },
+  {
+    "id": "passionfruit-puree",
+    "parent_id": null,
+    "name": "Passionfruit Puree",
+    "name_zh": "百香果果泥",
+    "aliases": [
+      "西番莲果泥"
+    ],
+    "category": "juice",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "无糖纯百香果果泥，酸度明快、热带香气极具穿透力。"
+  },
+  {
+    "id": "plum-brandy",
+    "parent_id": "fruit-brandy",
+    "name": "Plum Brandy",
+    "name_zh": "李子白兰地",
+    "aliases": [
+      "Slivovitz",
+      "斯利沃维茨"
+    ],
+    "category": "base-spirit",
+    "abv": 40,
+    "is_alcoholic": true,
+    "description_zh": "中东欧经典发酵李子蒸馏白兰地，核果与杏仁香气鲜明。"
+  },
+  {
+    "id": "strawberry-shrub-syrup",
+    "parent_id": null,
+    "name": "Strawberry Shrub",
+    "name_zh": "草莓醋饮糖浆",
+    "aliases": [
+      "草莓 Shrub"
+    ],
+    "category": "syrup",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "以草莓、砂糖与果醋冷浸而成的酸甜莓果糖浆，清爽解腻。"
+  },
+  {
+    "id": "ginger",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Fresh Ginger",
+    "name_zh": "新鲜生姜",
+    "aliases": [
+      "生姜片"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "用于捣压出汁或切片装饰的新鲜生姜，提供明快鲜辣感。"
+  },
+  {
+    "id": "rosemary",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Fresh Rosemary",
+    "name_zh": "新鲜迷迭香",
+    "aliases": [
+      "迷迭香枝"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "松木清香突出的新鲜香草，拍香或微炙后装饰金酒与威士忌极佳。"
+  },
+  {
+    "id": "cinnamon",
+    "parent_id": null,
+    "name": "Cinnamon",
+    "name_zh": "肉桂",
+    "aliases": [
+      "肉桂棒",
+      "肉桂粉"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "温暖甜辛的经典香料，用于热饮、提基装饰与香料糖浆。"
+  },
+  {
+    "id": "cranberries",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Fresh Cranberries",
+    "name_zh": "新鲜蔓越莓",
+    "aliases": [
+      "蔓越莓"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "脆爽微酸的新鲜蔓越莓果，常见于秋冬节日特调。"
+  },
+  {
+    "id": "strawberry-soda",
+    "parent_id": null,
+    "name": "Strawberry Soda",
+    "name_zh": "草莓汽水",
+    "aliases": [
+      "草莓气泡饮"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "香甜清爽的草莓风味气泡饮料。"
+  },
+  {
+    "id": "bouquet-bitters",
+    "parent_id": "bitters",
+    "name": "Bouquet Bitters",
+    "name_zh": "花束芳香苦精",
+    "aliases": [
+      "花香苦精"
+    ],
+    "category": "bitters",
+    "abv": 44,
+    "is_alcoholic": true,
+    "description_zh": "带有花草与柑橘芬芳的细腻复合苦精。"
+  },
+  {
+    "id": "pelinkovac",
+    "parent_id": "amaro",
+    "name": "Pelinkovac",
+    "name_zh": "佩林科瓦茨艾草苦酒",
+    "aliases": [
+      "克罗地亚苦酒"
+    ],
+    "category": "liqueur",
+    "abv": 31,
+    "is_alcoholic": true,
+    "description_zh": "巴尔干地区标志性艾草草本苦酒，焦糖微苦、类似柔和版耶格。"
+  },
+  {
+    "id": "sage",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Fresh Sage",
+    "name_zh": "新鲜鼠尾草",
+    "aliases": [
+      "鼠尾草叶"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "柔和樟木草本气息的新鲜香草，适合秋冬水果与威士忌特调。"
+  },
+  {
+    "id": "hot-chocolate",
+    "parent_id": null,
+    "name": "Hot Chocolate",
+    "name_zh": "热巧克力",
+    "aliases": [
+      "热可可"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "浓郁丝滑的热可可饮品，用于冬季甜点热鸡尾酒。"
+  },
+  {
+    "id": "peach",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Fresh Peach",
+    "name_zh": "新鲜水蜜桃",
+    "aliases": [
+      "桃子"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "熟软多汁的新鲜桃子，用于捣压 Smash 或果泥特调。"
+  },
+  {
+    "id": "aveze",
+    "parent_id": "gentian-liqueur",
+    "name": "Avèze Gentiane",
+    "name_zh": "阿韦兹龙胆开胃酒",
+    "aliases": [
+      "Aveze"
+    ],
+    "category": "liqueur",
+    "abv": 18,
+    "is_alcoholic": true,
+    "description_zh": "法国康塔尔产区龙胆根开胃酒，风味明快清苦、柑橘感突出。"
+  },
+  {
+    "id": "cocktail-cherry",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Maraschino Cherry",
+    "name_zh": "酒渍樱桃",
+    "aliases": [
+      "马拉斯奇诺樱桃",
+      "Luxardo 樱桃"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "浸渍于黑樱桃糖浆中的深红酒渍樱桃，曼哈顿与古典的经典点缀。"
+  },
+  {
+    "id": "root-beer",
+    "parent_id": null,
+    "name": "Root Beer",
+    "name_zh": "根汁汽水",
+    "aliases": [
+      "沙士汽水"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "带有冬青、香草与焦糖草本风味的美式无酒精碳酸饮品。"
+  },
+  {
+    "id": "grapefruit-soda",
+    "parent_id": null,
+    "name": "Grapefruit Soda",
+    "name_zh": "西柚汽水",
+    "aliases": [
+      "葡萄柚汽水",
+      "Squirt"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "酸甜微苦的西柚碳酸汽水，帕洛玛与夏日高球的经典搭档。"
   }
 ]
