@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { COCKTAILS } from "@/data/cocktails";
+import archiveRaw from "@/data/cocktails-archive.json";
 import { MAX_QUERY_LENGTH } from "@/lib/filters";
 
 export interface ExternalCocktailResult {
@@ -13,12 +14,27 @@ export interface ExternalCocktailResult {
   ingredients: { name: string; measure: string }[];
   sourceName: string;
   sourceUrl: string;
+  origin: "archive" | "live";
 }
 
 export interface ExternalSearchResponse {
   query: string;
   results: ExternalCocktailResult[];
   degraded: boolean;
+}
+
+interface ArchiveEntry {
+  id: string;
+  name: string;
+  category: string;
+  glass: string;
+  method: string;
+  garnish: string;
+  instructions: string;
+  ingredients: { name: string; measure: string }[];
+  tags: string[];
+  sourceName: string;
+  sourceUrl: string;
 }
 
 interface RawCocktailDbDrink {
@@ -49,6 +65,43 @@ const LOCAL_NAME_KEYS = new Set<string>(
   COCKTAILS.flatMap((c) => [c.name, c.name_zh, ...c.aliases].map(normalizeKey).filter(Boolean))
 );
 
+/** Pre-indexed offline Bar Assistant archive (355 cocktails not in main catalog). */
+const ARCHIVE_INDEX = (archiveRaw as ArchiveEntry[]).map((entry) => ({
+  entry,
+  nameKey: normalizeKey(entry.name),
+  searchHaystack: normalizeKey(
+    [entry.name, entry.category, ...entry.tags, ...entry.ingredients.map((i) => i.name)].join(" ")
+  ),
+}));
+
+function searchArchive(qKey: string, limit: number): ExternalCocktailResult[] {
+  if (!qKey) return [];
+  const nameMatches: ArchiveEntry[] = [];
+  const otherMatches: ArchiveEntry[] = [];
+
+  for (const item of ARCHIVE_INDEX) {
+    if (item.nameKey.includes(qKey)) {
+      nameMatches.push(item.entry);
+    } else if (item.searchHaystack.includes(qKey)) {
+      otherMatches.push(item.entry);
+    }
+  }
+
+  return [...nameMatches, ...otherMatches].slice(0, limit).map((e) => ({
+    id: `ba-${e.id}`,
+    name: e.name,
+    category: e.category,
+    alcoholic: "Alcoholic",
+    glass: e.glass,
+    thumb: null,
+    instructions: e.instructions,
+    ingredients: e.ingredients,
+    sourceName: e.sourceName,
+    sourceUrl: e.sourceUrl,
+    origin: "archive" as const,
+  }));
+}
+
 function parseDrink(d: RawCocktailDbDrink): ExternalCocktailResult | null {
   const id = d.idDrink?.trim();
   const name = d.strDrink?.trim();
@@ -76,6 +129,7 @@ function parseDrink(d: RawCocktailDbDrink): ExternalCocktailResult | null {
     ingredients,
     sourceName: "TheCocktailDB",
     sourceUrl: `https://www.thecocktaildb.com/drink/${encodeURIComponent(id)}`,
+    origin: "live",
   };
 }
 
@@ -91,13 +145,21 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "query_too_long" }, { status: 400 });
   }
 
-  // Short-circuit pure Chinese queries since TheCocktailDB only indexes English names.
-  if (/[\u4e00-\u9fff]/.test(q) && !/[a-zA-Z0-9]/.test(q)) {
+  const qKey = normalizeKey(q);
+  const archiveResults = searchArchive(qKey, 6);
+
+  // Short-circuit upstream API for pure Chinese queries or when archive already filled 6 matches.
+  const isPureChinese = /[\u4e00-\u9fff]/.test(q) && !/[a-zA-Z0-9]/.test(q);
+  if (isPureChinese || archiveResults.length >= 6) {
     return NextResponse.json<ExternalSearchResponse>(
-      { query: q, results: [], degraded: false },
-      { status: 200 }
+      { query: q, results: archiveResults, degraded: false },
+      {
+        headers: { "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=86400" },
+      }
     );
   }
+
+  const seenKeys = new Set<string>(archiveResults.map((r) => normalizeKey(r.name)));
 
   try {
     const endpoint = `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${encodeURIComponent(q)}`;
@@ -109,7 +171,7 @@ export async function GET(request: Request) {
 
     if (!res.ok) {
       return NextResponse.json<ExternalSearchResponse>(
-        { query: q, results: [], degraded: true },
+        { query: q, results: archiveResults, degraded: archiveResults.length === 0 },
         { status: 200 }
       );
     }
@@ -117,24 +179,26 @@ export async function GET(request: Request) {
     const data = (await res.json()) as { drinks?: RawCocktailDbDrink[] | null };
     const rawList = Array.isArray(data.drinks) ? data.drinks : [];
 
-    const results: ExternalCocktailResult[] = [];
+    const combined = [...archiveResults];
     for (const item of rawList) {
       const parsed = parseDrink(item);
       if (!parsed) continue;
-      if (LOCAL_NAME_KEYS.has(normalizeKey(parsed.name))) continue;
-      results.push(parsed);
-      if (results.length >= 6) break;
+      const key = normalizeKey(parsed.name);
+      if (LOCAL_NAME_KEYS.has(key) || seenKeys.has(key)) continue;
+      seenKeys.add(key);
+      combined.push(parsed);
+      if (combined.length >= 6) break;
     }
 
     return NextResponse.json<ExternalSearchResponse>(
-      { query: q, results, degraded: false },
+      { query: q, results: combined, degraded: false },
       {
         headers: { "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=86400" },
       }
     );
   } catch {
     return NextResponse.json<ExternalSearchResponse>(
-      { query: q, results: [], degraded: true },
+      { query: q, results: archiveResults, degraded: archiveResults.length === 0 },
       { status: 200 }
     );
   }

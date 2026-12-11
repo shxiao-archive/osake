@@ -111,7 +111,7 @@ export function ExternalSearchSection({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-xs font-medium text-secondary">
           <Globe className="h-3.5 w-3.5 text-amber" aria-hidden />
-          <span>在线扩展检索（站外未收录酒款）</span>
+          <span>扩展归档与站外检索（355 款 Bar Assistant 归档 + TheCocktailDB）</span>
         </div>
         {!triggered && (
           <button
@@ -119,7 +119,7 @@ export function ExternalSearchSection({
             onClick={() => setTriggered(true)}
             className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-accent-border bg-amber/10 px-2.5 py-1 text-[11px] font-medium text-amber transition-colors hover:bg-amber/20"
           >
-            实时搜索 TheCocktailDB
+            搜索扩展归档与站外
           </button>
         )}
       </div>
@@ -129,7 +129,7 @@ export function ExternalSearchSection({
           {loading ? (
             <div className="flex items-center gap-2 py-3 text-xs text-muted">
               <Loader2 className="h-3.5 w-3.5 animate-spin text-amber" aria-hidden />
-              正在在线查询 TheCocktailDB…
+              正在查询扩展归档与 TheCocktailDB…
             </div>
           ) : results.length > 0 ? (
             <div className="space-y-1.5">
@@ -163,8 +163,14 @@ export function ExternalSearchSection({
                           <span className="font-serif-en truncate text-sm font-medium text-primary">
                             {item.name}
                           </span>
-                          <span className="shrink-0 rounded-full border border-subtle px-1.5 py-0.5 text-[10px] text-muted">
-                            站外实时
+                          <span
+                            className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[10px] ${
+                              item.origin === "archive"
+                                ? "border-accent-border bg-amber/10 text-amber"
+                                : "border-subtle text-muted"
+                            }`}
+                          >
+                            {item.origin === "archive" ? "扩展归档" : "站外实时"}
                           </span>
                         </div>
                         <div className="truncate text-[11px] text-muted">
@@ -200,7 +206,7 @@ export function ExternalSearchSection({
                           <p className="leading-relaxed text-secondary">{item.instructions}</p>
                         )}
                         <div className="mt-2 flex items-center justify-between text-[11px] text-muted">
-                          <span>来源：TheCocktailDB 实时接口（英文原版）</span>
+                          <span>来源：{item.sourceName}</span>
                           <a
                             href={item.sourceUrl}
                             target="_blank"
