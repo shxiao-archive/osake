@@ -573,7 +573,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
     abv: 0,
     is_alcoholic: false,
     description_zh:
-      "等重量白砂糖与热水完全溶解自制，常温或冷藏保存，是平衡酸酒酸度的最基础甜味剂。",
+      "平衡酸酒酸度的最基础甜味剂。【居家自制】1:1（白砂糖与热水等重溶解），密封冷藏保存 2–3 周；若做 2:1 浓糖浆，冷藏可保存 2–3 个月且不易稀释酒体。",
   },
   {
     id: "honey-syrup",
@@ -585,7 +585,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
     abv: 0,
     is_alcoholic: false,
     description_zh:
-      "通常按 2:1 或 3:1（蜂蜜:热水）稀释而成，避免纯蜂蜜遇冰凝固，保留花香蜜韵。",
+      "避免纯蜂蜜遇冰凝固结块，保留花香蜜韵。【居家自制】按 2:1 或 3:1（蜂蜜:温热水）搅匀溶解即可，切勿煮沸以免破坏花香；密封冷藏保存约 3–4 周。",
   },
   {
     id: "ginger-syrup",
@@ -597,7 +597,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
     abv: 0,
     is_alcoholic: false,
     description_zh:
-      "新鲜生姜榨汁或熬煮制成的辛辣甜糖浆，为青霉素带来温暖的辛香层次。",
+      "为青霉素与各类辛香酸酒带来鲜活姜辣层次。【居家自制】鲜姜切薄片与等量水微沸煮 10 分钟后过滤，再按 1:1 溶入白糖（或直接将鲜姜榨汁与白糖 1:1 冷溶更辛辣）；冷藏保存约 2 周。",
   },
   {
     id: "orgeat",
@@ -609,7 +609,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
     abv: 0,
     is_alcoholic: false,
     description_zh:
-      "以甜杏仁奶、糖与橙花水调制的坚果风味糖浆，赋予迈泰独特顺滑的奶油坚果质地。",
+      "赋予迈泰、陆海空与土星独特顺滑坚果质地的灵魂糖浆。【居家自制】无糖浓杏仁奶 200ml + 白糖 300g 小火溶化，离火冷却后加 4 滴橙花水与 15ml 白兰地（防变质）；密封冷藏保存 2–3 周。",
   },
   {
     id: "agave-syrup",
@@ -621,7 +621,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
     abv: 0,
     is_alcoholic: false,
     description_zh:
-      "植物源天然糖浆，甜度高于简易糖浆，与龙舌兰基酒风味同源契合。",
+      "植物源天然糖浆，甜度高于简易糖浆，与龙舌兰、梅斯卡尔风味同源契合。【居家自制】市售纯龙舌兰蜜过于浓稠，建议按 2:1（龙舌兰蜜:热水）稀释为工作糖浆，密封冷藏保存 1–2 个月。",
   },
   {
     id: "raspberry-syrup",
@@ -633,7 +633,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
     abv: 0,
     is_alcoholic: false,
     description_zh:
-      "鲜艳莓果酸甜香气，赋予三叶草俱乐部柔美粉色与清新浆果尾韵。",
+      "鲜艳莓果酸甜香气，赋予三叶草俱乐部柔美粉色与清新浆果尾韵。【居家自制】新鲜或冷冻覆盆子 100g + 白糖 100g + 水 100ml 小火煮 5 分钟压碎过滤；密封冷藏保存约 2 周。",
   },
   {
     id: "grenadine",
@@ -645,7 +645,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
     abv: 0,
     is_alcoholic: false,
     description_zh:
-      "以真实石榴汁与糖熬制的深红酸甜糖浆，适合秀兰邓波儿与龙舌兰日出。",
+      "以真实石榴汁与糖熬制的深红酸甜糖浆，风味远胜市售色素糖浆。【居家自制】100% 纯石榴汁 200ml + 白糖 200g 小火溶化（勿沸腾），离火加 2 滴橙花水与 10ml 石榴糖蜜；冷藏保存约 3–4 周。",
   },
   {
     id: "cream-of-coconut",
@@ -657,7 +657,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
     abv: 0,
     is_alcoholic: false,
     description_zh:
-      "浓稠香甜的热带椰奶糖浆，是椰林飘香丝滑绵密口感的关键。",
+      "浓稠香甜的热带椰奶糖浆，是椰林飘香、止痛药丝滑绵密口感的关键。【居家自制】全脂椰浆（非椰子水）200ml + 白糖 200g + 极少许盐小火搅匀溶解，冷却装瓶；冷藏保存约 2 周（用前摇匀）。",
   },
 
   // ===== 苦精 Bitters =====

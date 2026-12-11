@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation";
 import { RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { CocktailCard } from "@/components/CocktailCard";
+import { ExternalSearchSection } from "@/components/ExternalSearchSection";
 import { useCatalog } from "@/context/CatalogContext";
 import { useUserState } from "@/context/UserStateContext";
 import {
@@ -461,12 +462,12 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
 
           {/* Grid */}
           {results.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-subtle bg-surface py-16 text-center">
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-subtle bg-surface px-4 py-14 text-center">
               <p className="font-serif-zh text-base text-primary">
                 没有完全符合当前筛选条件的鸡尾酒
               </p>
               <p className="mt-1 text-xs text-secondary">
-                试试放宽风味下限或清除部分标签条件
+                试试放宽筛选条件，或直接在线检索站外未收录配方
               </p>
               <button
                 type="button"
@@ -476,6 +477,11 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
                 <RotateCcw className="h-3.5 w-3.5" />
                 重置所有筛选
               </button>
+              {filters.query.trim().length >= 2 && (
+                <div className="w-full max-w-xl">
+                  <ExternalSearchSection query={filters.query} autoFetch />
+                </div>
+              )}
             </div>
           ) : (
             <>

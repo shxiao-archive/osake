@@ -1,6 +1,7 @@
 import imageManifest from "../../public/images/cocktails/manifest.json";
 import importedCocktails from "./cocktails-imported.json";
 import { EXTRA_COCKTAILS } from "@/data/cocktails-extra";
+import { RECIPE_VARIANTS } from "@/data/recipe-variants";
 import type { Cocktail, ImageAttribution } from "@/types/cocktail";
 
 const manifestMap = imageManifest as Record<string, ImageAttribution>;
@@ -1469,11 +1470,19 @@ const CORE_COCKTAILS: Cocktail[] = [
   },
 ];
 
-export const COCKTAILS: Cocktail[] = [
+const BASE_COCKTAILS: Cocktail[] = [
   ...CORE_COCKTAILS,
   ...EXTRA_COCKTAILS,
   ...(importedCocktails as Cocktail[]),
 ];
+
+export const COCKTAILS: Cocktail[] = BASE_COCKTAILS.map((cocktail) => {
+  const extras = RECIPE_VARIANTS[cocktail.id];
+  if (!extras || extras.length === 0) return cocktail;
+  const existingIds = new Set(cocktail.recipes.map((r) => r.id));
+  const merged = [...cocktail.recipes, ...extras.filter((r) => !existingIds.has(r.id))];
+  return { ...cocktail, recipes: merged };
+});
 
 export const COCKTAIL_MAP: Record<string, Cocktail> = Object.fromEntries(
   COCKTAILS.map((c) => [c.id, c])

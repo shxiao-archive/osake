@@ -7,6 +7,7 @@ import { useUserState } from "@/context/UserStateContext";
 import { useCatalog } from "@/context/CatalogContext";
 import { CATEGORY_META } from "@/lib/constants";
 import { evaluateCocktailMatch, getDefaultRecipe } from "@/lib/matching";
+import { ExternalSearchSection } from "@/components/ExternalSearchSection";
 import type { SearchResponse } from "@/app/api/search/route";
 import type { IngredientCategory } from "@/types/cocktail";
 
@@ -168,8 +169,13 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           className="max-h-[65vh] overflow-y-auto p-3"
         >
           {options.length === 0 ? (
-            <div className="py-12 text-center text-sm text-secondary" role="status">
-              {loading ? "搜索中…" : `未找到与「${query}」相关的鸡尾酒或原料`}
+            <div className="py-6 text-center text-sm text-secondary" role="status">
+              <p>{loading ? "搜索中…" : `站内未找到与「${query}」相关的鸡尾酒或原料`}</p>
+              {!loading && hasQuery && (
+                <div className="text-left">
+                  <ExternalSearchSection query={query} autoFetch compact />
+                </div>
+              )}
             </div>
           ) : (
             <div className="space-y-4">
@@ -280,6 +286,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                     })}
                   </div>
                 </div>
+              )}
+
+              {hasQuery && !loading && (
+                <ExternalSearchSection query={query} autoFetch={false} compact />
               )}
             </div>
           )}

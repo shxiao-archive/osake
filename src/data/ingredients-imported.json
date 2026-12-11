@@ -115,7 +115,7 @@
     "abv": 11,
     "is_alcoholic": true,
     "is_pantry": false,
-    "description_zh": "法勒南香料糖浆酒（Falernum）是酒精度约 11% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
+    "description_zh": "源自巴巴多斯的青柠、丁香、生姜与杏仁香料糖浆酒（约 11% ABV），提基核心配料。【居家自制】高度白朗姆 150ml 浸泡青柠皮、丁香与鲜姜 24 小时后过滤，再兑入 150ml 浓糖浆与 30ml 青柠汁；冷藏保存 1–2 个月。"
   },
   {
     "id": "cherry-heering",
@@ -571,7 +571,7 @@
     "abv": 0,
     "is_alcoholic": false,
     "is_pantry": false,
-    "description_zh": "提基宗师 Donn Beach 的秘方，以西柚汁与肉桂糖浆按 2:1 调和，是僵尸等提基经典的关键风味。"
+    "description_zh": "提基宗师 Donn Beach 秘方，僵尸等提基经典的核心风味。【居家自制】鲜榨白/红西柚汁与肉桂糖浆按 2:1 现调混合；建议少量现配，冷藏保存不超过 3–5 天。"
   },
   {
     "id": "pernod",
@@ -745,7 +745,7 @@
     "abv": 0,
     "is_alcoholic": false,
     "is_pantry": false,
-    "description_zh": "椰子糖浆（Coconut Syrup）可自制或购买成品，冷藏保存约 2–4 周，为鸡尾酒提供甜度与风味层次。"
+    "description_zh": "较甜椰浆更清透的椰香糖浆，适合提基与清透热带特调。【居家自制】椰子水 200ml + 白糖 200g 加热溶化（或椰奶与糖 1:1 混合）；密封冷藏保存约 2 周。"
   },
   {
     "id": "creme-de-banane",
@@ -833,7 +833,7 @@
     "abv": 0,
     "is_alcoholic": false,
     "is_pantry": false,
-    "description_zh": "百香果糖浆（Passionfruit syrup）可自制或购买成品，冷藏保存约 2–4 周，为鸡尾酒提供甜度与风味层次。"
+    "description_zh": "提基经典（如土星、飓风、失落之湖）必备的明亮热带酸甜糖浆。【居家自制】纯百香果泥（无籽）与 1:1 简易糖浆按 1:1 混合摇匀即可，无需加热保留鲜果香；冷藏保存约 2 周。"
   },
   {
     "id": "allspice-dram",
@@ -1047,7 +1047,7 @@
     "abv": 0,
     "is_alcoholic": false,
     "is_pantry": false,
-    "description_zh": "肉桂糖浆（Cinnamon syrup）可自制或购买成品，冷藏保存约 2–4 周，为鸡尾酒提供甜度与风味层次。"
+    "description_zh": "提基与秋冬威士忌特调的常用香料糖浆，温润木质肉桂香突出。【居家自制】2 根锡兰肉桂棒拍碎，加 200ml 水微沸煮 8 分钟，滤去碎渣后溶入 200g 白糖或红糖；冷藏保存 3–4 周。"
   },
   {
     "id": "milk",
@@ -1076,7 +1076,7 @@
     "abv": 0,
     "is_alcoholic": false,
     "is_pantry": false,
-    "description_zh": "菠萝糖浆（Pineapple Syrup）可自制或购买成品，冷藏保存约 2–4 周，为鸡尾酒提供甜度与风味层次。"
+    "description_zh": "浓郁甜熟凤梨风味糖浆。【居家自制】鲜榨菠萝汁 200ml + 白糖 200g 小火溶化并撇去浮沫，密封冷藏保存约 2 周。"
   },
   {
     "id": "activated-charcoal",
@@ -1119,7 +1119,7 @@
     "abv": 0,
     "is_alcoholic": false,
     "is_pantry": true,
-    "description_zh": "约 1:4 的盐水溶液，滴入一两滴即可压低苦味、放大柑橘与甜味层次。"
+    "description_zh": "现代精调吧台隐藏神器，1–2 滴即可压低苦涩、放大柑橘与甜味层次。【居家自制】按 1:4（20g 海盐 + 80g 热水）完全溶解装入滴管瓶，常温或冷藏可保存半年以上。"
   },
   {
     "id": "rose-wine",
@@ -1222,7 +1222,7 @@
     "abv": 0,
     "is_alcoholic": false,
     "is_pantry": false,
-    "description_zh": "红糖浆（德梅拉拉）（Demerara Syrup）可自制或购买成品，冷藏保存约 2–4 周，为鸡尾酒提供甜度与风味层次。"
+    "description_zh": "以德梅拉拉原蔗糖熬制的焦糖风味红糖浆，适合古典、迈泰与各类深色烈酒。【居家自制】2:1（红糖/德梅拉拉糖:热水）小火溶化即可，风味醇厚；密封冷藏保存 2–3 个月。"
   },
   {
     "id": "lemon",
@@ -1289,7 +1289,7 @@
     "abv": 0,
     "is_alcoholic": false,
     "is_pantry": false,
-    "description_zh": "香草糖浆（Vanilla syrup）可自制或购买成品，冷藏保存约 2–4 周，为鸡尾酒提供甜度与风味层次。"
+    "description_zh": "为百香果马天尼与咖啡特调增添丝滑香草尾韵。【居家自制】1 根香草荚剖开刮籽，与 200ml 水、200g 白糖小火微煮 5 分钟静置放凉后过滤（或 1:1 糖浆滴入半茶匙纯香草精）；冷藏保存 3–4 周。"
   },
   {
     "id": "vanilla-extract",
@@ -1433,6 +1433,527 @@
     "abv": 0,
     "is_alcoholic": false,
     "is_pantry": false,
-    "description_zh": "青柠甘露（Lime cordial）可自制或购买成品，冷藏保存约 2–4 周，为鸡尾酒提供甜度与风味层次。"
+    "description_zh": "经典螺丝锥（Gimlet）的灵魂酸甜浓缩糖浆。【居家自制】青柠皮屑 30g + 白糖 200g 静置 2 小时析出精油（Oleo Saccharum），再溶入 150ml 鲜榨青柠汁与 50ml 热水后过滤；冷藏保存 2–3 周。"
+  },
+  {
+    "id": "vermouth-bianco",
+    "parent_id": "vermouth",
+    "name": "Bianco Vermouth",
+    "name_zh": "白味美思",
+    "aliases": [
+      "Vermouth Bianco",
+      "Blanc Vermouth",
+      "甜白味美思"
+    ],
+    "category": "fortified-wine",
+    "abv": 16,
+    "is_alcoholic": true,
+    "description_zh": "酒体清澈、带有香草与白花甜香的意式/法式白味美思，甜度介于干味美思与甜味美思之间。"
+  },
+  {
+    "id": "sake",
+    "parent_id": null,
+    "name": "Sake",
+    "name_zh": "清酒",
+    "aliases": [
+      "日本酒",
+      "Junmai Sake",
+      "纯米酒"
+    ],
+    "category": "fortified-wine",
+    "abv": 15,
+    "is_alcoholic": true,
+    "description_zh": "以大米酿造的日本清酒，带有细腻米香、瓜果酯香与柔和鲜味，适合日式马天尼与低度特调。"
+  },
+  {
+    "id": "umeshu",
+    "parent_id": null,
+    "name": "Umeshu",
+    "name_zh": "梅酒",
+    "aliases": [
+      "日本梅酒",
+      "Plum Wine",
+      "青梅酒"
+    ],
+    "category": "liqueur",
+    "abv": 14,
+    "is_alcoholic": true,
+    "description_zh": "以青梅浸渍基酒与冰糖制成的日式果酒，酸甜清爽、杏仁果核香气突出。"
+  },
+  {
+    "id": "marmalade",
+    "parent_id": null,
+    "name": "Orange Marmalade",
+    "name_zh": "橘子果酱",
+    "aliases": [
+      "Marmalade",
+      "苦橙果酱",
+      "柑橘果酱"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "带橙皮微苦的英式柑橘果酱，是早餐马天尼与早餐玛格丽特的灵魂配料。"
+  },
+  {
+    "id": "amaro-montenegro",
+    "parent_id": "amaro",
+    "name": "Amaro Montenegro",
+    "name_zh": "黑山阿马罗",
+    "aliases": [
+      "Montenegro",
+      "蒙特内格罗阿马罗"
+    ],
+    "category": "liqueur",
+    "abv": 23,
+    "is_alcoholic": true,
+    "description_zh": "以 40 种草本与甜橙皮调配的经典意式阿马罗，风格轻盈花香、微苦回甘，极易搭配。"
+  },
+  {
+    "id": "italicus-rosolio-di-bergamotto",
+    "parent_id": null,
+    "name": "Italicus Rosolio di Bergamotto",
+    "name_zh": "意塔利库斯佛手柑利口酒",
+    "aliases": [
+      "Italicus",
+      "佛手柑利口酒"
+    ],
+    "category": "liqueur",
+    "abv": 20,
+    "is_alcoholic": true,
+    "description_zh": "以卡拉布里亚佛手柑、洋甘菊与薰衣草制成的意式开胃利口酒，香气清雅明亮。"
+  },
+  {
+    "id": "cocchi-aperitivo-americano",
+    "parent_id": "fortified-wine",
+    "name": "Cocchi Americano",
+    "name_zh": "科奇美式开胃酒",
+    "aliases": [
+      "Cocchi Aperitivo Americano",
+      "科奇白开胃酒"
+    ],
+    "category": "fortified-wine",
+    "abv": 16.5,
+    "is_alcoholic": true,
+    "description_zh": "以莫斯卡托白葡萄酒与金鸡纳树皮调配的意式加烈开胃酒，微苦柑橘香，是白内格罗尼和复活者二号的理想选择。"
+  },
+  {
+    "id": "bacon-fat-infused-bourbon",
+    "parent_id": "bourbon",
+    "name": "Bacon-Washed Bourbon",
+    "name_zh": "培根脂洗波本威士忌",
+    "aliases": [
+      "Bacon Fat-Infused Bourbon",
+      "培根波本"
+    ],
+    "category": "base-spirit",
+    "abv": 43,
+    "is_alcoholic": true,
+    "description_zh": "本顿培根古典的核心基酒，烟熏咸鲜且口感圆润。【居家自制】取 30ml 温热培根煎油与 750ml 波本摇匀，室温静置 4 小时后冷冻过夜，待油脂凝固后用咖啡滤纸过滤即可；密封避光保存 3 个月以上。"
+  },
+  {
+    "id": "maple-syrup",
+    "parent_id": null,
+    "name": "Maple Syrup",
+    "name_zh": "枫糖浆",
+    "aliases": [
+      "纯枫糖浆",
+      "加拿大枫糖"
+    ],
+    "category": "syrup",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "天然枫树汁熬制，带焦糖木质甜香，与波本、黑麦威士忌及苹果白兰地契合度极高。"
+  },
+  {
+    "id": "licor-43",
+    "parent_id": null,
+    "name": "Licor 43",
+    "name_zh": "43 号利口酒",
+    "aliases": [
+      "Cuarenta y Tres",
+      "西班牙 43 号甜酒"
+    ],
+    "category": "liqueur",
+    "abv": 31,
+    "is_alcoholic": true,
+    "description_zh": "以 43 种柑橘、香草与香料酿制的西班牙甜型利口酒，香草布丁般顺滑，是卡拉希洛（Carajillo）的核心原料。"
+  },
+  {
+    "id": "apple-cider",
+    "parent_id": null,
+    "name": "Apple Cider",
+    "name_zh": "苹果西打",
+    "aliases": [
+      "鲜榨苹果汁",
+      "未过滤苹果汁",
+      "Hard Cider"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "浓郁未过滤苹果汁或低度苹果西打，为秋冬威士忌特调带来饱满果酸与熟苹果香。"
+  },
+  {
+    "id": "malort",
+    "parent_id": "amaro",
+    "name": "Jeppson's Malört",
+    "name_zh": "马洛特苦艾利口酒",
+    "aliases": [
+      "Malört",
+      "芝加哥苦艾酒"
+    ],
+    "category": "liqueur",
+    "abv": 35,
+    "is_alcoholic": true,
+    "description_zh": "芝加哥标志性的高苦度艾草利口酒，带有强烈西柚皮苦韵与草本辛辣感。"
+  },
+  {
+    "id": "domaine-la-boheme-gentiane-extra-bitter-aperitif",
+    "parent_id": "gentian-liqueur",
+    "name": "Gentiane Extra Bitter Aperitif",
+    "name_zh": "极苦龙胆开胃酒",
+    "aliases": [
+      "Salers Gentiane",
+      "龙胆开胃酒"
+    ],
+    "category": "liqueur",
+    "abv": 16,
+    "is_alcoholic": true,
+    "description_zh": "法式高苦度龙胆根开胃酒，泥土根茎气息与清新苦度鲜明，适合白内格罗尼变体。"
+  },
+  {
+    "id": "amaro-meletti",
+    "parent_id": "amaro",
+    "name": "Amaro Meletti",
+    "name_zh": "梅莱蒂阿马罗",
+    "aliases": [
+      "Meletti"
+    ],
+    "category": "liqueur",
+    "abv": 32,
+    "is_alcoholic": true,
+    "description_zh": "带有藏红花、茴香与花蜜香气的温和意式阿马罗，甜润顺口。"
+  },
+  {
+    "id": "amaro-lazzaroni",
+    "parent_id": "amaro",
+    "name": "Amaro Lazzaroni",
+    "name_zh": "拉扎罗尼阿马罗",
+    "aliases": [
+      "Lazzaroni Amaro"
+    ],
+    "category": "liqueur",
+    "abv": 25,
+    "is_alcoholic": true,
+    "description_zh": "以阿尔卑斯草本浸渍的经典意式阿马罗，焦糖与草药苦甜平衡。"
+  },
+  {
+    "id": "amaro-ramazzotti",
+    "parent_id": "amaro",
+    "name": "Amaro Ramazzotti",
+    "name_zh": "拉马佐蒂阿马罗",
+    "aliases": [
+      "Ramazzotti"
+    ],
+    "category": "liqueur",
+    "abv": 30,
+    "is_alcoholic": true,
+    "description_zh": "米兰百年阿马罗品牌，以 33 种草本和甜苦橙皮制成，带可乐般的香料与柑橘焦糖风味。"
+  },
+  {
+    "id": "amaro-ciociaro",
+    "parent_id": "amaro",
+    "name": "Amaro CioCiaro",
+    "name_zh": "乔查罗阿马罗",
+    "aliases": [
+      "CioCiaro"
+    ],
+    "category": "liqueur",
+    "abv": 30,
+    "is_alcoholic": true,
+    "description_zh": "拉齐奥产区经典阿马罗，风味偏向干橙皮、可可与柔和苦草本。"
+  },
+  {
+    "id": "amaro-sibilla",
+    "parent_id": "amaro",
+    "name": "Amaro Sibilla",
+    "name_zh": "西比拉阿马罗",
+    "aliases": [
+      "Sibilla"
+    ],
+    "category": "liqueur",
+    "abv": 34,
+    "is_alcoholic": true,
+    "description_zh": "采用蜂蜜甜化与高山根茎草本慢熬的深度干型阿马罗，烟熏草药感突出。"
+  },
+  {
+    "id": "salers",
+    "parent_id": "gentian-liqueur",
+    "name": "Salers Gentiane",
+    "name_zh": "萨莱尔龙胆酒",
+    "aliases": [
+      "Salers"
+    ],
+    "category": "liqueur",
+    "abv": 16,
+    "is_alcoholic": true,
+    "description_zh": "法国奥弗涅产区最古老的龙胆根开胃酒，比 Suze 更干爽清冽、泥土苦香纯正。"
+  },
+  {
+    "id": "ancho-reyes",
+    "parent_id": null,
+    "name": "Ancho Reyes",
+    "name_zh": "安丘辣椒利口酒",
+    "aliases": [
+      "墨西哥辣椒利口酒",
+      "Ancho Chile Liqueur"
+    ],
+    "category": "liqueur",
+    "abv": 40,
+    "is_alcoholic": true,
+    "description_zh": "以晒干红安丘辣椒浸渍的墨西哥利口酒，带烟熏果干香与柔和温热的辣感。"
+  },
+  {
+    "id": "rose-water",
+    "parent_id": null,
+    "name": "Rose Water",
+    "name_zh": "玫瑰花水",
+    "aliases": [
+      "玫瑰纯露"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "食用级玫瑰蒸馏花水，几滴即可为龙舌兰或金酒酸酒增添细腻花香。"
+  },
+  {
+    "id": "pineapple-rum",
+    "parent_id": "rum",
+    "name": "Pineapple Rum",
+    "name_zh": "菠萝风味朗姆酒",
+    "aliases": [
+      "Stiggins' Fancy Pineapple Rum",
+      "凤梨朗姆"
+    ],
+    "category": "base-spirit",
+    "abv": 40,
+    "is_alcoholic": true,
+    "description_zh": "以烤菠萝皮与果肉浸渍并二次蒸馏的陈年朗姆酒，果香自然不甜腻。"
+  },
+  {
+    "id": "clamato-juice",
+    "parent_id": "tomato-juice",
+    "name": "Clamato Juice",
+    "name_zh": "蛤蜊番茄汁",
+    "aliases": [
+      "Clamato",
+      "海鲜番茄汁"
+    ],
+    "category": "juice",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "混合番茄汁与蛤蜊高汤的咸鲜风味汁，是加拿大国民鸡尾酒血腥凯撒的必备原料。"
+  },
+  {
+    "id": "tabasco",
+    "parent_id": null,
+    "name": "Tabasco Sauce",
+    "name_zh": "塔巴斯科辣椒酱",
+    "aliases": [
+      "Tabasco",
+      "红辣椒仔"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "经典发酵红辣椒醋汁，为血腥玛丽、血腥凯撒与咸鲜风味特调提供明快辛辣感。"
+  },
+  {
+    "id": "horseradish",
+    "parent_id": null,
+    "name": "Horseradish",
+    "name_zh": "辣根酱",
+    "aliases": [
+      "新鲜辣根",
+      "西洋山葵"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "带来冲鼻辛香与厚实咸鲜风味的根茎调味料，常用于血腥玛丽和血腥凯撒。"
+  },
+  {
+    "id": "fino",
+    "parent_id": "sherry",
+    "name": "Fino Sherry",
+    "name_zh": "菲诺干雪莉酒",
+    "aliases": [
+      "Fino",
+      "极干雪莉酒"
+    ],
+    "category": "fortified-wine",
+    "abv": 15,
+    "is_alcoholic": true,
+    "description_zh": "在酒花酵母膜下陈酿的极干型雪莉酒，带有杏仁、海风咸鲜与青苹果脆感。"
+  },
+  {
+    "id": "underberg",
+    "parent_id": "bitters",
+    "name": "Underberg",
+    "name_zh": "温德伯格草本苦酒",
+    "aliases": [
+      "德国草本苦精"
+    ],
+    "category": "bitters",
+    "abv": 44,
+    "is_alcoholic": true,
+    "description_zh": "德国标志性 20ml 小瓶装高浓度草本苦酒，集 43 国草药精华，风味厚重微辛。"
+  },
+  {
+    "id": "aquavit",
+    "parent_id": null,
+    "name": "Aquavit",
+    "name_zh": "阿夸维特",
+    "aliases": [
+      "北欧生命之水",
+      "Akvavit",
+      "葛缕子烈酒"
+    ],
+    "category": "base-spirit",
+    "abv": 42,
+    "is_alcoholic": true,
+    "description_zh": "以葛缕子、莳萝与茴香风味为主导的北欧蒸馏烈酒，在现代提基与咸鲜特调中表现惊艳。"
+  },
+  {
+    "id": "amaro-di-angostura",
+    "parent_id": "amaro",
+    "name": "Amaro di Angostura",
+    "name_zh": "安格仕阿马罗",
+    "aliases": [
+      "安格仕草本苦酒"
+    ],
+    "category": "liqueur",
+    "abv": 35,
+    "is_alcoholic": true,
+    "description_zh": "由安格仕苦精厂推出的甜香料阿马罗，肉桂、丁香与焦糖风味突出，极适合提基与威士忌特调。"
+  },
+  {
+    "id": "batter",
+    "parent_id": null,
+    "name": "Hot Buttered Rum Batter",
+    "name_zh": "香料黄油面糊",
+    "aliases": [
+      "香料黄油基底",
+      "Spiced Butter Batter"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "以软化无盐黄油、红糖、肉桂、肉豆蔻与香草打发混合的冬季热饮基底，可提前做好冷藏保存 2 周。"
+  },
+  {
+    "id": "banana",
+    "parent_id": "fruits-and-vegetables",
+    "name": "Fresh Banana",
+    "name_zh": "新鲜香蕉",
+    "aliases": [
+      "熟香蕉"
+    ],
+    "category": "pantry",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "成熟香甜的新鲜香蕉，用于香蕉代基里等搅打型提基鸡尾酒，提供绵密热带果香。"
+  },
+  {
+    "id": "celery-bitters",
+    "parent_id": "bitters",
+    "name": "Celery Bitters",
+    "name_zh": "芹菜苦精",
+    "aliases": [
+      "西芹苦精"
+    ],
+    "category": "bitters",
+    "abv": 44,
+    "is_alcoholic": true,
+    "description_zh": "以芹菜籽、生姜与柠檬皮浸渍的清新草本苦精，能为马天尼、金汤力与咸鲜酒款增添绿色鲜味。"
+  },
+  {
+    "id": "ting",
+    "parent_id": null,
+    "name": "Ting Grapefruit Soda",
+    "name_zh": "牙买加西柚汽水",
+    "aliases": [
+      "Ting",
+      "西柚汽水",
+      "Grapefruit Soda"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "牙买加国民级西柚风味碳酸饮料，酸甜微苦，与高酯牙买加朗姆是绝配（可用优质西柚汽水替代）。"
+  },
+  {
+    "id": "gardenia-mix",
+    "parent_id": null,
+    "name": "Gardenia Mix",
+    "name_zh": "栀子花黄油糖浆",
+    "aliases": [
+      "Donn's Gardenia Mix",
+      "提基黄油蜂蜜糖浆"
+    ],
+    "category": "syrup",
+    "abv": 0,
+    "is_alcoholic": false,
+    "description_zh": "提基宗师 Donn Beach 秘方，赋予珍珠潜艇丝滑馥郁口感。【居家自制】软化无盐黄油 30g + 蜂蜜 30ml + 香草糖浆 15ml + 肉桂糖浆 7.5ml + 多香果甜酒 7.5ml 充分搅打融合；冷藏保存约 2 周，用前略微回温。"
+  },
+  {
+    "id": "barbados-rum",
+    "parent_id": "aged-rum",
+    "name": "Barbados Rum",
+    "name_zh": "巴巴多斯朗姆酒",
+    "aliases": [
+      "Bajan Rum",
+      "Mount Gay",
+      "Doorly's"
+    ],
+    "category": "base-spirit",
+    "abv": 40,
+    "is_alcoholic": true,
+    "description_zh": "风格平衡优雅的英式陈年朗姆酒，带香草、椰子、烤橡木与柔和热带果香。"
+  },
+  {
+    "id": "grapefruit-bitters",
+    "parent_id": "bitters",
+    "name": "Grapefruit Bitters",
+    "name_zh": "西柚苦精",
+    "aliases": [
+      "葡萄柚苦精"
+    ],
+    "category": "bitters",
+    "abv": 44,
+    "is_alcoholic": true,
+    "description_zh": "浓缩西柚皮与啤酒花芳香的柑橘苦精，能瞬间点亮清酒、龙舌兰和白烈酒特调。"
+  },
+  {
+    "id": "tea",
+    "parent_id": null,
+    "name": "Brewed Tea",
+    "name_zh": "现泡茶汤",
+    "aliases": [
+      "冷泡茶",
+      "伯爵茶",
+      "乌龙茶",
+      "绿茶"
+    ],
+    "category": "mixer",
+    "abv": 0,
+    "is_alcoholic": false,
+    "is_pantry": true,
+    "description_zh": "冷泡或冷却后的红茶、乌龙或绿茶汤，为高球与现代亚洲风味鸡尾酒提供单宁骨架与茶韵。"
   }
 ]
