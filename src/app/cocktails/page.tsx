@@ -33,7 +33,7 @@ const ALL_GLASSES: GlassType[] = [
   "collins",
   "copper-mug",
 ];
-const ALL_DIFFICULTIES: Difficulty[] = ["easy", "medium"];
+const ALL_DIFFICULTIES: Difficulty[] = ["easy", "medium", "hard"];
 const POPULAR_TAGS = [
   "IBA 官方",
   "经典",

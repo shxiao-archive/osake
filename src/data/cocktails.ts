@@ -1,4 +1,5 @@
 import imageManifest from "../../public/images/cocktails/manifest.json";
+import importedCocktails from "./cocktails-imported.json";
 import { EXTRA_COCKTAILS } from "@/data/cocktails-extra";
 import type { Cocktail, ImageAttribution } from "@/types/cocktail";
 
@@ -1513,7 +1514,11 @@ const CORE_COCKTAILS: Cocktail[] = [
   },
 ];
 
-export const COCKTAILS: Cocktail[] = [...CORE_COCKTAILS, ...EXTRA_COCKTAILS];
+export const COCKTAILS: Cocktail[] = [
+  ...CORE_COCKTAILS,
+  ...EXTRA_COCKTAILS,
+  ...(importedCocktails as Cocktail[]),
+];
 
 export const COCKTAIL_MAP: Record<string, Cocktail> = Object.fromEntries(
   COCKTAILS.map((c) => [c.id, c])

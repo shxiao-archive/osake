@@ -1,6 +1,7 @@
+import importedIngredients from "./ingredients-imported.json";
 import type { Ingredient } from "@/types/cocktail";
 
-export const INGREDIENTS: Ingredient[] = [
+const CORE_INGREDIENTS: Ingredient[] = [
   // ===== 基酒 Base Spirits (Tree-structured) =====
   {
     id: "gin",
@@ -823,6 +824,11 @@ export const INGREDIENTS: Ingredient[] = [
     is_pantry: true,
     description_zh: "用于玛格丽特盐口或极微量盐水滴入以放大柑橘与甜味层次。",
   },
+];
+
+export const INGREDIENTS: Ingredient[] = [
+  ...CORE_INGREDIENTS,
+  ...(importedIngredients as Ingredient[]),
 ];
 
 export const INGREDIENT_MAP: Record<string, Ingredient> = Object.fromEntries(
