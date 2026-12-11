@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "description": "Osake 中文调酒统一术语表（Glossary），用于数据清洗、人工校对与中文重写时强制保持译名一致。",
+  "ingredients": {
+    "London Dry Gin": "伦敦干金",
+    "Old Tom Gin": "老汤姆金酒",
+    "Sweet Vermouth": "甜味美思",
+    "Dry Vermouth": "干味美思",
+    "Campari": "金巴利",
+    "Aperol": "阿佩罗",
+    "Cointreau": "君度橙酒",
+    "Maraschino Liqueur": "黑樱桃利口酒",
+    "Green Chartreuse": "绿夏翠丝",
+    "Angostura Aromatic Bitters": "安格仕芳香苦精",
+    "Orange Bitters": "橙味苦精",
+    "Simple Syrup (1:1)": "简易糖浆（1:1）",
+    "Orgeat Syrup": "杏仁糖浆",
+    "Fresh Lime Juice": "现榨青柠汁",
+    "Fresh Lemon Juice": "现榨黄柠檬汁",
+    "Tonic Water": "汤力水",
+    "Soda Water": "苏打水",
+    "Ginger Beer": "姜汁啤酒"
+  },
+  "techniques": {
+    "Shake": "摇和",
+    "Dry Shake": "干摇",
+    "Stir": "搅拌",
+    "Build": "直调",
+    "Blend": "搅打",
+    "Throw": "拉调",
+    "Roll": "滚兑",
+    "Double Strain": "双重过滤",
+    "Float": "漂浮",
+    "Express": "喷油",
+    "Muddle": "轻压 / 捣压"
+  },
+  "glassware": {
+    "Rocks Glass / Old Fashioned Glass": "古典杯",
+    "Coupe Glass": "碟形香槟杯",
+    "Martini Glass": "马天尼杯",
+    "Nick & Nora Glass": "尼克与诺拉杯",
+    "Highball Glass": "高球杯",
+    "Collins Glass": "柯林斯杯",
+    "Copper Mug": "铜杯"
+  }
+}

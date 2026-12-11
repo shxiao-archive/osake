@@ -1,0 +1,2131 @@
+[
+  {
+    "id": "vesper",
+    "name": "Vesper",
+    "category": "Before Dinner Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 31.4,
+    "recipe_fingerprint": "shake|gin:60+vodka:15",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 60,
+        "amount_raw": 6,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Lillet Blonde"
+    ],
+    "garnish_raw": "Lemon twist",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "bacardi",
+    "name": "Bacardi",
+    "category": "Before Dinner Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 21.7,
+    "recipe_fingerprint": "shake|lime-juice:20+white-rum:45",
+    "ingredients": [
+      {
+        "ingredient_id": "white-rum",
+        "amount_ml": 45,
+        "amount_raw": 4.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lime-juice",
+        "amount_ml": 20,
+        "amount_raw": 2,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Syrup"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "rose",
+    "name": "Rose",
+    "category": "IBA Official",
+    "glass_raw": "martini",
+    "method": "stir",
+    "estimated_abv": 13.1,
+    "recipe_fingerprint": "stir|vermouth:40",
+    "ingredients": [
+      {
+        "ingredient_id": "vermouth",
+        "amount_ml": 40,
+        "amount_raw": 4,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Kirsch",
+      "3 dashes Strawberry syrup"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "tuxedo",
+    "name": "Tuxedo",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "stir",
+    "estimated_abv": 23.1,
+    "recipe_fingerprint": "stir|gin:30+maraschino-liqueur:0+orange-bitters:0+vermouth:30",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "vermouth",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "maraschino-liqueur",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "orange-bitters",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "1/4 bar spoon Absinthe"
+    ],
+    "garnish_raw": "Cherry and lemon twist",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "horses-neck",
+    "name": "Horse's Neck",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "stir",
+    "estimated_abv": 32.7,
+    "recipe_fingerprint": "stir|angostura-bitters:0+cognac:40+gin:120",
+    "ingredients": [
+      {
+        "ingredient_id": "cognac",
+        "amount_ml": 40,
+        "amount_raw": 4,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 120,
+        "amount_raw": 12,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "angostura-bitters",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [],
+    "garnish_raw": "Lemon twist",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "planters-punch",
+    "name": "Planter's Punch",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "shake",
+    "estimated_abv": 0.6,
+    "recipe_fingerprint": "shake|angostura-bitters:0+lemon-juice:20+pineapple-juice:35",
+    "ingredients": [
+      {
+        "ingredient_id": "pineapple-juice",
+        "amount_ml": 35,
+        "amount_raw": 3.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 20,
+        "amount_raw": 2,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "angostura-bitters",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Dark rum",
+      "Orange juice",
+      "Syrup",
+      "Syrup"
+    ],
+    "garnish_raw": "Pineapple slice and a cherry",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "sea-breeze",
+    "name": "Sea Breeze",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "build",
+    "estimated_abv": 35.6,
+    "recipe_fingerprint": "build|vodka:40",
+    "ingredients": [
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 40,
+        "amount_raw": 4,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Cranberry juice",
+      "Grapefruit juice"
+    ],
+    "garnish_raw": "Lime wedge",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "pisco-sour",
+    "name": "Pisco Sour",
+    "category": "All Day Cocktail",
+    "glass_raw": "old-fashioned",
+    "method": "shake",
+    "estimated_abv": 0,
+    "recipe_fingerprint": "shake|egg-white:0+lemon-juice:30",
+    "ingredients": [
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "egg-white",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Pisco",
+      "Syrup"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "long-island-iced-tea",
+    "name": "Long Island Iced Tea",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "stir",
+    "estimated_abv": 24.5,
+    "recipe_fingerprint": "stir|cointreau:15+gin:15+lemon-juice:25+tequila:15+vodka:15+white-rum:15",
+    "ingredients": [
+      {
+        "ingredient_id": "tequila",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "white-rum",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "cointreau",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 25,
+        "amount_raw": 2.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Syrup",
+      "1 dash of Cola"
+    ],
+    "garnish_raw": "Lemon twist",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "clover-club",
+    "name": "Clover Club",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 23.1,
+    "recipe_fingerprint": "shake|egg-white:0+gin:45+lemon-juice:15",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 45,
+        "amount_raw": 4.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "egg-white",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Syrup"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "angel-face",
+    "name": "Angel Face",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 31.4,
+    "recipe_fingerprint": "shake|gin:30",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Apricot brandy",
+      "Calvados"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "mimosa",
+    "name": "Mimosa",
+    "category": "Sparkling Cocktail",
+    "glass_raw": "champagne-flute",
+    "method": "stir",
+    "estimated_abv": 0,
+    "recipe_fingerprint": "stir|",
+    "ingredients": [],
+    "unmapped_ingredients": [
+      "Champagne",
+      "Orange juice"
+    ],
+    "garnish_raw": "Optional orange twist",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "screwdriver",
+    "name": "Screwdriver",
+    "category": "All Day Cocktail",
+    "glass_raw": "highball",
+    "method": "stir",
+    "estimated_abv": 32.7,
+    "recipe_fingerprint": "stir|vodka:50",
+    "ingredients": [
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 50,
+        "amount_raw": 5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Orange juice"
+    ],
+    "garnish_raw": "Orange slice",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "cuba-libre",
+    "name": "Cuba Libre",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "build",
+    "estimated_abv": 29.6,
+    "recipe_fingerprint": "build|lime-juice:10+white-rum:50",
+    "ingredients": [
+      {
+        "ingredient_id": "white-rum",
+        "amount_ml": 50,
+        "amount_raw": 5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lime-juice",
+        "amount_ml": 10,
+        "amount_raw": 1,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Cola"
+    ],
+    "garnish_raw": "Lime wedge",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "porto-flip",
+    "name": "Porto Flip",
+    "category": "After Dinner Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 31.4,
+    "recipe_fingerprint": "shake|cognac:15",
+    "ingredients": [
+      {
+        "ingredient_id": "cognac",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Red Port",
+      "Egg yolk"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "gin-fizz",
+    "name": "Gin Fizz",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "shake",
+    "estimated_abv": 9.1,
+    "recipe_fingerprint": "shake|gin:45+lemon-juice:30+soda-water:80",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 45,
+        "amount_raw": 4.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "soda-water",
+        "amount_ml": 80,
+        "amount_raw": 8,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Syrup"
+    ],
+    "garnish_raw": "Lemon slice",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "french-75",
+    "name": "French 75",
+    "category": "Sparkling Cocktail",
+    "glass_raw": "champagne-tulip",
+    "method": "shake",
+    "estimated_abv": 20.5,
+    "recipe_fingerprint": "shake|gin:30+lemon-juice:15+simple-syrup:0",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "simple-syrup",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Champagne"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "yellow-bird",
+    "name": "Yellow Bird",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 23.5,
+    "recipe_fingerprint": "shake|cointreau:15+lime-juice:15+white-rum:30",
+    "ingredients": [
+      {
+        "ingredient_id": "white-rum",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "cointreau",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lime-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Galliano"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "pina-colada",
+    "name": "Pina Colada",
+    "category": "Longdrink",
+    "glass_raw": "hurricane",
+    "method": "blend",
+    "estimated_abv": 7.4,
+    "recipe_fingerprint": "blend|pineapple-juice:90+white-rum:30",
+    "ingredients": [
+      {
+        "ingredient_id": "white-rum",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "pineapple-juice",
+        "amount_ml": 90,
+        "amount_raw": 9,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Coconut milk"
+    ],
+    "garnish_raw": "Pineapple slice and a cherry",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "aviation",
+    "name": "Aviation",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 23.5,
+    "recipe_fingerprint": "shake|gin:45+lemon-juice:15",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 45,
+        "amount_raw": 4.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Cherry liqueur"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "bellini",
+    "name": "Bellini",
+    "category": "Sparkling Cocktail",
+    "glass_raw": "champagne-flute",
+    "method": "stir",
+    "estimated_abv": 9,
+    "recipe_fingerprint": "stir|prosecco:100",
+    "ingredients": [
+      {
+        "ingredient_id": "prosecco",
+        "amount_ml": 100,
+        "amount_raw": 10,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Peach puree"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "grasshopper",
+    "name": "Grasshopper",
+    "category": "After Dinner Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 0,
+    "recipe_fingerprint": "shake|",
+    "ingredients": [],
+    "unmapped_ingredients": [
+      "Créme liqueur",
+      "Créme liqueur",
+      "Cream"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "tequila-sunrise",
+    "name": "Tequila Sunrise",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "stir",
+    "estimated_abv": 32.7,
+    "recipe_fingerprint": "stir|tequila:45",
+    "ingredients": [
+      {
+        "ingredient_id": "tequila",
+        "amount_ml": 45,
+        "amount_raw": 4.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Orange juice",
+      "Syrup"
+    ],
+    "garnish_raw": "Orange slice and a cherry",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "rusty-nail",
+    "name": "Rusty Nail",
+    "category": "After Dinner Cocktail",
+    "glass_raw": "old-fashioned",
+    "method": "stir",
+    "estimated_abv": 35.1,
+    "recipe_fingerprint": "stir|whiskey:45",
+    "ingredients": [
+      {
+        "ingredient_id": "whiskey",
+        "amount_ml": 45,
+        "amount_raw": 4.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Drambuie"
+    ],
+    "garnish_raw": "Lemon twist",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "b52",
+    "name": "B52",
+    "category": "After Dinner Cocktail",
+    "glass_raw": "shot",
+    "method": "build",
+    "estimated_abv": 26.7,
+    "recipe_fingerprint": "build|coffee-liqueur:20+cointreau:20",
+    "ingredients": [
+      {
+        "ingredient_id": "coffee-liqueur",
+        "amount_ml": 20,
+        "amount_raw": 2,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "cointreau",
+        "amount_ml": 20,
+        "amount_raw": 2,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Cream liqueur"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "stinger",
+    "name": "Stinger",
+    "category": "After Dinner Cocktail",
+    "glass_raw": "martini",
+    "method": "stir",
+    "estimated_abv": 32.7,
+    "recipe_fingerprint": "stir|cognac:50",
+    "ingredients": [
+      {
+        "ingredient_id": "cognac",
+        "amount_ml": 50,
+        "amount_raw": 5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Créme liqueur"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "golden-dream",
+    "name": "Golden Dream",
+    "category": "After Dinner Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 31.4,
+    "recipe_fingerprint": "shake|cointreau:20",
+    "ingredients": [
+      {
+        "ingredient_id": "cointreau",
+        "amount_ml": 20,
+        "amount_raw": 2,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Galliano",
+      "Orange juice",
+      "Cream"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "god-mother",
+    "name": "God Mother",
+    "category": "IBA Official",
+    "glass_raw": "old-fashioned",
+    "method": "stir",
+    "estimated_abv": 32.7,
+    "recipe_fingerprint": "stir|vodka:35",
+    "ingredients": [
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 35,
+        "amount_raw": 3.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "DiSaronno"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "spritz-veneziano",
+    "name": "Spritz Veneziano",
+    "category": "Sparkling Cocktail",
+    "glass_raw": "old-fashioned",
+    "method": "build",
+    "estimated_abv": 9.7,
+    "recipe_fingerprint": "build|aperol:40+prosecco:60+soda-water:0",
+    "ingredients": [
+      {
+        "ingredient_id": "prosecco",
+        "amount_ml": 60,
+        "amount_raw": 6,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "aperol",
+        "amount_ml": 40,
+        "amount_raw": 4,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "soda-water",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [],
+    "garnish_raw": "Half an orange slice",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "bramble",
+    "name": "Bramble",
+    "category": "All Day Cocktail",
+    "glass_raw": "old-fashioned",
+    "method": "stir",
+    "estimated_abv": 23.7,
+    "recipe_fingerprint": "stir|gin:40+lemon-juice:15",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 40,
+        "amount_raw": 4,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Syrup",
+      "Blackberry liqueur"
+    ],
+    "garnish_raw": "Lemon slice and two blackberries",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "alexander",
+    "name": "Alexander",
+    "category": "IBA Official",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 31.4,
+    "recipe_fingerprint": "shake|cognac:30",
+    "ingredients": [
+      {
+        "ingredient_id": "cognac",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Créme liqueur",
+      "Cream"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "lemon-drop-martini",
+    "name": "Lemon Drop Martini",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 23.5,
+    "recipe_fingerprint": "shake|cointreau:20+lemon-juice:15+vodka:25",
+    "ingredients": [
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 25,
+        "amount_raw": 2.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "cointreau",
+        "amount_ml": 20,
+        "amount_raw": 2,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [],
+    "garnish_raw": "Lemon slice",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "french-martini",
+    "name": "French Martini",
+    "category": "Before Dinner Cocktail",
+    "glass_raw": "martini",
+    "method": "stir",
+    "estimated_abv": 24.5,
+    "recipe_fingerprint": "stir|pineapple-juice:15+vodka:45",
+    "ingredients": [
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 45,
+        "amount_raw": 4.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "pineapple-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Raspberry liqueur"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "black-russian",
+    "name": "Black Russian",
+    "category": "After Dinner Cocktail",
+    "glass_raw": "old-fashioned",
+    "method": "stir",
+    "estimated_abv": 28,
+    "recipe_fingerprint": "stir|coffee-liqueur:20+vodka:50",
+    "ingredients": [
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 50,
+        "amount_raw": 5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "coffee-liqueur",
+        "amount_ml": 20,
+        "amount_raw": 2,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "bloody-mary",
+    "name": "Bloody Mary",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "stir",
+    "estimated_abv": 24.5,
+    "recipe_fingerprint": "stir|lemon-juice:15+vodka:45",
+    "ingredients": [
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 45,
+        "amount_raw": 4.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Tomato juice",
+      "2 to 3 dashes of Worcestershire Sauce",
+      "Tabasco",
+      "Celery salt",
+      "Pepper"
+    ],
+    "garnish_raw": "Celery and optionally lemon wedge",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "barracuda",
+    "name": "Barracuda",
+    "category": "Sparkling Cocktail",
+    "glass_raw": "margarita",
+    "method": "build",
+    "estimated_abv": 0.2,
+    "recipe_fingerprint": "build|lime-juice:0+pineapple-juice:60+prosecco:0",
+    "ingredients": [
+      {
+        "ingredient_id": "pineapple-juice",
+        "amount_ml": 60,
+        "amount_raw": 6,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lime-juice",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "prosecco",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Dark rum",
+      "Galliano"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "sex-on-the-beach",
+    "name": "Sex on the Beach",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "build",
+    "estimated_abv": 35.6,
+    "recipe_fingerprint": "build|vodka:40",
+    "ingredients": [
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 40,
+        "amount_raw": 4,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Peach schnapps",
+      "Cranberry juice",
+      "Orange juice"
+    ],
+    "garnish_raw": "Orange slice",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "monkey-gland",
+    "name": "Monkey Gland",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 31.4,
+    "recipe_fingerprint": "shake|gin:50",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 50,
+        "amount_raw": 5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Orange juice",
+      "2 drops Absinthe",
+      "2 drops Grenadine"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "derby",
+    "name": "Derby",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "stir",
+    "estimated_abv": 32.7,
+    "recipe_fingerprint": "stir|gin:60",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 60,
+        "amount_raw": 6,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "2 drops Peach Bitters",
+      "2 Fresh mint leaves"
+    ],
+    "garnish_raw": "Mint leaves",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "irish-coffee",
+    "name": "Irish Coffee",
+    "category": "Hot Drink",
+    "glass_raw": "hot-drink",
+    "method": "build",
+    "estimated_abv": 38.2,
+    "recipe_fingerprint": "build|whiskey:40",
+    "ingredients": [
+      {
+        "ingredient_id": "whiskey",
+        "amount_ml": 40,
+        "amount_raw": 4,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Hot coffee",
+      "Cream",
+      "1 teaspoon of brown sugar"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "sazerac",
+    "name": "Sazerac",
+    "category": "After Dinner Cocktail",
+    "glass_raw": "old-fashioned",
+    "method": "stir",
+    "estimated_abv": 32.7,
+    "recipe_fingerprint": "stir|cognac:50",
+    "ingredients": [
+      {
+        "ingredient_id": "cognac",
+        "amount_ml": 50,
+        "amount_raw": 5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Absinthe",
+      "1 sugar cube",
+      "2 dashes Peychaud’s bitters"
+    ],
+    "garnish_raw": "Lemon twist",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "singapore-sling",
+    "name": "Singapore Sling",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "shake",
+    "estimated_abv": 7,
+    "recipe_fingerprint": "shake|angostura-bitters:0+cointreau:7.5+gin:30+lime-juice:15+pineapple-juice:120",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "cointreau",
+        "amount_ml": 7.5,
+        "amount_raw": 0.75,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "pineapple-juice",
+        "amount_ml": 120,
+        "amount_raw": 12,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lime-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "angostura-bitters",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Cherry liqueur",
+      "DOM Bénédictine",
+      "Syrup"
+    ],
+    "garnish_raw": "Pineapple slice and a cherry",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "french-connection",
+    "name": "French Connection",
+    "category": "IBA Official",
+    "glass_raw": "old-fashioned",
+    "method": "stir",
+    "estimated_abv": 32.7,
+    "recipe_fingerprint": "stir|cognac:35",
+    "ingredients": [
+      {
+        "ingredient_id": "cognac",
+        "amount_ml": 35,
+        "amount_raw": 3.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "DiSaronno"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "john-collins",
+    "name": "John Collins",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "stir",
+    "estimated_abv": 10.9,
+    "recipe_fingerprint": "stir|gin:45+lemon-juice:30+soda-water:60",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 45,
+        "amount_raw": 4.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "soda-water",
+        "amount_ml": 60,
+        "amount_raw": 6,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Syrup"
+    ],
+    "garnish_raw": "Lemon slice and a cherry",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "kir",
+    "name": "Kir",
+    "category": "Before Dinner Cocktail",
+    "glass_raw": "white-wine",
+    "method": "build",
+    "estimated_abv": 0,
+    "recipe_fingerprint": "build|",
+    "ingredients": [],
+    "unmapped_ingredients": [
+      "Dry White Wine",
+      "Créme liqueur"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "mint-julep",
+    "name": "Mint Julep",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "stir",
+    "estimated_abv": 35.1,
+    "recipe_fingerprint": "stir|whiskey:60",
+    "ingredients": [
+      {
+        "ingredient_id": "whiskey",
+        "amount_ml": 60,
+        "amount_raw": 6,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "4 fresh mint sprigs",
+      "1 teaspoon powdered sugar",
+      "2 teaspoons water"
+    ],
+    "garnish_raw": "Mint sprig",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "tommys-margarita",
+    "name": "Tommy's Margarita",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 23.1,
+    "recipe_fingerprint": "shake|agave-syrup:0+lime-juice:15+tequila:45",
+    "ingredients": [
+      {
+        "ingredient_id": "tequila",
+        "amount_ml": 45,
+        "amount_raw": 4.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lime-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "agave-syrup",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "paradise",
+    "name": "Paradise",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 31.4,
+    "recipe_fingerprint": "shake|gin:35",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 35,
+        "amount_raw": 3.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Apricot brandy",
+      "Orange juice"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "dirty-martini",
+    "name": "Dirty Martini",
+    "category": "Before Dinner Cocktail",
+    "glass_raw": "martini",
+    "method": "stir",
+    "estimated_abv": 29.9,
+    "recipe_fingerprint": "stir|vermouth:10+vodka:60",
+    "ingredients": [
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 60,
+        "amount_raw": 6,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "vermouth",
+        "amount_ml": 10,
+        "amount_raw": 1,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Olive juice"
+    ],
+    "garnish_raw": "Green olive",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "champagne-cocktail",
+    "name": "Champagne Cocktail",
+    "category": "Sparkling Cocktail",
+    "glass_raw": "champagne-flute",
+    "method": "build",
+    "estimated_abv": 35.9,
+    "recipe_fingerprint": "build|angostura-bitters:0+cognac:10",
+    "ingredients": [
+      {
+        "ingredient_id": "cognac",
+        "amount_ml": 10,
+        "amount_raw": 1,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "angostura-bitters",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Champagne",
+      "1 sugar cube"
+    ],
+    "garnish_raw": "Orange slice and a cherry",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "mary-pickford",
+    "name": "Mary Pickford",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 15.7,
+    "recipe_fingerprint": "shake|pineapple-juice:60+white-rum:60",
+    "ingredients": [
+      {
+        "ingredient_id": "white-rum",
+        "amount_ml": 60,
+        "amount_raw": 6,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "pineapple-juice",
+        "amount_ml": 60,
+        "amount_raw": 6,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Cherry liqueur",
+      "Syrup"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "hemingway-special",
+    "name": "Hemingway Special",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 25.1,
+    "recipe_fingerprint": "shake|lime-juice:15+white-rum:60",
+    "ingredients": [
+      {
+        "ingredient_id": "white-rum",
+        "amount_ml": 60,
+        "amount_raw": 6,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lime-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Grapefruit juice",
+      "Cherry liqueur"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "dark-n-stormy",
+    "name": "Dark 'n' Stormy",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "build",
+    "estimated_abv": 0,
+    "recipe_fingerprint": "build|ginger-beer:100",
+    "ingredients": [
+      {
+        "ingredient_id": "ginger-beer",
+        "amount_ml": 100,
+        "amount_raw": 10,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Dark rum"
+    ],
+    "garnish_raw": "Lime wedge",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "ramos-fizz",
+    "name": "Ramos Fizz",
+    "category": "Longdrink",
+    "glass_raw": "highball",
+    "method": "shake",
+    "estimated_abv": 18.3,
+    "recipe_fingerprint": "shake|egg-white:0+gin:45+lemon-juice:15+lime-juice:15+soda-water:0",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 45,
+        "amount_raw": 4.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lime-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "egg-white",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "soda-water",
+        "amount_ml": 1,
+        "amount_raw": 1,
+        "unit_raw": "ml",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Syrup",
+      "Cream",
+      "3 dashes Orange flower water",
+      "2 drops Vanilla extract"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "russian-spring-punch",
+    "name": "Russian Spring Punch",
+    "category": "Sparkling Cocktail",
+    "glass_raw": "highball",
+    "method": "shake",
+    "estimated_abv": 15.7,
+    "recipe_fingerprint": "shake|lemon-juice:25+vodka:25",
+    "ingredients": [
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 25,
+        "amount_raw": 2.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 25,
+        "amount_raw": 2.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Créme liqueur",
+      "Syrup"
+    ],
+    "garnish_raw": "Lemon slice and a blackberry",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "god-father",
+    "name": "God Father",
+    "category": "IBA Official",
+    "glass_raw": "old-fashioned",
+    "method": "stir",
+    "estimated_abv": 35.1,
+    "recipe_fingerprint": "stir|whiskey:35",
+    "ingredients": [
+      {
+        "ingredient_id": "whiskey",
+        "amount_ml": 35,
+        "amount_raw": 3.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "DiSaronno"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "cosmopolitan",
+    "name": "Cosmopolitan",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 24.6,
+    "recipe_fingerprint": "shake|cointreau:15+lime-juice:15+vodka:40",
+    "ingredients": [
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 40,
+        "amount_raw": 4,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "cointreau",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lime-juice",
+        "amount_ml": 15,
+        "amount_raw": 1.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Cranberry juice"
+    ],
+    "garnish_raw": "Lime slice",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "between-the-sheets",
+    "name": "Between the Sheets",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 25.7,
+    "recipe_fingerprint": "shake|cognac:30+cointreau:30+lemon-juice:20+white-rum:30",
+    "ingredients": [
+      {
+        "ingredient_id": "white-rum",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "cognac",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "cointreau",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 20,
+        "amount_raw": 2,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "casino",
+    "name": "Casino",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 26,
+    "recipe_fingerprint": "shake|gin:40+lemon-juice:10+orange-bitters:10",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 40,
+        "amount_raw": 4,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "orange-bitters",
+        "amount_ml": 10,
+        "amount_raw": 1,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 10,
+        "amount_raw": 1,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Cherry liqueur"
+    ],
+    "garnish_raw": "Lemon twist and a cherry",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "caipirinha",
+    "name": "Caipirinha",
+    "category": "All Day Cocktail",
+    "glass_raw": "old-fashioned",
+    "method": "build",
+    "estimated_abv": 0,
+    "recipe_fingerprint": "build|",
+    "ingredients": [],
+    "unmapped_ingredients": [
+      "Cachaca",
+      "half fresh lime cut into 4 wedges",
+      "2 teaspoon sugar"
+    ],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "vampiro",
+    "name": "Vampiro",
+    "category": "IBA Official",
+    "glass_raw": "highball",
+    "method": "shake",
+    "estimated_abv": 26.1,
+    "recipe_fingerprint": "shake|lime-juice:10+tequila:50",
+    "ingredients": [
+      {
+        "ingredient_id": "tequila",
+        "amount_ml": 50,
+        "amount_raw": 5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lime-juice",
+        "amount_ml": 10,
+        "amount_raw": 1,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Tomato juice",
+      "Orange juice",
+      "1 teaspoon clear honey",
+      "Half slice onion finely chopped",
+      "Few slices fresh red hot chili peppers",
+      "Few drops Worcestershire sauce",
+      "Salt"
+    ],
+    "garnish_raw": "Lime wedge and a green or red chili",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "kamikaze",
+    "name": "Kamikaze",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 20.9,
+    "recipe_fingerprint": "shake|cointreau:30+lime-juice:30+vodka:30",
+    "ingredients": [
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "cointreau",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lime-juice",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "white-lady",
+    "name": "White Lady",
+    "category": "All Day Cocktail",
+    "glass_raw": "martini",
+    "method": "shake",
+    "estimated_abv": 24.4,
+    "recipe_fingerprint": "shake|cointreau:30+gin:40+lemon-juice:20",
+    "ingredients": [
+      {
+        "ingredient_id": "gin",
+        "amount_ml": 40,
+        "amount_raw": 4,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "cointreau",
+        "amount_ml": 30,
+        "amount_raw": 3,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      },
+      {
+        "ingredient_id": "lemon-juice",
+        "amount_ml": 20,
+        "amount_raw": 2,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [],
+    "garnish_raw": null,
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  },
+  {
+    "id": "harvey-wallbanger",
+    "name": "Harvey Wallbanger",
+    "category": "All Day Cocktail",
+    "glass_raw": "highball",
+    "method": "stir",
+    "estimated_abv": 32.7,
+    "recipe_fingerprint": "stir|vodka:45",
+    "ingredients": [
+      {
+        "ingredient_id": "vodka",
+        "amount_ml": 45,
+        "amount_raw": 4.5,
+        "unit_raw": "cl",
+        "is_optional": false,
+        "note_zh": null
+      }
+    ],
+    "unmapped_ingredients": [
+      "Galliano",
+      "Orange juice"
+    ],
+    "garnish_raw": "Orance slice and a cherry",
+    "source_url": "https://raw.githubusercontent.com/teijo/iba-cocktails/master/recipes.json",
+    "verification_status": "pending"
+  }
+]
