@@ -1,25 +1,33 @@
-import { INGREDIENT_MAP, INGREDIENTS } from "@/data/ingredients";
 import { FLAVOR_TAG_MAP } from "@/lib/constants";
 import type {
-  Cocktail,
+  BarContext,
   CocktailFilterState,
   CocktailMatchResult,
-  Ingredient,
+  CocktailSummary,
+  IngredientMap,
+  IngredientSummary,
   PurchaseRecommendation,
-  Recipe,
+  RecipeSummary,
 } from "@/types/cocktail";
+
+export function toIngredientMap(ingredients: IngredientSummary[]): IngredientMap {
+  return Object.fromEntries(ingredients.map((i) => [i.id, i]));
+}
 
 /**
  * Returns [id, parent_id, grandparent_id, ...] up to root.
  */
-export function getAncestorIds(ingredientId: string): string[] {
+export function getAncestorIds(
+  ingredientId: string,
+  ingredientMap: IngredientMap
+): string[] {
   const result: string[] = [];
-  let current: Ingredient | undefined = INGREDIENT_MAP[ingredientId];
+  let current: IngredientSummary | undefined = ingredientMap[ingredientId];
   const visited = new Set<string>();
   while (current && !visited.has(current.id)) {
     visited.add(current.id);
     result.push(current.id);
-    current = current.parent_id ? INGREDIENT_MAP[current.parent_id] : undefined;
+    current = current.parent_id ? ingredientMap[current.parent_id] : undefined;
   }
   return result;
 }
@@ -27,16 +35,24 @@ export function getAncestorIds(ingredientId: string): string[] {
 /**
  * Returns all descendant IDs (including self) for an ingredient.
  */
-export function getDescendantIds(ingredientId: string): string[] {
-  const result: string[] = [ingredientId];
-  const queue: string[] = [ingredientId];
-  while (queue.length > 0) {
-    const curr = queue.shift()!;
-    for (const ing of INGREDIENTS) {
-      if (ing.parent_id === curr) {
-        result.push(ing.id);
-        queue.push(ing.id);
-      }
+export function getDescendantIds(
+  ingredientId: string,
+  ingredients: IngredientSummary[]
+): string[] {
+  const childrenOf = new Map<string, string[]>();
+  for (const ing of ingredients) {
+    if (!ing.parent_id) continue;
+    const list = childrenOf.get(ing.parent_id) ?? [];
+    list.push(ing.id);
+    childrenOf.set(ing.parent_id, list);
+  }
+  const result = [ingredientId];
+  const seen = new Set(result);
+  for (let i = 0; i < result.length; i++) {
+    for (const child of childrenOf.get(result[i]) ?? []) {
+      if (seen.has(child)) continue;
+      seen.add(child);
+      result.push(child);
     }
   }
   return result;
@@ -48,33 +64,47 @@ export function getDescendantIds(ingredientId: string): string[] {
  * Value is the specific ingredient ID in user's bar that satisfies it.
  */
 export function buildSatisfiedMap(
-  userBarIds: string[]
+  userBarIds: string[],
+  ingredientMap: IngredientMap
 ): Record<string, string> {
   const satisfied: Record<string, string> = {};
   // Direct matches first so exact match takes priority over child match
   for (const barId of userBarIds) {
     satisfied[barId] = barId;
   }
-  // Then upward inheritance
   for (const barId of userBarIds) {
-    const ancestors = getAncestorIds(barId);
-    for (const ancId of ancestors) {
-      if (!satisfied[ancId]) {
-        satisfied[ancId] = barId;
-      }
+    for (const ancId of getAncestorIds(barId, ingredientMap)) {
+      if (!satisfied[ancId]) satisfied[ancId] = barId;
     }
   }
   return satisfied;
 }
 
-export function getDefaultRecipe(cocktail: Cocktail): Recipe {
-  return cocktail.recipes.find((r) => r.is_default) ?? cocktail.recipes[0];
+export function createBarContext(
+  userBarIds: string[],
+  ingredientMap: IngredientMap,
+  ignorePantry: boolean
+): BarContext {
+  return {
+    ingredientMap,
+    satisfiedMap: buildSatisfiedMap(userBarIds, ingredientMap),
+    ignorePantry,
+  };
+}
+
+export function getDefaultRecipe<R extends { is_default: boolean }>(cocktail: {
+  id: string;
+  recipes: R[];
+}): R {
+  const recipe = cocktail.recipes.find((r) => r.is_default) ?? cocktail.recipes[0];
+  // Loaders drop recipe-less cocktails; reaching this means corrupt data.
+  if (!recipe) throw new Error(`Cocktail "${cocktail.id}" has no recipes`);
+  return recipe;
 }
 
 export function evaluateRecipeMatch(
-  recipe: Recipe,
-  satisfiedMap: Record<string, string>,
-  ignorePantry: boolean
+  recipe: Pick<RecipeSummary, "ingredients">,
+  bar: BarContext
 ): {
   missingIngredientIds: string[];
   satisfiedByChildMap: Record<string, string>;
@@ -84,10 +114,10 @@ export function evaluateRecipeMatch(
 
   for (const item of recipe.ingredients) {
     if (item.is_optional) continue;
-    const ing = INGREDIENT_MAP[item.ingredient_id];
-    if (ignorePantry && ing?.is_pantry) continue;
+    const ing = bar.ingredientMap[item.ingredient_id];
+    if (bar.ignorePantry && ing?.is_pantry) continue;
 
-    const matchedBy = satisfiedMap[item.ingredient_id];
+    const matchedBy = bar.satisfiedMap[item.ingredient_id];
     if (matchedBy) {
       if (matchedBy !== item.ingredient_id) {
         satisfiedByChildMap[item.ingredient_id] = matchedBy;
@@ -104,20 +134,18 @@ export function evaluateRecipeMatch(
  * Evaluates a cocktail against the user's bar across all its recipe versions.
  * Picks the recipe version with the fewest missing ingredients (preferring default on tie).
  */
-export function evaluateCocktailMatch(
-  cocktail: Cocktail,
-  userBarIds: string[],
-  ignorePantry: boolean
-): CocktailMatchResult {
-  const satisfiedMap = buildSatisfiedMap(userBarIds);
-  const defaultRecipe = getDefaultRecipe(cocktail);
+export function evaluateCocktailMatch<C extends CocktailSummary>(
+  cocktail: C,
+  bar: BarContext
+): CocktailMatchResult<C> {
+  const defaultRecipe = getDefaultRecipe(cocktail) as C["recipes"][number];
 
   let bestRecipe = defaultRecipe;
-  let bestEval = evaluateRecipeMatch(defaultRecipe, satisfiedMap, ignorePantry);
+  let bestEval = evaluateRecipeMatch(defaultRecipe, bar);
 
   for (const recipe of cocktail.recipes) {
     if (recipe.id === defaultRecipe.id) continue;
-    const ev = evaluateRecipeMatch(recipe, satisfiedMap, ignorePantry);
+    const ev = evaluateRecipeMatch(recipe, bar);
     if (ev.missingIngredientIds.length < bestEval.missingIngredientIds.length) {
       bestRecipe = recipe;
       bestEval = ev;
@@ -137,16 +165,15 @@ export function evaluateCocktailMatch(
  * Computes "Which 1 bottle unlocks the most new cocktails?"
  * Scans all cocktails that are currently missing exactly 1 ingredient.
  */
-export function computePurchaseRecommendations(
-  cocktails: Cocktail[],
-  userBarIds: string[],
-  ignorePantry: boolean,
+export function computePurchaseRecommendations<C extends CocktailSummary>(
+  cocktails: C[],
+  bar: BarContext,
   limit = 5
-): PurchaseRecommendation[] {
-  const unlockMap = new Map<string, Cocktail[]>();
+): PurchaseRecommendation<C>[] {
+  const unlockMap = new Map<string, C[]>();
 
   for (const cocktail of cocktails) {
-    const res = evaluateCocktailMatch(cocktail, userBarIds, ignorePantry);
+    const res = evaluateCocktailMatch(cocktail, bar);
     if (res.missingCount === 1) {
       const missingId = res.missingIngredientIds[0];
       const existing = unlockMap.get(missingId) ?? [];
@@ -155,9 +182,9 @@ export function computePurchaseRecommendations(
     }
   }
 
-  const recommendations: PurchaseRecommendation[] = [];
+  const recommendations: PurchaseRecommendation<C>[] = [];
   for (const [ingId, unlockedCocktails] of unlockMap.entries()) {
-    const ingredient = INGREDIENT_MAP[ingId];
+    const ingredient = bar.ingredientMap[ingId];
     if (!ingredient) continue;
     recommendations.push({
       ingredient,
@@ -174,27 +201,31 @@ export function computePurchaseRecommendations(
 /**
  * Checks if a cocktail matches a base spirit filter (including tree inheritance).
  */
-function matchesBaseSpirit(cocktail: Cocktail, selectedBaseIds: string[]): boolean {
+function matchesBaseSpirit(
+  cocktail: CocktailSummary,
+  selectedBaseIds: string[],
+  ingredientMap: IngredientMap
+): boolean {
   if (selectedBaseIds.length === 0) return true;
-  const defaultRecipe = getDefaultRecipe(cocktail);
-  const isNonAlc = defaultRecipe.estimated_abv === 0;
+  const isNonAlc = getDefaultRecipe(cocktail).estimated_abv === 0;
 
   for (const filterId of selectedBaseIds) {
     if (filterId === "non-alcoholic" && isNonAlc) return true;
     if (!cocktail.base_spirit_id) continue;
-    const ancestors = getAncestorIds(cocktail.base_spirit_id);
-    if (ancestors.includes(filterId)) return true;
+    if (getAncestorIds(cocktail.base_spirit_id, ingredientMap).includes(filterId)) {
+      return true;
+    }
   }
   return false;
 }
 
-export function filterCocktails(
-  cocktails: Cocktail[],
+export function filterCocktails<C extends CocktailSummary>(
+  cocktails: C[],
   filters: CocktailFilterState,
-  userBarIds: string[],
-  ignorePantry: boolean
-): Cocktail[] {
+  bar: BarContext
+): C[] {
   const q = filters.query.trim().toLowerCase();
+  const { ingredientMap } = bar;
 
   const filtered = cocktails.filter((cocktail) => {
     const defaultRecipe = getDefaultRecipe(cocktail);
@@ -203,10 +234,8 @@ export function filterCocktails(
     if (q) {
       const ingredientNames = defaultRecipe.ingredients
         .map((ri) => {
-          const ing = INGREDIENT_MAP[ri.ingredient_id];
-          return ing
-            ? [ing.name, ing.name_zh, ...ing.aliases].join(" ")
-            : "";
+          const ing = ingredientMap[ri.ingredient_id];
+          return ing ? [ing.name, ing.name_zh, ...ing.aliases].join(" ") : "";
         })
         .join(" ");
 
@@ -233,13 +262,12 @@ export function filterCocktails(
     }
 
     // 2. Base spirit
-    if (!matchesBaseSpirit(cocktail, filters.baseSpiritIds)) return false;
+    if (!matchesBaseSpirit(cocktail, filters.baseSpiritIds, ingredientMap)) {
+      return false;
+    }
 
     // 3. Industry flavor notes (must include all selected notes)
-    if (
-      filters.flavorNotes.length > 0 &&
-      !filters.flavorNotes.every((note) => cocktail.flavor_notes.includes(note))
-    ) {
+    if (!filters.flavorNotes.every((note) => cocktail.flavor_notes.includes(note))) {
       return false;
     }
 
@@ -250,23 +278,13 @@ export function filterCocktails(
     if (filters.abvRange === "medium" && (abv < 12 || abv > 22)) return false;
     if (filters.abvRange === "high" && abv <= 22) return false;
 
-    // 5. Method
-    if (
-      filters.methods.length > 0 &&
-      !filters.methods.includes(defaultRecipe.method)
-    ) {
+    // 5–7. Method / Glass / Difficulty (any of selected)
+    if (filters.methods.length > 0 && !filters.methods.includes(defaultRecipe.method)) {
       return false;
     }
-
-    // 6. Glass
-    if (
-      filters.glasses.length > 0 &&
-      !filters.glasses.includes(defaultRecipe.glass)
-    ) {
+    if (filters.glasses.length > 0 && !filters.glasses.includes(defaultRecipe.glass)) {
       return false;
     }
-
-    // 7. Difficulty
     if (
       filters.difficulties.length > 0 &&
       !filters.difficulties.includes(cocktail.difficulty)
@@ -274,29 +292,19 @@ export function filterCocktails(
       return false;
     }
 
-    // 8. Tags
-    if (
-      filters.tags.length > 0 &&
-      !filters.tags.every((t) => cocktail.tags.includes(t))
-    ) {
-      return false;
-    }
+    // 8. Tags (must include all selected)
+    if (!filters.tags.every((t) => cocktail.tags.includes(t))) return false;
 
     // 9. Bar filter
     if (filters.barFilter !== "all") {
-      const match = evaluateCocktailMatch(cocktail, userBarIds, ignorePantry);
-      if (filters.barFilter === "makeable" && match.missingCount > 0) {
-        return false;
-      }
-      if (filters.barFilter === "missing-one" && match.missingCount > 1) {
-        return false;
-      }
+      const match = evaluateCocktailMatch(cocktail, bar);
+      if (filters.barFilter === "makeable" && match.missingCount > 0) return false;
+      if (filters.barFilter === "missing-one" && match.missingCount > 1) return false;
     }
 
     return true;
   });
 
-  // Sort
   return [...filtered].sort((a, b) => {
     const ra = getDefaultRecipe(a);
     const rb = getDefaultRecipe(b);

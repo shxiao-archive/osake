@@ -8,7 +8,7 @@
   --border-accent: rgba(212, 163, 94, 0.35);
   --text-primary: #efe9dd;
   --text-secondary: #a69f91;
-  --text-muted: #6e695f;
+  --text-muted: #948e82;
   --accent-amber: #d4a35e;
   --accent-amber-hover: #e3b674;
   --accent-emerald: #3d7a5e;
@@ -84,4 +84,27 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(212, 163, 94, 0.45);
+}
+
+/* Keyboard focus ring (mouse clicks stay clean) */
+:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ml/oz amounts are both rendered; <html data-unit> picks one before first paint */
+html[data-unit="oz"] .unit-ml,
+html:not([data-unit="oz"]) .unit-oz {
+  display: none;
 }

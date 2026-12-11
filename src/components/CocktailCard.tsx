@@ -4,39 +4,25 @@ import React from "react";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import { useUserState } from "@/context/UserStateContext";
-import { INGREDIENT_MAP } from "@/data/ingredients";
+import { useCatalog } from "@/context/CatalogContext";
 import { FLAVOR_TAG_MAP, GLASS_LABELS, METHOD_SHORT } from "@/lib/constants";
-import {
-  buildSatisfiedMap,
-  evaluateCocktailMatch,
-  getDefaultRecipe,
-} from "@/lib/matching";
-import type { Cocktail } from "@/types/cocktail";
+import { evaluateCocktailMatch, getDefaultRecipe } from "@/lib/matching";
+import type { CocktailSummary } from "@/types/cocktail";
 
 interface CocktailCardProps {
-  cocktail: Cocktail;
+  cocktail: CocktailSummary;
   missingLabel?: string;
 }
 
 export function CocktailCard({ cocktail, missingLabel }: CocktailCardProps) {
-  const { state, hydrated, isFavorite, toggleFavorite } = useUserState();
+  const { hydrated, isFavorite, toggleFavorite } = useUserState();
+  const { ingredientMap, bar, hasBar } = useCatalog();
   const defaultRecipe = getDefaultRecipe(cocktail);
   const fav = hydrated && isFavorite(cocktail.id);
-
-  const hasBar = hydrated && state.myBarIngredientIds.length > 0;
-  const match = hasBar
-    ? evaluateCocktailMatch(
-        cocktail,
-        state.myBarIngredientIds,
-        state.ignorePantry
-      )
-    : null;
-  const satisfiedMap = hasBar
-    ? buildSatisfiedMap(state.myBarIngredientIds)
-    : null;
+  const match = hasBar ? evaluateCocktailMatch(cocktail, bar) : null;
 
   const baseSpirit = cocktail.base_spirit_id
-    ? INGREDIENT_MAP[cocktail.base_spirit_id]?.name_zh ?? "复合基酒"
+    ? ingredientMap[cocktail.base_spirit_id]?.name_zh ?? "复合基酒"
     : "无酒精";
 
   const previewFlavors = cocktail.flavor_notes.slice(0, 4);
@@ -46,15 +32,12 @@ export function CocktailCard({ cocktail, missingLabel }: CocktailCardProps) {
     .slice(0, 4);
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-subtle bg-surface transition-all duration-200 hover:border-accent-border hover:bg-elevated/70">
-      {/* Photo container */}
-      <Link
-        href={`/cocktails/${cocktail.id}`}
-        className="relative block aspect-[4/3] w-full overflow-hidden bg-canvas"
-      >
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-subtle bg-surface transition-all duration-200 hover:border-accent-border hover:bg-elevated/70 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-amber">
+      {/* Photo container (decorative; the title link below covers the whole card) */}
+      <div className="relative block aspect-[4/3] w-full overflow-hidden bg-canvas">
         <img
           src={cocktail.image.url}
-          alt={`${cocktail.name_zh} ${cocktail.name}`}
+          alt=""
           loading="lazy"
           className="h-full w-full object-cover brightness-[0.9] contrast-[1.04] transition-all duration-500 group-hover:scale-[1.04] group-hover:brightness-100"
         />
@@ -86,14 +69,15 @@ export function CocktailCard({ cocktail, missingLabel }: CocktailCardProps) {
             ? "0% 无酒精"
             : `~${defaultRecipe.estimated_abv}% ABV`}
         </span>
-      </Link>
+      </div>
 
-      {/* Favorite button (top-right, outside Link so click doesn't navigate) */}
+      {/* Favorite button sits above the stretched link so it stays clickable */}
       <button
         type="button"
         onClick={() => toggleFavorite(cocktail.id)}
-        aria-label={fav ? "取消收藏" : "加入收藏"}
-        className={`absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-sm transition-colors ${
+        aria-label={`收藏 ${cocktail.name_zh}`}
+        aria-pressed={fav}
+        className={`absolute top-2.5 right-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-sm transition-colors ${
           fav
             ? "border-amber/60 bg-amber/25 text-amber"
             : "border-subtle bg-canvas/70 text-secondary hover:border-accent-border hover:text-primary"
@@ -104,7 +88,10 @@ export function CocktailCard({ cocktail, missingLabel }: CocktailCardProps) {
 
       {/* Compact info body */}
       <div className="flex flex-1 flex-col gap-2.5 p-3.5">
-        <Link href={`/cocktails/${cocktail.id}`} className="block">
+        <Link
+          href={`/cocktails/${cocktail.id}`}
+          className="block after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+        >
           <h3 className="font-serif-zh truncate text-[16px] font-semibold text-primary transition-colors group-hover:text-amber">
             {cocktail.name_zh}
           </h3>
@@ -142,12 +129,11 @@ export function CocktailCard({ cocktail, missingLabel }: CocktailCardProps) {
         <div className="mt-auto border-t border-subtle pt-2 text-[11.5px] leading-relaxed">
           <div className="flex flex-wrap gap-x-1.5 gap-y-0.5">
             {previewIngredients.map((ri, idx) => {
-              const ing = INGREDIENT_MAP[ri.ingredient_id];
+              const ing = ingredientMap[ri.ingredient_id];
               if (!ing) return null;
               const owned =
-                satisfiedMap &&
-                (Boolean(satisfiedMap[ri.ingredient_id]) ||
-                  (state.ignorePantry && ing.is_pantry));
+                Boolean(bar.satisfiedMap[ri.ingredient_id]) ||
+                (bar.ignorePantry && ing.is_pantry);
               return (
                 <span key={ri.ingredient_id} className="inline-flex items-center">
                   <span

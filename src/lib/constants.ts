@@ -166,11 +166,14 @@ export const QUICK_BASE_SPIRITS = [
   { id: "non-alcoholic", label: "无酒精", en: "Mocktail" },
 ];
 
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+export const SITE_NAME = "Osake · 居家调酒志";
+
 export const STARTER_BAR_PRESETS = [
   {
     id: "beginner-5",
-    name: "新手入门 5 瓶装",
-    description: "金酒、波本、金巴利、甜味美思、青柠汁",
+    name: "新手入门（9 样）",
+    description: "金酒、波本、金巴利、甜味美思 + 青柠汁、糖浆、苦精、汤力水、苏打水",
     ingredientIds: [
       "london-dry-gin",
       "bourbon",
@@ -185,7 +188,7 @@ export const STARTER_BAR_PRESETS = [
   },
   {
     id: "classic-home-bar",
-    name: "经典居家吧台（14 样）",
+    name: "经典居家吧台（17 样）",
     description: "覆盖内格罗尼、古典、马天尼、酸酒与高球家族",
     ingredientIds: [
       "london-dry-gin",
@@ -208,3 +211,6 @@ export const STARTER_BAR_PRESETS = [
     ],
   },
 ];
+
+/** localStorage key for the V1 login-free user state. */
+export const USER_STATE_STORAGE_KEY = "osake_user_state_v1";

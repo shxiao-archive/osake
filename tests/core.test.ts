@@ -1,29 +1,40 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { sanitizeUserState } from "../src/context/UserStateContext";
 import { COCKTAIL_MAP, COCKTAILS } from "../src/data/cocktails";
-import { INGREDIENT_MAP } from "../src/data/ingredients";
-import { formatAmount } from "../src/lib/format";
+import { INGREDIENT_MAP, INGREDIENTS } from "../src/data/ingredients";
+import { STARTER_BAR_PRESETS } from "../src/lib/constants";
+import { INITIAL_FILTERS, parseFilters, serializeFilters } from "../src/lib/filters";
+import { formatAmount, formatOz } from "../src/lib/format";
 import {
   buildSatisfiedMap,
   computePurchaseRecommendations,
+  createBarContext,
   evaluateCocktailMatch,
   filterCocktails,
   getAncestorIds,
+  getDefaultRecipe,
+  getDescendantIds,
 } from "../src/lib/matching";
 import {
   computeRecipeFingerprint,
   convertToMl,
   estimateRecipeAbv,
+  validateDataset,
 } from "../src/lib/pipeline";
+import { toCocktailSummary } from "../src/lib/summary";
+
+const bar = (ids: string[], ignorePantry = true) =>
+  createBarContext(ids, INGREDIENT_MAP, ignorePantry);
 
 describe("Ingredient Tree & My Bar Matching", () => {
   it("resolves upward ancestor chain (London Dry Gin -> Dry Gin -> Gin)", () => {
-    const ancestors = getAncestorIds("london-dry-gin");
+    const ancestors = getAncestorIds("london-dry-gin", INGREDIENT_MAP);
     assert.deepEqual(ancestors, ["london-dry-gin", "dry-gin", "gin"]);
   });
 
   it("satisfies parent ingredient requirements when user owns a child spirit", () => {
-    const satisfied = buildSatisfiedMap(["london-dry-gin"]);
+    const satisfied = buildSatisfiedMap(["london-dry-gin"], INGREDIENT_MAP);
     assert.equal(satisfied["gin"], "london-dry-gin");
     assert.equal(satisfied["dry-gin"], "london-dry-gin");
     assert.equal(satisfied["old-tom-gin"], undefined);
@@ -33,8 +44,7 @@ describe("Ingredient Tree & My Bar Matching", () => {
     const negroni = COCKTAIL_MAP["negroni"];
     const res = evaluateCocktailMatch(
       negroni,
-      ["london-dry-gin", "campari", "sweet-vermouth"],
-      true
+      bar(["london-dry-gin", "campari", "sweet-vermouth"])
     );
     assert.equal(res.missingCount, 0);
     assert.equal(res.satisfiedByChildMap["gin"], "london-dry-gin");
@@ -43,8 +53,7 @@ describe("Ingredient Tree & My Bar Matching", () => {
   it("computes purchase recommendations for cocktails missing 1 ingredient", () => {
     const recs = computePurchaseRecommendations(
       COCKTAILS,
-      ["london-dry-gin", "campari"],
-      true,
+      bar(["london-dry-gin", "campari"]),
       5
     );
     const vermouthRec = recs.find((r) => r.ingredient.id === "sweet-vermouth");
@@ -67,8 +76,7 @@ describe("Ingredient Tree & My Bar Matching", () => {
         barFilter: "all",
         sort: "recommended",
       },
-      [],
-      true
+      bar([])
     );
     assert.ok(res.length >= 3);
     assert.ok(
@@ -95,8 +103,7 @@ describe("Ingredient Tree & My Bar Matching", () => {
         barFilter: "all",
         sort: "recommended",
       },
-      [],
-      true
+      bar([])
     );
     assert.ok(res.length >= 3, `Expected at least 3 mocktails, got ${res.length}`);
   });
@@ -151,6 +158,155 @@ describe("Data Pipeline (Unit Conversion, Fingerprints, ABV)", () => {
       note_zh: null,
     };
     assert.equal(formatAmount(item, "ml"), "45 ml");
-    assert.equal(formatAmount(item, "oz"), "1.5 oz");
+    assert.equal(formatAmount(item, "oz"), "1½ oz");
+  });
+});
+
+describe("Matching edge cases", () => {
+  it("works on slim CocktailSummary objects (what pages ship to the client)", () => {
+    const summary = toCocktailSummary(COCKTAIL_MAP["negroni"]);
+    const res = evaluateCocktailMatch(summary, bar(["gin", "campari", "sweet-vermouth"]));
+    assert.equal(res.missingCount, 0);
+  });
+
+  it("does not satisfy a child requirement with a parent ingredient", () => {
+    const satisfied = buildSatisfiedMap(["gin"], INGREDIENT_MAP);
+    assert.equal(satisfied["london-dry-gin"], undefined);
+  });
+
+  it("returns descendants including self, without duplicates", () => {
+    const ids = getDescendantIds("gin", INGREDIENTS);
+    assert.equal(ids[0], "gin");
+    assert.ok(ids.includes("london-dry-gin"));
+    assert.equal(new Set(ids).size, ids.length);
+  });
+
+  it("throws a clear error for a cocktail without recipes", () => {
+    assert.throws(() => getDefaultRecipe({ id: "empty", recipes: [] }), /empty/);
+  });
+
+  it("handles an unknown bar id without crashing", () => {
+    const res = evaluateCocktailMatch(COCKTAIL_MAP["negroni"], bar(["does-not-exist"]));
+    assert.ok(res.missingCount > 0);
+  });
+});
+
+describe("Dataset integrity", () => {
+  it("passes validateDataset with zero errors", () => {
+    const { errors } = validateDataset(INGREDIENTS, COCKTAILS);
+    assert.deepEqual(errors, []);
+  });
+
+  it("has an acyclic ingredient tree whose children share the parent category", () => {
+    for (const ing of INGREDIENTS) {
+      const chain = getAncestorIds(ing.id, INGREDIENT_MAP);
+      const root = INGREDIENT_MAP[chain[chain.length - 1]];
+      assert.equal(root.parent_id, null, `${ing.id} does not reach a root`);
+      if (ing.parent_id) {
+        assert.equal(INGREDIENT_MAP[ing.parent_id].category, ing.category, ing.id);
+      }
+    }
+  });
+
+  it("has no duplicate recipe fingerprints across the catalog", () => {
+    const fps = COCKTAILS.flatMap((c) =>
+      c.recipes.map((r) => computeRecipeFingerprint(r.ingredients, r.method))
+    );
+    assert.equal(new Set(fps).size, fps.length);
+  });
+
+  it("gives every cocktail and ingredient a Chinese name", () => {
+    const cjk = /[\u4e00-\u9fff]/;
+    for (const c of COCKTAILS) assert.match(c.name_zh, cjk, c.id);
+    for (const i of INGREDIENTS) assert.match(i.name_zh, cjk, i.id);
+  });
+
+  it("names starter presets with their real ingredient count", () => {
+    for (const preset of STARTER_BAR_PRESETS) {
+      const n = Number(preset.name.match(/(\d+) 样/)?.[1]);
+      assert.equal(n, preset.ingredientIds.length, preset.name);
+      for (const id of preset.ingredientIds) assert.ok(INGREDIENT_MAP[id], id);
+    }
+  });
+});
+
+describe("Display formatting", () => {
+  it("formats small and large oz amounts as bar fractions", () => {
+    assert.equal(formatOz(22.5), "¾ oz");
+    assert.equal(formatOz(7.5), "¼ oz");
+    assert.equal(formatOz(3.75), "⅛ oz");
+    assert.equal(formatOz(30), "1 oz");
+    assert.equal(formatOz(60), "2 oz");
+    assert.equal(formatOz(52.5), "1¾ oz");
+    assert.equal(formatOz(0.5), "<⅛ oz");
+  });
+
+  it("labels dash and drop differently", () => {
+    const base = { amount_ml: 1, amount_raw: 2 };
+    assert.equal(formatAmount({ ...base, unit_raw: "dash" }, "ml"), "2 抖 (dash)");
+    assert.equal(formatAmount({ ...base, unit_raw: "drop" }, "oz"), "2 滴 (drop)");
+  });
+});
+
+describe("URL filter state", () => {
+  it("round-trips filters through the query string", () => {
+    const filters = {
+      ...INITIAL_FILTERS,
+      query: "金酒 sour",
+      baseSpiritIds: ["gin"],
+      flavorNotes: ["citrus", "herbal"] as typeof INITIAL_FILTERS.flavorNotes,
+      abvRange: "non-alcoholic" as const,
+      methods: ["blend", "roll"] as typeof INITIAL_FILTERS.methods,
+      glasses: ["nick-and-nora", "tiki"] as typeof INITIAL_FILTERS.glasses,
+      tags: ["3 原料快手"],
+      sort: "abv-desc" as const,
+    };
+    const parsed = parseFilters(new URLSearchParams(serializeFilters(filters)));
+    assert.deepEqual(parsed.filters, filters);
+    assert.deepEqual(parsed.invalid, []);
+  });
+
+  it("serializes defaults to an empty string", () => {
+    assert.equal(serializeFilters(INITIAL_FILTERS), "");
+  });
+
+  it("drops and reports invalid values", () => {
+    const { filters, invalid } = parseFilters(
+      new URLSearchParams("glass=bucket&abv=extreme&spirit=Gin!&method=shake&q=" + "x".repeat(200))
+    );
+    assert.deepEqual(filters.glasses, []);
+    assert.equal(filters.abvRange, "all");
+    assert.deepEqual(filters.baseSpiritIds, []);
+    assert.deepEqual(filters.methods, ["shake"]);
+    assert.equal(filters.query.length, 100);
+    assert.deepEqual(invalid.sort(), ["abv", "glass", "q", "spirit"]);
+  });
+});
+
+describe("Backup import sanitizing", () => {
+  it("keeps only well-formed, known, unique ids and a valid unit", () => {
+    const state = sanitizeUserState(
+      {
+        version: 1,
+        myBarIngredientIds: ["gin", "gin", "<script>", 42, "ghost-spirit"],
+        favoriteCocktailIds: ["negroni", "../etc/passwd"],
+        unit: "gallon",
+        ignorePantry: "yes",
+      },
+      {
+        ingredientIds: new Set(INGREDIENTS.map((i) => i.id)),
+        cocktailIds: new Set(COCKTAILS.map((c) => c.id)),
+      }
+    );
+    assert.ok(state);
+    assert.deepEqual(state.myBarIngredientIds, ["gin"]);
+    assert.deepEqual(state.favoriteCocktailIds, ["negroni"]);
+    assert.equal(state.unit, "ml");
+  });
+
+  it("rejects non-object payloads", () => {
+    assert.equal(sanitizeUserState(null), null);
+    assert.equal(sanitizeUserState([1, 2]), null);
+    assert.equal(sanitizeUserState("x"), null);
   });
 });

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { Pool } from "pg";
 import { COCKTAILS } from "@/data/cocktails";
 import { INGREDIENTS } from "@/data/ingredients";
@@ -34,10 +35,27 @@ export function getPgPool(): Pool | null {
   return globalThis.__osakePgPool;
 }
 
-export async function loadIngredients(): Promise<{
-  source: "postgres" | "local";
+/** "fallback" = DATABASE_URL is set but the query failed, so local data is served instead. */
+export type DataSource = "postgres" | "local" | "fallback";
+
+/** Liveness probe for /api/health: null when no database is configured. */
+export async function pingDatabase(): Promise<boolean | null> {
+  const pool = getPgPool();
+  if (!pool) return null;
+  try {
+    await pool.query("SELECT 1");
+    return true;
+  } catch (err) {
+    console.error("[osake] database ping failed:", err);
+    return false;
+  }
+}
+
+// cache(): layout + page + generateMetadata share one load per request.
+export const loadIngredients = cache(async (): Promise<{
+  source: DataSource;
   ingredients: Ingredient[];
-}> {
+}> => {
   const pool = getPgPool();
   if (!pool) {
     return { source: "local", ingredients: INGREDIENTS };
@@ -62,15 +80,16 @@ export async function loadIngredients(): Promise<{
       description_zh: r.description_zh ?? "",
     }));
     return { source: "postgres", ingredients };
-  } catch {
-    return { source: "local", ingredients: INGREDIENTS };
+  } catch (err) {
+    console.error("[osake] loadIngredients fell back to local data:", err);
+    return { source: "fallback", ingredients: INGREDIENTS };
   }
-}
+});
 
-export async function loadCocktails(): Promise<{
-  source: "postgres" | "local";
+export const loadCocktails = cache(async (): Promise<{
+  source: DataSource;
   cocktails: Cocktail[];
-}> {
+}> => {
   const pool = getPgPool();
   if (!pool) {
     return { source: "local", cocktails: COCKTAILS };
@@ -119,7 +138,7 @@ export async function loadCocktails(): Promise<{
         recipe_name: row.recipe_name,
         is_default: Boolean(row.is_default),
         creator: row.creator ?? null,
-        source_name: "PostgreSQL Archive",
+        source_name: row.source_name ?? "",
         method: row.method as Method,
         steps_zh: row.steps_zh ?? [],
         glass: row.glass as GlassType,
@@ -132,7 +151,10 @@ export async function loadCocktails(): Promise<{
       recipesByCocktail.set(row.cocktail_id, list);
     }
 
-    const cocktails: Cocktail[] = cRes.rows.map((row) => ({
+    const cocktails: Cocktail[] = cRes.rows
+      // A cocktail whose recipes are all unverified would break getDefaultRecipe.
+      .filter((row) => recipesByCocktail.has(row.id))
+      .map((row) => ({
       id: row.id,
       name: row.name,
       name_zh: row.name_zh,
@@ -145,7 +167,7 @@ export async function loadCocktails(): Promise<{
       tags: row.tags ?? [],
       difficulty: row.difficulty as Difficulty,
       image: {
-        url: row.image_url ?? `/images/cocktails/${row.id}.jpg`,
+        url: row.image_url ?? `/images/cocktails/${row.id}.webp`,
         author: row.image_author ?? "Wikimedia Commons",
         license: row.image_license ?? "CC BY-SA",
         source_url: row.image_source_url ?? undefined,
@@ -156,9 +178,20 @@ export async function loadCocktails(): Promise<{
     }));
 
     return { source: "postgres", cocktails };
-  } catch {
-    return { source: "local", cocktails: COCKTAILS };
+  } catch (err) {
+    console.error("[osake] loadCocktails fell back to local data:", err);
+    return { source: "fallback", cocktails: COCKTAILS };
   }
+});
+
+export async function loadCocktailBySlug(slug: string): Promise<Cocktail | null> {
+  const { cocktails } = await loadCocktails();
+  return cocktails.find((c) => c.id === slug) ?? null;
+}
+
+export async function loadIngredientBySlug(slug: string): Promise<Ingredient | null> {
+  const { ingredients } = await loadIngredients();
+  return ingredients.find((i) => i.id === slug) ?? null;
 }
 
 /**

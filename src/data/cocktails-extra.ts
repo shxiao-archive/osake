@@ -893,7 +893,7 @@ export const EXTRA_COCKTAILS: Cocktail[] = [
     history_zh:
       "1978 年由 Jeffrey Ong 在吉隆坡希尔顿酒店的 Aviary Bar 创作，21 世纪经调酒师 Giuseppe Gonzalez 调整配比后风靡全球精调吧台。",
     flavor_notes: ["tropical", "bittersweet", "tart", "oaky"],
-    tags: ["IBA 官方", "Tiki", "夏季", "苦甜"],
+    tags: ["IBA 官方", "提基", "夏季", "苦甜"],
     difficulty: "easy",
     image: getImg("jungle-bird"),
     verification_status: "verified",
@@ -1342,7 +1342,7 @@ export const EXTRA_COCKTAILS: Cocktail[] = [
     history_zh:
       "1954 年由波多黎各圣胡安 Caribe Hilton 酒店调酒师 Ramón 'Monchito' Marrero 创作，1978 年被定为波多黎各官方国酒。",
     flavor_notes: ["tropical", "creamy", "sweet"],
-    tags: ["IBA 官方", "经典", "Tiki", "夏季"],
+    tags: ["IBA 官方", "经典", "提基", "夏季"],
     difficulty: "easy",
     image: getImg("pina-colada"),
     verification_status: "verified",

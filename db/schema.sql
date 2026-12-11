@@ -90,6 +90,7 @@ CREATE TABLE IF NOT EXISTS recipes (
   recipe_name TEXT NOT NULL,
   is_default BOOLEAN NOT NULL DEFAULT FALSE,
   creator TEXT,
+  source_name TEXT NOT NULL DEFAULT '',
   method TEXT NOT NULL CHECK (
     method IN ('shake', 'stir', 'build', 'blend', 'throw', 'roll')
   ),
@@ -105,6 +106,9 @@ CREATE TABLE IF NOT EXISTS recipes (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Upgrade path for databases created before source_name existed
+ALTER TABLE recipes ADD COLUMN IF NOT EXISTS source_name TEXT NOT NULL DEFAULT '';
 
 CREATE INDEX IF NOT EXISTS idx_recipes_cocktail_id ON recipes(cocktail_id);
 CREATE INDEX IF NOT EXISTS idx_recipes_fingerprint ON recipes(recipe_fingerprint);
@@ -138,6 +142,44 @@ CREATE TABLE IF NOT EXISTS recipe_sources (
   PRIMARY KEY (recipe_id, source_id)
 );
 
+-- Keep updated_at honest on every UPDATE
+CREATE OR REPLACE FUNCTION osake_touch_updated_at() RETURNS TRIGGER AS $$
+BEGIN
+  NEW.updated_at := NOW();
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE TRIGGER trg_ingredients_updated_at BEFORE UPDATE ON ingredients
+  FOR EACH ROW EXECUTE FUNCTION osake_touch_updated_at();
+CREATE OR REPLACE TRIGGER trg_cocktails_updated_at BEFORE UPDATE ON cocktails
+  FOR EACH ROW EXECUTE FUNCTION osake_touch_updated_at();
+CREATE OR REPLACE TRIGGER trg_recipes_updated_at BEFORE UPDATE ON recipes
+  FOR EACH ROW EXECUTE FUNCTION osake_touch_updated_at();
+
+-- Reject parent_id changes that would create a cycle in the ingredient tree
+CREATE OR REPLACE FUNCTION osake_ingredient_no_cycle() RETURNS TRIGGER AS $$
+DECLARE
+  cursor_id TEXT := NEW.parent_id;
+  hops INTEGER := 0;
+BEGIN
+  WHILE cursor_id IS NOT NULL LOOP
+    IF cursor_id = NEW.id THEN
+      RAISE EXCEPTION 'ingredient % cannot be its own ancestor', NEW.id;
+    END IF;
+    hops := hops + 1;
+    IF hops > 64 THEN
+      RAISE EXCEPTION 'ingredient tree deeper than 64 levels at %', NEW.id;
+    END IF;
+    SELECT parent_id INTO cursor_id FROM ingredients WHERE id = cursor_id;
+  END LOOP;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE TRIGGER trg_ingredients_no_cycle BEFORE INSERT OR UPDATE OF parent_id ON ingredients
+  FOR EACH ROW EXECUTE FUNCTION osake_ingredient_no_cycle();
+
 -- Helper View: Recursive Ingredient Ancestors (for upward-inheritance bar queries)
 CREATE OR REPLACE VIEW v_ingredient_ancestors AS
 WITH RECURSIVE tree AS (
@@ -147,6 +189,6 @@ WITH RECURSIVE tree AS (
   SELECT t.ingredient_id, i.parent_id AS ancestor_id, t.depth + 1
   FROM tree t
   JOIN ingredients i ON i.id = t.ancestor_id
-  WHERE i.parent_id IS NOT NULL
+  WHERE i.parent_id IS NOT NULL AND t.depth < 64
 )
 SELECT ingredient_id, ancestor_id, depth FROM tree;

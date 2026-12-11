@@ -10,7 +10,8 @@
     "test": "tsx --test tests/core.test.ts",
     "data:check": "tsx scripts/data-pipeline.ts check",
     "data:seed": "tsx scripts/data-pipeline.ts seed",
-    "data:import-iba": "tsx scripts/import-iba.ts"
+    "data:import-iba": "tsx scripts/import-iba.ts",
+    "data:normalize": "tsx scripts/normalize-data.ts"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

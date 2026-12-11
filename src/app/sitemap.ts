@@ -1,30 +1,30 @@
 import type { MetadataRoute } from "next";
-import { COCKTAILS } from "@/data/cocktails";
-import { INGREDIENTS } from "@/data/ingredients";
+import { SITE_URL } from "@/lib/constants";
+import { loadCocktails, loadIngredients } from "@/lib/db";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+export const revalidate = 3600;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// /favorites is per-browser localStorage state, so it is intentionally not listed.
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [{ cocktails }, { ingredients }] = await Promise.all([
+    loadCocktails(),
+    loadIngredients(),
+  ]);
   const now = new Date();
-  const staticPages: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/`, lastModified: now, priority: 1.0 },
-    { url: `${BASE_URL}/cocktails`, lastModified: now, priority: 0.9 },
-    { url: `${BASE_URL}/my-bar`, lastModified: now, priority: 0.9 },
-    { url: `${BASE_URL}/ingredients`, lastModified: now, priority: 0.8 },
-    { url: `${BASE_URL}/favorites`, lastModified: now, priority: 0.5 },
+  return [
+    { url: `${SITE_URL}/`, lastModified: now, priority: 1.0 },
+    { url: `${SITE_URL}/cocktails`, lastModified: now, priority: 0.9 },
+    { url: `${SITE_URL}/my-bar`, lastModified: now, priority: 0.9 },
+    { url: `${SITE_URL}/ingredients`, lastModified: now, priority: 0.8 },
+    ...cocktails.map((c) => ({
+      url: `${SITE_URL}/cocktails/${c.id}`,
+      lastModified: now,
+      priority: 0.8,
+    })),
+    ...ingredients.map((i) => ({
+      url: `${SITE_URL}/ingredients/${i.id}`,
+      lastModified: now,
+      priority: 0.6,
+    })),
   ];
-
-  const cocktailPages: MetadataRoute.Sitemap = COCKTAILS.map((c) => ({
-    url: `${BASE_URL}/cocktails/${c.id}`,
-    lastModified: now,
-    priority: 0.8,
-  }));
-
-  const ingredientPages: MetadataRoute.Sitemap = INGREDIENTS.map((i) => ({
-    url: `${BASE_URL}/ingredients/${i.id}`,
-    lastModified: now,
-    priority: 0.6,
-  }));
-
-  return [...staticPages, ...cocktailPages, ...ingredientPages];
 }

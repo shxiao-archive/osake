@@ -1,4 +1,5 @@
 import type {
+  Cocktail,
   Ingredient,
   Method,
   RawUnit,
@@ -100,6 +101,102 @@ export function computeRecipeFingerprint(
     .sort();
 
   return `${method}|${tokens.join("+")}`;
+}
+
+const HAS_CJK = /[一-鿿]/;
+const MAX_HISTORY_YEAR = new Date().getFullYear();
+const COPY_TYPOS = ["装饰装饰", "曲库"];
+
+/**
+ * Pure dataset integrity checks shared by scripts/data-pipeline.ts and tests.
+ * Errors block seeding; warnings are informational.
+ */
+export function validateDataset(
+  ingredients: Ingredient[],
+  cocktails: Cocktail[]
+): { errors: string[]; warnings: string[] } {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const ingMap = new Map(ingredients.map((i) => [i.id, i]));
+
+  if (ingMap.size !== ingredients.length) errors.push("Duplicate ingredient ids");
+  if (new Set(cocktails.map((c) => c.id)).size !== cocktails.length) {
+    errors.push("Duplicate cocktail ids");
+  }
+
+  const used = new Set<string>();
+  for (const c of cocktails) {
+    if (c.base_spirit_id) used.add(c.base_spirit_id);
+    for (const r of c.recipes) for (const ri of r.ingredients) used.add(ri.ingredient_id);
+  }
+  const hasChildren = new Set(ingredients.map((i) => i.parent_id).filter(Boolean));
+
+  for (const ing of ingredients) {
+    if (!HAS_CJK.test(ing.name_zh)) errors.push(`Ingredient "${ing.id}" has untranslated name_zh "${ing.name_zh}"`);
+    if (!used.has(ing.id) && !hasChildren.has(ing.id)) {
+      errors.push(`Ingredient "${ing.id}" is an orphan (unused and has no children)`);
+    }
+    if (ing.parent_id) {
+      const parent = ingMap.get(ing.parent_id);
+      if (!parent) {
+        errors.push(`Ingredient "${ing.id}" references missing parent "${ing.parent_id}"`);
+      } else if (parent.category !== ing.category) {
+        errors.push(`Ingredient "${ing.id}" (${ing.category}) has parent "${parent.id}" in category ${parent.category}`);
+      }
+    }
+    const visited = new Set<string>([ing.id]);
+    let curr = ing.parent_id;
+    while (curr) {
+      if (visited.has(curr)) {
+        errors.push(`Cycle detected in ingredient tree at "${ing.id}"`);
+        break;
+      }
+      visited.add(curr);
+      curr = ingMap.get(curr)?.parent_id ?? null;
+    }
+  }
+
+  const fingerprints = new Map<string, string>();
+  const recipeIds = new Set<string>();
+  for (const c of cocktails) {
+    if (!HAS_CJK.test(c.name_zh)) errors.push(`Cocktail "${c.id}" has untranslated name_zh "${c.name_zh}"`);
+    if (c.base_spirit_id && !ingMap.has(c.base_spirit_id)) {
+      errors.push(`Cocktail "${c.id}" references missing base_spirit_id "${c.base_spirit_id}"`);
+    }
+    if (c.recipes.length === 0) errors.push(`Cocktail "${c.id}" has no recipes`);
+    if (c.recipes.filter((r) => r.is_default).length !== 1) {
+      errors.push(`Cocktail "${c.id}" must have exactly 1 default recipe`);
+    }
+    for (const year of c.history_zh.match(/\d{4}(?= 年)/g) ?? []) {
+      if (Number(year) > MAX_HISTORY_YEAR) errors.push(`Cocktail "${c.id}" history has future year ${year}`);
+    }
+    const texts = [c.description_zh, c.history_zh, ...c.recipes.flatMap((r) => [...r.steps_zh, r.garnish_zh])];
+    for (const typo of COPY_TYPOS) {
+      if (texts.some((t) => t.includes(typo))) errors.push(`Cocktail "${c.id}" copy contains "${typo}"`);
+    }
+
+    for (const r of c.recipes) {
+      if (recipeIds.has(r.id)) errors.push(`Duplicate recipe id "${r.id}"`);
+      recipeIds.add(r.id);
+      if (r.cocktail_id !== c.id) errors.push(`Recipe "${r.id}" cocktail_id mismatch`);
+      for (const ri of r.ingredients) {
+        if (!ingMap.has(ri.ingredient_id)) {
+          errors.push(`Recipe "${r.id}" references missing ingredient "${ri.ingredient_id}"`);
+        }
+      }
+      const fp = computeRecipeFingerprint(r.ingredients, r.method);
+      const existing = fingerprints.get(fp);
+      if (existing) errors.push(`Duplicate recipe fingerprint between "${existing}" and "${r.id}"`);
+      else fingerprints.set(fp, r.id);
+
+      const computedAbv = estimateRecipeAbv(r.ingredients, r.method, Object.fromEntries(ingMap), r.ice);
+      if (Math.abs(computedAbv - r.estimated_abv) > 3.5) {
+        warnings.push(`Recipe "${r.id}" ABV mismatch: recorded ${r.estimated_abv}% vs formula ${computedAbv}%`);
+      }
+    }
+  }
+
+  return { errors, warnings };
 }
 
 export function normalizeName(raw: string): string {

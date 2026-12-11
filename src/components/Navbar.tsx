@@ -28,10 +28,15 @@ export function Navbar() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setSearchOpen((prev) => !prev);
-      }
+      if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "k") return;
+      // Don't hijack the shortcut while the user types in another field.
+      const t = e.target as HTMLElement | null;
+      const editable =
+        t?.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t?.tagName ?? "");
+      // The search input itself may still toggle the modal closed.
+      if (editable && !t?.closest("[data-search-modal]")) return;
+      e.preventDefault();
+      setSearchOpen((prev) => !prev);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -69,6 +74,7 @@ export function Navbar() {
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={active ? "page" : undefined}
                     className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition-colors ${
                       active
                         ? "bg-elevated font-medium text-amber"
@@ -105,6 +111,7 @@ export function Navbar() {
             <Link
               href="/favorites"
               aria-label="我的收藏"
+              aria-current={pathname === "/favorites" ? "page" : undefined}
               className={`relative inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-sm transition-colors ${
                 pathname === "/favorites"
                   ? "border-accent-border bg-elevated text-amber"
@@ -140,6 +147,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={`relative flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] transition-colors ${
                   active ? "text-amber" : "text-secondary"
                 }`}

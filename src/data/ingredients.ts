@@ -307,10 +307,10 @@ const CORE_INGREDIENTS: Ingredient[] = [
   },
   {
     id: "cointreau",
-    parent_id: "orange-liqueur",
+    parent_id: "triple-sec",
     name: "Cointreau",
     name_zh: "君度橙酒",
-    aliases: ["君度", "Triple Sec"],
+    aliases: ["君度", "Cointreau"],
     category: "liqueur",
     abv: 40,
     is_alcoholic: true,
@@ -355,7 +355,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
   },
   {
     id: "amaro-nonino",
-    parent_id: null,
+    parent_id: "amaro",
     name: "Amaro Nonino",
     name_zh: "诺尼诺阿马罗",
     aliases: ["Amaro Nonino Quintessentia"],
@@ -379,7 +379,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
   },
   {
     id: "creme-de-violette",
-    parent_id: null,
+    parent_id: "creme-de",
     name: "Crème de Violette",
     name_zh: "紫罗兰利口酒",
     aliases: ["紫罗兰甜酒", "Violet Liqueur"],
@@ -391,7 +391,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
   },
   {
     id: "creme-de-mure",
-    parent_id: null,
+    parent_id: "creme-de",
     name: "Crème de Mûre",
     name_zh: "黑莓利口酒",
     aliases: ["黑莓甜酒", "Blackberry Liqueur"],
@@ -441,7 +441,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
   },
   {
     id: "prosecco",
-    parent_id: null,
+    parent_id: "wines",
     name: "Prosecco",
     name_zh: "普罗塞克起泡酒",
     aliases: ["起泡酒", "Sparkling Wine"],
@@ -479,7 +479,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
   // ===== 果汁与咖啡 Juice =====
   {
     id: "lime-juice",
-    parent_id: null,
+    parent_id: "citrus-juice",
     name: "Fresh Lime Juice",
     name_zh: "现榨青柠汁",
     aliases: ["青柠汁", "莱姆汁"],
@@ -491,7 +491,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
   },
   {
     id: "lemon-juice",
-    parent_id: null,
+    parent_id: "citrus-juice",
     name: "Fresh Lemon Juice",
     name_zh: "现榨黄柠檬汁",
     aliases: ["柠檬汁", "黄柠檬汁"],
@@ -503,7 +503,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
   },
   {
     id: "grapefruit-juice",
-    parent_id: null,
+    parent_id: "citrus-juice",
     name: "Fresh Grapefruit Juice",
     name_zh: "现榨西柚汁",
     aliases: ["葡萄柚汁", "红西柚汁"],
@@ -551,11 +551,11 @@ const CORE_INGREDIENTS: Ingredient[] = [
   },
   {
     id: "espresso",
-    parent_id: null,
+    parent_id: "coffee",
     name: "Fresh Espresso",
     name_zh: "意式浓缩咖啡",
     aliases: ["浓缩咖啡", "Espresso"],
-    category: "juice",
+    category: "mixer",
     abv: 0,
     is_alcoholic: false,
     description_zh:
@@ -663,7 +663,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
   // ===== 苦精 Bitters =====
   {
     id: "angostura-bitters",
-    parent_id: null,
+    parent_id: "bitters",
     name: "Angostura Aromatic Bitters",
     name_zh: "安格仕芳香苦精",
     aliases: ["安格仕苦精", "芳香苦精"],
@@ -675,7 +675,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
   },
   {
     id: "orange-bitters",
-    parent_id: null,
+    parent_id: "bitters",
     name: "Orange Bitters",
     name_zh: "橙味苦精",
     aliases: ["柑橘苦精"],
@@ -687,7 +687,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
   },
   {
     id: "peychauds-bitters",
-    parent_id: null,
+    parent_id: "bitters",
     name: "Peychaud's Bitters",
     name_zh: "裴肖氏苦精",
     aliases: ["佩绍德苦精", "新奥尔良苦精"],
@@ -749,7 +749,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
   },
   {
     id: "heavy-cream",
-    parent_id: null,
+    parent_id: "dairy",
     name: "Heavy Cream",
     name_zh: "淡奶油",
     aliases: ["鲜奶油", "动物奶油"],
@@ -776,7 +776,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
   // ===== 常备辅料 Pantry =====
   {
     id: "mint-leaves",
-    parent_id: null,
+    parent_id: "fruits-and-vegetables",
     name: "Fresh Mint Leaves",
     name_zh: "新鲜薄荷叶",
     aliases: ["薄荷"],
@@ -789,7 +789,7 @@ const CORE_INGREDIENTS: Ingredient[] = [
   },
   {
     id: "egg-white",
-    parent_id: null,
+    parent_id: "egg",
     name: "Egg White",
     name_zh: "蛋白",
     aliases: ["蛋清"],

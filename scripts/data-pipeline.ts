@@ -2,10 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { COCKTAILS } from "../src/data/cocktails";
 import { INGREDIENT_MAP, INGREDIENTS } from "../src/data/ingredients";
-import { FLAVOR_TAG_MAP } from "../src/lib/constants";
 import {
   computeRecipeFingerprint,
   estimateRecipeAbv,
+  validateDataset,
 } from "../src/lib/pipeline";
 
 const ROOT = process.cwd();
@@ -25,91 +25,16 @@ function sqlTextArray(arr: string[]): string {
 }
 
 function validateData(): { errors: string[]; warnings: string[] } {
-  const errors: string[] = [];
-  const warnings: string[] = [];
-
-  // 1. Validate ingredient parent_id tree (no missing parents, no cycles)
-  for (const ing of INGREDIENTS) {
-    if (ing.parent_id && !INGREDIENT_MAP[ing.parent_id]) {
-      errors.push(`Ingredient "${ing.id}" references missing parent "${ing.parent_id}"`);
-    }
-    const visited = new Set<string>([ing.id]);
-    let curr = ing.parent_id;
-    while (curr) {
-      if (visited.has(curr)) {
-        errors.push(`Cycle detected in ingredient tree at "${ing.id}"`);
-        break;
-      }
-      visited.add(curr);
-      curr = INGREDIENT_MAP[curr]?.parent_id ?? null;
-    }
-  }
-
-  // 2. Validate cocktails, recipes, flavor_notes, fingerprints, ABV, and local image files
-  const fingerprintSet = new Map<string, string>();
-
+  const { errors, warnings } = validateDataset(INGREDIENTS, COCKTAILS);
+  // Per "纯摄影优先，缺图不上线": every local photograph must exist on disk.
   for (const cocktail of COCKTAILS) {
-    if (cocktail.base_spirit_id && !INGREDIENT_MAP[cocktail.base_spirit_id]) {
-      errors.push(
-        `Cocktail "${cocktail.id}" references missing base_spirit_id "${cocktail.base_spirit_id}"`
-      );
-    }
-
-    for (const note of cocktail.flavor_notes) {
-      if (!FLAVOR_TAG_MAP[note]) {
-        errors.push(`Cocktail "${cocktail.id}" has unknown flavor_note "${note}"`);
-      }
-    }
-
-    // Verify local photograph exists per "纯摄影优先，缺图不上线"
     if (cocktail.image.url.startsWith("/")) {
       const imgPath = path.join(ROOT, "public", cocktail.image.url);
       if (!fs.existsSync(imgPath)) {
         errors.push(`Cocktail "${cocktail.id}" missing image file: ${imgPath}`);
       }
     }
-
-    const defaults = cocktail.recipes.filter((r) => r.is_default);
-    if (defaults.length !== 1) {
-      errors.push(
-        `Cocktail "${cocktail.id}" must have exactly 1 default recipe (found ${defaults.length})`
-      );
-    }
-
-    for (const recipe of cocktail.recipes) {
-      for (const ri of recipe.ingredients) {
-        if (!INGREDIENT_MAP[ri.ingredient_id]) {
-          errors.push(
-            `Recipe "${recipe.id}" references missing ingredient "${ri.ingredient_id}"`
-          );
-        }
-      }
-
-      const fp = computeRecipeFingerprint(recipe.ingredients, recipe.method);
-      const existing = fingerprintSet.get(fp);
-      if (existing) {
-        warnings.push(
-          `Duplicate recipe fingerprint between "${existing}" and "${recipe.id}": ${fp}`
-        );
-      } else {
-        fingerprintSet.set(fp, recipe.id);
-      }
-
-      const computedAbv = estimateRecipeAbv(
-        recipe.ingredients,
-        recipe.method,
-        INGREDIENT_MAP,
-        recipe.ice
-      );
-      const diff = Math.abs(computedAbv - recipe.estimated_abv);
-      if (diff > 3.5) {
-        warnings.push(
-          `Recipe "${recipe.id}" ABV mismatch: recorded ${recipe.estimated_abv}% vs formula ${computedAbv}%`
-        );
-      }
-    }
   }
-
   return { errors, warnings };
 }
 
@@ -178,7 +103,7 @@ function generateSeedSql(): string {
         r.ice
       );
       lines.push(
-        `INSERT INTO recipes (id, cocktail_id, recipe_name, is_default, creator, method, steps_zh, glass, ice, garnish_zh, estimated_abv, recipe_fingerprint, verification_status) VALUES (${escapeSql(r.id)}, ${escapeSql(r.cocktail_id)}, ${escapeSql(r.recipe_name)}, ${r.is_default}, ${sqlNullable(r.creator)}, ${escapeSql(r.method)}, ${sqlTextArray(r.steps_zh)}, ${escapeSql(r.glass)}, ${escapeSql(r.ice)}, ${escapeSql(r.garnish_zh)}, ${abv}, ${escapeSql(fp)}, ${escapeSql(r.verification_status)}) ON CONFLICT (id) DO UPDATE SET recipe_name = EXCLUDED.recipe_name, is_default = EXCLUDED.is_default, creator = EXCLUDED.creator, method = EXCLUDED.method, steps_zh = EXCLUDED.steps_zh, glass = EXCLUDED.glass, ice = EXCLUDED.ice, garnish_zh = EXCLUDED.garnish_zh, estimated_abv = EXCLUDED.estimated_abv, recipe_fingerprint = EXCLUDED.recipe_fingerprint, verification_status = EXCLUDED.verification_status, updated_at = NOW();`
+        `INSERT INTO recipes (id, cocktail_id, recipe_name, is_default, creator, source_name, method, steps_zh, glass, ice, garnish_zh, estimated_abv, recipe_fingerprint, verification_status) VALUES (${escapeSql(r.id)}, ${escapeSql(r.cocktail_id)}, ${escapeSql(r.recipe_name)}, ${r.is_default}, ${sqlNullable(r.creator)}, ${escapeSql(r.source_name)}, ${escapeSql(r.method)}, ${sqlTextArray(r.steps_zh)}, ${escapeSql(r.glass)}, ${escapeSql(r.ice)}, ${escapeSql(r.garnish_zh)}, ${abv}, ${escapeSql(fp)}, ${escapeSql(r.verification_status)}) ON CONFLICT (id) DO UPDATE SET recipe_name = EXCLUDED.recipe_name, is_default = EXCLUDED.is_default, creator = EXCLUDED.creator, source_name = EXCLUDED.source_name, method = EXCLUDED.method, steps_zh = EXCLUDED.steps_zh, glass = EXCLUDED.glass, ice = EXCLUDED.ice, garnish_zh = EXCLUDED.garnish_zh, estimated_abv = EXCLUDED.estimated_abv, recipe_fingerprint = EXCLUDED.recipe_fingerprint, verification_status = EXCLUDED.verification_status, updated_at = NOW();`
       );
       lines.push(
         `DELETE FROM recipe_ingredients WHERE recipe_id = ${escapeSql(r.id)};`
@@ -190,6 +115,17 @@ function generateSeedSql(): string {
       });
     }
   }
+
+  // Prune rows removed or merged since a previous seed (runs last so recipe_ingredients no longer reference them).
+  const idList = (ids: string[]) => ids.map(escapeSql).join(", ");
+  lines.push(
+    "",
+    "-- 6. Prune stale rows",
+    `DELETE FROM cocktails WHERE id NOT IN (${idList(COCKTAILS.map((c) => c.id))});`,
+    `DELETE FROM recipes WHERE id NOT IN (${idList(COCKTAILS.flatMap((c) => c.recipes.map((r) => r.id)))});`,
+    `DELETE FROM ingredients WHERE id NOT IN (${idList(INGREDIENTS.map((i) => i.id))});`,
+    `DELETE FROM images WHERE id NOT IN (${idList(COCKTAILS.map((c) => `img-${c.id}`))});`
+  );
 
   lines.push("", "COMMIT;", "");
   return lines.join("\n");

@@ -1,71 +1,62 @@
-"use client";
-
-import React, { useMemo } from "react";
+import type { Metadata } from "next";
+import React from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { ArrowLeft, Check, ChevronRight, Plus } from "lucide-react";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ChevronRight } from "lucide-react";
+import { BarToggleButton } from "@/components/BarToggleButton";
 import { CocktailCard } from "@/components/CocktailCard";
-import { useUserState } from "@/context/UserStateContext";
-import { COCKTAILS } from "@/data/cocktails";
-import { INGREDIENT_MAP, INGREDIENTS } from "@/data/ingredients";
 import { CATEGORY_META } from "@/lib/constants";
-import { getAncestorIds, getDescendantIds } from "@/lib/matching";
+import { loadCocktails, loadIngredientBySlug, loadIngredients } from "@/lib/db";
+import { getAncestorIds, getDescendantIds, toIngredientMap } from "@/lib/matching";
+import { toCocktailSummary } from "@/lib/summary";
 
-export default function IngredientDetailPage() {
-  const params = useParams<{ slug: string }>();
-  const ingredient = INGREDIENT_MAP[params.slug];
-  const { hydrated, isInBar, toggleBarIngredient } = useUserState();
+type Props = { params: Promise<{ slug: string }> };
 
-  const lineage = useMemo(() => {
-    if (!ingredient) return [];
-    return getAncestorIds(ingredient.id)
-      .reverse()
-      .map((id) => INGREDIENT_MAP[id])
-      .filter(Boolean);
-  }, [ingredient]);
+export const revalidate = 3600;
 
-  const children = useMemo(() => {
-    if (!ingredient) return [];
-    return INGREDIENTS.filter((i) => i.parent_id === ingredient.id);
-  }, [ingredient]);
+export async function generateStaticParams() {
+  const { ingredients } = await loadIngredients();
+  return ingredients.map((i) => ({ slug: i.id }));
+}
 
-  const relatedCocktails = useMemo(() => {
-    if (!ingredient) return [];
-    const descendantSet = new Set(getDescendantIds(ingredient.id));
-    const ancestorSet = new Set(getAncestorIds(ingredient.id));
-    return COCKTAILS.filter((c) =>
-      c.recipes.some((r) =>
-        r.ingredients.some(
-          (ri) =>
-            descendantSet.has(ri.ingredient_id) ||
-            ancestorSet.has(ri.ingredient_id)
-        )
-      )
-    );
-  }, [ingredient]);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const ingredient = await loadIngredientBySlug((await params).slug);
+  if (!ingredient) return { title: "未找到该原料" };
+  const title = `${ingredient.name_zh} ${ingredient.name}`;
+  const description = ingredient.description_zh.slice(0, 150);
+  return {
+    title,
+    description,
+    alternates: { canonical: `/ingredients/${ingredient.id}` },
+    openGraph: { type: "article", title, description, url: `/ingredients/${ingredient.id}` },
+  };
+}
 
-  if (!ingredient) {
-    return (
-      <div className="mx-auto max-w-3xl px-4 py-20 text-center">
-        <h1 className="font-serif-zh text-2xl text-primary">未找到该原料</h1>
-        <Link
-          href="/ingredients"
-          className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-amber px-4 py-2 text-xs font-semibold text-canvas"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          返回原料百科
-        </Link>
-      </div>
-    );
-  }
+export default async function IngredientDetailPage({ params }: Props) {
+  const ingredient = await loadIngredientBySlug((await params).slug);
+  if (!ingredient) notFound();
+
+  const [{ ingredients }, { cocktails }] = await Promise.all([loadIngredients(), loadCocktails()]);
+  const ingredientMap = toIngredientMap(ingredients);
+  const lineage = getAncestorIds(ingredient.id, ingredientMap)
+    .reverse()
+    .map((id) => ingredientMap[id]);
+  const children = ingredients.filter((i) => i.parent_id === ingredient.id);
+  // Cocktails that use this ingredient, a more specific child, or a broader parent it satisfies.
+  const related = new Set([
+    ...getDescendantIds(ingredient.id, ingredients),
+    ...getAncestorIds(ingredient.id, ingredientMap),
+  ]);
+  const relatedCocktails = cocktails
+    .filter((c) => c.recipes.some((r) => r.ingredients.some((ri) => related.has(ri.ingredient_id))))
+    .map(toCocktailSummary);
 
   const meta = CATEGORY_META[ingredient.category];
-  const owned = hydrated && isInBar(ingredient.id);
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
       {/* Breadcrumb */}
-      <div className="flex flex-wrap items-center gap-1.5 text-xs text-secondary">
+      <nav aria-label="面包屑" className="flex flex-wrap items-center gap-1.5 text-xs text-secondary">
         <Link
           href="/ingredients"
           className="inline-flex items-center gap-1 hover:text-amber"
@@ -78,6 +69,7 @@ export default function IngredientDetailPage() {
             <ChevronRight className="h-3.5 w-3.5 text-muted" />
             <Link
               href={`/ingredients/${node.id}`}
+              aria-current={node.id === ingredient.id ? "page" : undefined}
               className={
                 node.id === ingredient.id
                   ? "font-medium text-primary"
@@ -88,7 +80,7 @@ export default function IngredientDetailPage() {
             </Link>
           </React.Fragment>
         ))}
-      </div>
+      </nav>
 
       {/* Main info card */}
       <section className="rounded-2xl border border-subtle bg-surface p-6">
@@ -123,27 +115,7 @@ export default function IngredientDetailPage() {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => toggleBarIngredient(ingredient.id)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
-              owned
-                ? "border-emerald/50 bg-emerald/20 text-[#9FE0BE]"
-                : "border-amber bg-amber text-canvas hover:bg-amber-hover"
-            }`}
-          >
-            {owned ? (
-              <>
-                <Check className="h-4 w-4" />
-                已在我的酒柜
-              </>
-            ) : (
-              <>
-                <Plus className="h-4 w-4" />
-                加入我的酒柜
-              </>
-            )}
-          </button>
+          <BarToggleButton ingredientId={ingredient.id} />
         </div>
 
         <p className="mt-5 text-sm leading-[1.85] text-primary/90">
@@ -183,7 +155,7 @@ export default function IngredientDetailPage() {
         </h2>
         {relatedCocktails.length === 0 ? (
           <p className="rounded-xl border border-subtle bg-surface p-8 text-center text-sm text-secondary">
-            当前曲库暂未收录使用该原料的鸡尾酒。
+            当前酒单暂未收录使用该原料的鸡尾酒。
           </p>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

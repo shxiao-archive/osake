@@ -899,7 +899,7 @@ function main() {
     }
     if (flavorNotes.includes("effervescent")) zhTags.add("清爽解腻");
     if (flavorNotes.includes("bittersweet")) zhTags.add("餐前酒");
-    if (flavorNotes.includes("tropical")) zhTags.add("Tiki");
+    if (flavorNotes.includes("tropical")) zhTags.add("提基");
     if (flavorNotes.includes("tart") && flavorNotes.includes("sweet")) zhTags.add("酸甜易饮");
     if (rawTags.some((t) => /summer/i.test(t)) || flavorNotes.includes("effervescent")) zhTags.add("夏季");
     if (zhTags.size === 0) zhTags.add("经典");

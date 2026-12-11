@@ -150,16 +150,52 @@ export interface CocktailFilterState {
   sort: "recommended" | "abv-asc" | "abv-desc" | "name";
 }
 
-export interface CocktailMatchResult {
-  cocktail: Cocktail;
-  matchedRecipe: Recipe;
+/** Ingredient fields shipped to the client (description stays on the server). */
+export type IngredientSummary = Omit<Ingredient, "description_zh">;
+export type IngredientMap = Record<string, IngredientSummary>;
+
+/** Recipe fields needed by cards, filtering and bar matching. */
+export interface RecipeSummary {
+  id: string;
+  is_default: boolean;
+  method: Method;
+  glass: GlassType;
+  estimated_abv: number;
+  ingredients: Pick<RecipeIngredient, "ingredient_id" | "is_optional">[];
+}
+
+/** Cocktail fields shipped to list/grid pages (no long texts, steps or amounts). */
+export type CocktailSummary = Pick<
+  Cocktail,
+  | "id"
+  | "name"
+  | "name_zh"
+  | "aliases"
+  | "category"
+  | "base_spirit_id"
+  | "flavor_notes"
+  | "tags"
+  | "difficulty"
+  | "featured"
+> & { image: Pick<ImageAttribution, "url">; recipes: RecipeSummary[] };
+
+/** The user's bar resolved against the ingredient tree; build once, reuse for every card. */
+export interface BarContext {
+  ingredientMap: IngredientMap;
+  satisfiedMap: Record<string, string>;
+  ignorePantry: boolean;
+}
+
+export interface CocktailMatchResult<C extends CocktailSummary = Cocktail> {
+  cocktail: C;
+  matchedRecipe: C["recipes"][number];
   missingIngredientIds: string[];
   missingCount: number;
   satisfiedByChildMap: Record<string, string>; // recipe_ingredient_id -> user_bar_ingredient_id
 }
 
-export interface PurchaseRecommendation {
-  ingredient: Ingredient;
+export interface PurchaseRecommendation<C extends CocktailSummary = Cocktail> {
+  ingredient: IngredientSummary;
   unlocksCount: number;
-  unlockedCocktails: Cocktail[];
+  unlockedCocktails: C[];
 }
