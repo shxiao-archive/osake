@@ -6,6 +6,7 @@ import { INGREDIENT_MAP, INGREDIENTS } from "../src/data/ingredients";
 import { STARTER_BAR_PRESETS } from "../src/lib/constants";
 import { INITIAL_FILTERS, parseFilters, serializeFilters } from "../src/lib/filters";
 import { formatAmount, formatOz } from "../src/lib/format";
+import { resolveImageUrl } from "../src/lib/images";
 import {
   buildSatisfiedMap,
   computePurchaseRecommendations,
@@ -65,16 +66,8 @@ describe("Ingredient Tree & My Bar Matching", () => {
     const res = filterCocktails(
       COCKTAILS,
       {
-        query: "",
-        baseSpiritIds: [],
+        ...INITIAL_FILTERS,
         flavorNotes: ["bittersweet", "herbal"],
-        abvRange: "all",
-        methods: [],
-        glasses: [],
-        difficulties: [],
-        tags: [],
-        barFilter: "all",
-        sort: "recommended",
       },
       bar([])
     );
@@ -92,20 +85,24 @@ describe("Ingredient Tree & My Bar Matching", () => {
     const res = filterCocktails(
       COCKTAILS,
       {
-        query: "",
+        ...INITIAL_FILTERS,
         baseSpiritIds: ["non-alcoholic"],
-        flavorNotes: [],
-        abvRange: "all",
-        methods: [],
-        glasses: [],
-        difficulties: [],
-        tags: [],
-        barFilter: "all",
-        sort: "recommended",
       },
       bar([])
     );
     assert.ok(res.length >= 3, `Expected at least 3 mocktails, got ${res.length}`);
+  });
+
+  it("matches ingredient keywords across alternate recipe versions", () => {
+    const res = filterCocktails(
+      COCKTAILS,
+      {
+        ...INITIAL_FILTERS,
+        query: "黑麦威士忌",
+      },
+      bar([])
+    );
+    assert.ok(res.some((c) => c.id === "old-fashioned"));
   });
 });
 
@@ -253,13 +250,12 @@ describe("URL filter state", () => {
     const filters = {
       ...INITIAL_FILTERS,
       query: "金酒 sour",
-      baseSpiritIds: ["gin"],
+      baseSpiritIds: ["gin", "mezcal"],
       flavorNotes: ["citrus", "herbal"] as typeof INITIAL_FILTERS.flavorNotes,
-      abvRange: "non-alcoholic" as const,
       methods: ["blend", "roll"] as typeof INITIAL_FILTERS.methods,
       glasses: ["nick-and-nora", "tiki"] as typeof INITIAL_FILTERS.glasses,
       tags: ["3 原料快手"],
-      sort: "abv-desc" as const,
+      sort: "name" as const,
     };
     const parsed = parseFilters(new URLSearchParams(serializeFilters(filters)));
     assert.deepEqual(parsed.filters, filters);
@@ -272,14 +268,14 @@ describe("URL filter state", () => {
 
   it("drops and reports invalid values", () => {
     const { filters, invalid } = parseFilters(
-      new URLSearchParams("glass=bucket&abv=extreme&spirit=Gin!&method=shake&q=" + "x".repeat(200))
+      new URLSearchParams("glass=bucket&sort=abv-desc&spirit=Gin!&method=shake&q=" + "x".repeat(200))
     );
     assert.deepEqual(filters.glasses, []);
-    assert.equal(filters.abvRange, "all");
+    assert.equal(filters.sort, "recommended");
     assert.deepEqual(filters.baseSpiritIds, []);
     assert.deepEqual(filters.methods, ["shake"]);
     assert.equal(filters.query.length, 100);
-    assert.deepEqual(invalid.sort(), ["abv", "glass", "q", "spirit"]);
+    assert.deepEqual(invalid.sort(), ["glass", "q", "sort", "spirit"]);
   });
 });
 
@@ -308,5 +304,28 @@ describe("Backup import sanitizing", () => {
     assert.equal(sanitizeUserState(null), null);
     assert.equal(sanitizeUserState([1, 2]), null);
     assert.equal(sanitizeUserState("x"), null);
+  });
+});
+
+describe("Image URL resolution (local vs R2)", () => {
+  it("keeps relative paths when no CDN base is configured", () => {
+    assert.equal(
+      resolveImageUrl("/images/cocktails/negroni.webp", ""),
+      "/images/cocktails/negroni.webp"
+    );
+  });
+
+  it("prepends R2 base URL and strips trailing slashes", () => {
+    assert.equal(
+      resolveImageUrl("/images/cocktails/negroni.webp", "https://img.osake.bar/"),
+      "https://img.osake.bar/images/cocktails/negroni.webp"
+    );
+  });
+
+  it("preserves already-absolute URLs unchanged", () => {
+    assert.equal(
+      resolveImageUrl("https://other.cdn.example/a.webp", "https://img.osake.bar"),
+      "https://other.cdn.example/a.webp"
+    );
   });
 });

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Wine } from "lucide-react";
+import { Wine } from "lucide-react";
+import { BackButton } from "@/components/BackButton";
 import { CocktailCard } from "@/components/CocktailCard";
 import {
   CocktailActions,
@@ -109,8 +110,9 @@ export default async function CocktailDetailPage({ params }: Props) {
         {/* Breadcrumb */}
         <div className="flex items-center justify-between text-xs text-secondary">
           <nav aria-label="面包屑" className="flex items-center gap-2">
-            <Link href="/cocktails" className="inline-flex items-center gap-1 hover:text-amber">
-              <ArrowLeft className="h-3.5 w-3.5" />
+            <BackButton fallbackHref="/cocktails" />
+            <span className="text-muted">/</span>
+            <Link href="/cocktails" className="hover:text-amber">
               酒单探索
             </Link>
             <span className="text-muted">/</span>
@@ -156,10 +158,15 @@ export default async function CocktailDetailPage({ params }: Props) {
 
             {/* Spec grid */}
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-              <div className="rounded-xl border border-subtle bg-surface px-3 py-2.5">
+              <Link
+                href={`/cocktails?spirit=${encodeURIComponent(cocktail.base_spirit_id ?? "non-alcoholic")}`}
+                className="group rounded-xl border border-subtle bg-surface px-3 py-2.5 transition-colors hover:border-accent-border"
+              >
                 <div className="text-[11px] text-muted">主基酒</div>
-                <div className="mt-0.5 text-sm font-medium text-amber">{baseSpiritName}</div>
-              </div>
+                <div className="mt-0.5 text-sm font-medium text-amber group-hover:text-amber-hover">
+                  {baseSpiritName}
+                </div>
+              </Link>
               <RecipeSpecs />
               <div className="rounded-xl border border-subtle bg-surface px-3 py-2.5">
                 <div className="text-[11px] text-muted">难度</div>
@@ -172,7 +179,7 @@ export default async function CocktailDetailPage({ params }: Props) {
             {/* Industry Flavor Notes + Occasion Tags */}
             <div className="space-y-4 rounded-2xl border border-subtle bg-surface/70 p-4">
               <div className="space-y-2">
-                <div className="text-xs font-medium text-secondary">风味特征（点击查找同风味酒款）</div>
+                <div className="text-xs font-medium text-secondary">风味特征</div>
                 <div className="flex flex-wrap gap-2">
                   {cocktail.flavor_notes.map((fid) => {
                     const meta = FLAVOR_TAG_MAP[fid];

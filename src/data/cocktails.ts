@@ -9,7 +9,7 @@ const manifestMap = imageManifest as Record<string, ImageAttribution>;
 function getImg(slug: string): ImageAttribution {
   return (
     manifestMap[slug] ?? {
-      url: `/images/cocktails/${slug}.jpg`,
+      url: `/images/cocktails/${slug}.webp`,
       author: "Wikimedia Commons Contributor",
       license: "CC BY-SA",
     }

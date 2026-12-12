@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter, Noto_Serif_SC } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
+import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { CatalogProvider } from "@/context/CatalogContext";
 import { UserStateProvider } from "@/context/UserStateContext";
 import { SITE_NAME, SITE_URL, USER_STATE_STORAGE_KEY } from "@/lib/constants";
@@ -23,7 +24,6 @@ const notoSerifSc = Noto_Serif_SC({
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
@@ -73,17 +73,7 @@ export default async function RootLayout({
           <CatalogProvider ingredients={ingredients.map(toIngredientSummary)}>
             <Navbar />
             <main className="flex-1 pb-20 md:pb-12">{children}</main>
-            <footer className="hidden border-t border-subtle bg-surface/40 py-6 text-xs text-muted md:block">
-              <div className="mx-auto flex max-w-7xl items-center justify-between px-6">
-                <span>
-                  <strong className="font-serif-en text-sm font-medium text-amber">
-                    Osake
-                  </strong>{" "}
-                  · 居家调酒工具站与中文专业配方库 · 理性饮酒，切勿酒驾
-                </span>
-                <span>配方多源核验 · 本地免登录存储</span>
-              </div>
-            </footer>
+            <ScrollToTopButton />
           </CatalogProvider>
         </UserStateProvider>
       </body>

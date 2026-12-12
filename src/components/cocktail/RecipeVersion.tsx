@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useMemo, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, Heart, Plus, Sparkles } from "lucide-react";
 import { useUserState } from "@/context/UserStateContext";
@@ -33,6 +33,14 @@ export function RecipeVersionProvider({
   children: React.ReactNode;
 }) {
   const [recipeId, setRecipeId] = useState(() => getDefaultRecipe(cocktail).id);
+
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("recipe");
+    if (requested && cocktail.recipes.some((r) => r.id === requested)) {
+      setRecipeId(requested);
+    }
+  }, [cocktail.id, cocktail.recipes]);
+
   const recipe = cocktail.recipes.find((r) => r.id === recipeId) ?? getDefaultRecipe(cocktail);
   const value = useMemo(() => ({ cocktail, recipe, setRecipeId }), [cocktail, recipe]);
   return <RecipeVersionContext.Provider value={value}>{children}</RecipeVersionContext.Provider>;
@@ -205,7 +213,6 @@ export function RecipePanel() {
         <div className="space-y-3 md:col-span-5">
           <div className="flex items-center justify-between">
             <h2 className="font-serif-zh text-base font-semibold text-primary">配料清单</h2>
-            {hasBar && <span className="text-[11px] text-muted">绿点 = 酒柜已有</span>}
           </div>
 
           <ul className="divide-y divide-subtle rounded-xl border border-subtle bg-canvas/40">
@@ -298,11 +305,11 @@ export function RecipePanel() {
 
           <div className="grid gap-3 rounded-xl border border-subtle bg-canvas/50 p-4 text-xs sm:grid-cols-2">
             <div>
-              <span className="text-muted">装饰物（Garnish）</span>
+              <span className="text-muted">装饰物</span>
               <p className="mt-1 text-sm text-primary">{recipe.garnish_zh}</p>
             </div>
             <div>
-              <span className="text-muted">版本出处与溯源</span>
+              <span className="text-muted">出处</span>
               <p className="mt-1 text-sm text-primary">
                 {recipe.source_name}
                 {recipe.creator ? ` · ${recipe.creator}` : ""}

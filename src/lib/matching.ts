@@ -230,9 +230,10 @@ export function filterCocktails<C extends CocktailSummary>(
   const filtered = cocktails.filter((cocktail) => {
     const defaultRecipe = getDefaultRecipe(cocktail);
 
-    // 1. Keyword search across Chinese/English name, aliases, category, tags, and ingredient names
+    // 1. Keyword search across Chinese/English name, aliases, category, tags, flavor notes, and ingredient names (across all recipes)
     if (q) {
-      const ingredientNames = defaultRecipe.ingredients
+      const ingredientNames = cocktail.recipes
+        .flatMap((r) => r.ingredients)
         .map((ri) => {
           const ing = ingredientMap[ri.ingredient_id];
           return ing ? [ing.name, ing.name_zh, ...ing.aliases].join(" ") : "";
@@ -271,14 +272,7 @@ export function filterCocktails<C extends CocktailSummary>(
       return false;
     }
 
-    // 4. ABV range
-    const abv = defaultRecipe.estimated_abv;
-    if (filters.abvRange === "non-alcoholic" && abv > 0) return false;
-    if (filters.abvRange === "low" && (abv === 0 || abv >= 12)) return false;
-    if (filters.abvRange === "medium" && (abv < 12 || abv > 22)) return false;
-    if (filters.abvRange === "high" && abv <= 22) return false;
-
-    // 5–7. Method / Glass / Difficulty (any of selected)
+    // 4–6. Method / Glass / Difficulty (any of selected)
     if (filters.methods.length > 0 && !filters.methods.includes(defaultRecipe.method)) {
       return false;
     }
@@ -292,10 +286,10 @@ export function filterCocktails<C extends CocktailSummary>(
       return false;
     }
 
-    // 8. Tags (must include all selected)
+    // 7. Tags (must include all selected)
     if (!filters.tags.every((t) => cocktail.tags.includes(t))) return false;
 
-    // 9. Bar filter
+    // 8. Bar filter
     if (filters.barFilter !== "all") {
       const match = evaluateCocktailMatch(cocktail, bar);
       if (filters.barFilter === "makeable" && match.missingCount > 0) return false;
@@ -306,13 +300,7 @@ export function filterCocktails<C extends CocktailSummary>(
   });
 
   return [...filtered].sort((a, b) => {
-    const ra = getDefaultRecipe(a);
-    const rb = getDefaultRecipe(b);
     switch (filters.sort) {
-      case "abv-asc":
-        return ra.estimated_abv - rb.estimated_abv;
-      case "abv-desc":
-        return rb.estimated_abv - ra.estimated_abv;
       case "name":
         return a.name_zh.localeCompare(b.name_zh, "zh-CN");
       case "recommended":

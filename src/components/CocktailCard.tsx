@@ -12,14 +12,27 @@ import type { CocktailSummary } from "@/types/cocktail";
 interface CocktailCardProps {
   cocktail: CocktailSummary;
   missingLabel?: string;
+  recipeId?: string;
+  priorityIngredientIds?: string[];
 }
 
-export function CocktailCard({ cocktail, missingLabel }: CocktailCardProps) {
+export function CocktailCard({
+  cocktail,
+  missingLabel,
+  recipeId,
+  priorityIngredientIds,
+}: CocktailCardProps) {
   const { hydrated, isFavorite, toggleFavorite } = useUserState();
   const { ingredientMap, bar, hasBar } = useCatalog();
   const defaultRecipe = getDefaultRecipe(cocktail);
   const fav = hydrated && isFavorite(cocktail.id);
   const match = hasBar ? evaluateCocktailMatch(cocktail, bar) : null;
+  const preferredRecipe = recipeId ? cocktail.recipes.find((r) => r.id === recipeId) : undefined;
+  const displayRecipe = preferredRecipe ?? (match ? match.matchedRecipe : defaultRecipe);
+  const detailHref =
+    displayRecipe.id !== defaultRecipe.id
+      ? `/cocktails/${cocktail.id}?recipe=${encodeURIComponent(displayRecipe.id)}`
+      : `/cocktails/${cocktail.id}`;
 
   const baseSpirit = cocktail.base_spirit_id
     ? ingredientMap[cocktail.base_spirit_id]?.name_zh ?? "复合基酒"
@@ -27,9 +40,20 @@ export function CocktailCard({ cocktail, missingLabel }: CocktailCardProps) {
 
   const previewFlavors = cocktail.flavor_notes.slice(0, 4);
 
-  const previewIngredients = defaultRecipe.ingredients
-    .filter((ri) => !ri.is_optional)
-    .slice(0, 4);
+  const nonOptional = displayRecipe.ingredients.filter((ri) => !ri.is_optional);
+  const basePreview = nonOptional.slice(0, 4);
+  const prioritySet = priorityIngredientIds?.length ? new Set(priorityIngredientIds) : null;
+  const extraMatched = prioritySet
+    ? displayRecipe.ingredients.filter(
+        (ri) =>
+          prioritySet.has(ri.ingredient_id) &&
+          !basePreview.some((p) => p.ingredient_id === ri.ingredient_id)
+      )
+    : [];
+  const previewIngredients =
+    extraMatched.length > 0
+      ? [...basePreview.slice(0, Math.max(1, 4 - extraMatched.length)), ...extraMatched]
+      : basePreview;
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl border border-subtle bg-surface transition-all duration-200 hover:border-accent-border hover:bg-elevated/70 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-amber">
@@ -64,7 +88,7 @@ export function CocktailCard({ cocktail, missingLabel }: CocktailCardProps) {
         )}
 
         {/* Bottom-right non-alcoholic badge (only for zero-proof drinks) */}
-        {(defaultRecipe.estimated_abv === 0 || cocktail.base_spirit_id === "non-alcoholic") && (
+        {(displayRecipe.estimated_abv === 0 || cocktail.base_spirit_id === "non-alcoholic") && (
           <span className="absolute right-2.5 bottom-2.5 rounded-full border border-subtle bg-canvas/80 px-2 py-0.5 text-[11px] font-medium text-primary/90 backdrop-blur-sm">
             无酒精
           </span>
@@ -89,7 +113,7 @@ export function CocktailCard({ cocktail, missingLabel }: CocktailCardProps) {
       {/* Compact info body */}
       <div className="flex flex-1 flex-col gap-2.5 p-3.5">
         <Link
-          href={`/cocktails/${cocktail.id}`}
+          href={detailHref}
           className="block after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
         >
           <h3 className="font-serif-zh truncate text-[16px] font-semibold text-primary transition-colors group-hover:text-amber">
@@ -104,9 +128,9 @@ export function CocktailCard({ cocktail, missingLabel }: CocktailCardProps) {
         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11.5px] text-secondary">
           <span className="text-amber/90">{baseSpirit}</span>
           <span className="text-muted">·</span>
-          <span>{METHOD_SHORT[defaultRecipe.method]}</span>
+          <span>{METHOD_SHORT[displayRecipe.method]}</span>
           <span className="text-muted">·</span>
-          <span>{GLASS_LABELS[defaultRecipe.glass]}</span>
+          <span>{GLASS_LABELS[displayRecipe.glass]}</span>
         </div>
 
         {/* Industry flavor note tags */}
@@ -153,8 +177,7 @@ export function CocktailCard({ cocktail, missingLabel }: CocktailCardProps) {
                 </span>
               );
             })}
-            {defaultRecipe.ingredients.filter((ri) => !ri.is_optional).length >
-              4 && <span className="text-muted">…</span>}
+            {nonOptional.length > 4 && <span className="text-muted">…</span>}
           </div>
         </div>
       </div>

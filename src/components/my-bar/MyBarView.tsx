@@ -185,9 +185,6 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
           <h1 className="font-serif-zh text-2xl font-semibold text-primary">
             我的酒柜
           </h1>
-          <p className="mt-0.5 text-xs text-secondary">
-            支持树状原料继承（拥有伦敦干金自动满足干金与金酒配方），全部数据保存在本地浏览器。
-          </p>
         </div>
 
         {/* Mobile pane switcher */}
@@ -230,7 +227,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
           {/* Starter presets */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-secondary">快捷预设一键试玩</span>
+              <span className="font-medium text-secondary">快捷预设</span>
               {selectedSet.size > 0 && (
                 <button
                   type="button"
@@ -252,9 +249,6 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                 >
                   <div className="text-xs font-medium text-amber">
                     {preset.name}
-                  </div>
-                  <div className="mt-0.5 line-clamp-2 text-[10.5px] leading-snug text-muted">
-                    {preset.description}
                   </div>
                 </button>
               ))}
@@ -297,7 +291,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
               maxLength={100}
               value={ingQuery}
               onChange={(e) => setIngQuery(e.target.value)}
-              placeholder="搜索并勾选原料（如 金酒、金巴利、味美思）…"
+              placeholder="搜索原料…"
               className="w-full bg-transparent text-xs text-primary placeholder:text-muted focus:outline-none"
             />
             {ingQuery && (
@@ -444,12 +438,9 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-amber" />
                 <h2 className="font-serif-zh text-base font-semibold text-primary">
-                  再入手哪 1 瓶，能解锁最多新鸡尾酒？
+                  再入手 1 瓶可解锁
                 </h2>
               </div>
-              <p className="mt-1 text-xs text-secondary">
-                基于当前酒柜计算，添置以下单品即可立刻多调出对应经典酒单：
-              </p>
 
               <div className="mt-3.5 space-y-2">
                 {recommendations.map((rec) => {
@@ -483,14 +474,23 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                           </span>
                         </button>
 
-                        <button
-                          type="button"
-                          onClick={() => toggleBarIngredient(rec.ingredient.id)}
-                          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-subtle bg-surface px-2.5 py-1 text-[11px] text-secondary hover:border-accent-border hover:text-amber"
-                        >
-                          <Plus className="h-3 w-3" />
-                          加入酒柜
-                        </button>
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <Link
+                            href={`/ingredients/${rec.ingredient.id}`}
+                            aria-label={`查看${rec.ingredient.name_zh}原料详情`}
+                            className="rounded-lg border border-subtle bg-surface px-2 py-1 text-[11px] text-muted transition-colors hover:border-accent-border hover:text-primary"
+                          >
+                            详情
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => toggleBarIngredient(rec.ingredient.id)}
+                            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-subtle bg-surface px-2.5 py-1 text-[11px] text-secondary hover:border-accent-border hover:text-amber"
+                          >
+                            <Plus className="h-3 w-3" />
+                            加入酒柜
+                          </button>
+                        </div>
                       </div>
 
                       {expanded && (
@@ -555,7 +555,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                 onChange={(e) => setIgnorePantry(e.target.checked)}
                 className="h-3.5 w-3.5 accent-amber"
               />
-              <span>自动忽略基础常备品（水/盐/蛋白）</span>
+              <span>忽略基础常备品</span>
             </label>
           </div>
 
@@ -572,9 +572,6 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
               <h3 className="font-serif-zh mt-3 text-lg font-semibold text-primary">
                 你的酒柜还是空的
               </h3>
-              <p className="mt-1 max-w-md text-xs leading-relaxed text-secondary">
-                在原料列表勾选你家里现有的基酒、利口酒和辅料，或直接点击下方按钮快速填入「{STARTER_BAR_PRESETS[0].name}」体验树状匹配与添置推荐。
-              </p>
               <button
                 type="button"
                 onClick={() =>
@@ -582,12 +579,12 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                 }
                 className="mt-5 rounded-xl bg-amber px-4 py-2 text-xs font-semibold text-canvas hover:bg-amber-hover"
               >
-                一键填入「{STARTER_BAR_PRESETS[0].name}」试试
+                填入「{STARTER_BAR_PRESETS[0].name}」
               </button>
             </div>
           ) : activeResultList.length === 0 ? (
             <div className="rounded-2xl border border-subtle bg-surface py-14 text-center text-sm text-secondary">
-              当前档位暂无匹配酒款，试试切换「仅缺 1 样」或继续添加原料。
+              暂无匹配酒款
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

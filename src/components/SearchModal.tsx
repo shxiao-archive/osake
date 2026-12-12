@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Loader2, Plus, Search, Wine, X } from "lucide-react";
+import { ArrowRight, Check, Loader2, Plus, Search, X } from "lucide-react";
 import { useUserState } from "@/context/UserStateContext";
 import { useCatalog } from "@/context/CatalogContext";
 import { CATEGORY_META } from "@/lib/constants";
@@ -71,9 +71,14 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
   if (!open) return null;
 
+  const trimmedQuery = query.trim();
+  const hasQuery = trimmedQuery.length > 0;
+  const exploreHref = hasQuery ? `/cocktails?q=${encodeURIComponent(trimmedQuery)}` : "";
+
   const options = [
     ...results.cocktails.map((c) => ({ id: `search-c-${c.id}`, href: `/cocktails/${c.id}` })),
     ...results.ingredients.map((i) => ({ id: `search-i-${i.id}`, href: `/ingredients/${i.id}` })),
+    ...(hasQuery ? [{ id: "search-explore-all", href: exploreHref }] : []),
   ];
   const activeIndex = Math.min(active, Math.max(options.length - 1, 0));
 
@@ -112,7 +117,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       index === activeIndex ? "bg-elevated ring-1 ring-accent-border" : ""
     }`;
   const nCocktails = results.cocktails.length;
-  const hasQuery = query.trim().length > 0;
+  const nResultOptions = nCocktails + results.ingredients.length;
 
   return (
     <div
@@ -147,7 +152,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             maxLength={100}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索鸡尾酒中文名、英文名、别名或原料（如 内格罗尼、Negroni、金巴利）…"
+            placeholder="搜索鸡尾酒或原料…"
             className="w-full bg-transparent text-[15px] text-primary placeholder:text-muted focus:outline-none"
           />
           <button
@@ -162,7 +167,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
         {/* Results container (listbox only wraps selectable options; external section stays outside) */}
         <div ref={listRef} className="max-h-[65vh] overflow-y-auto p-3">
-          {options.length === 0 ? (
+          {nResultOptions === 0 ? (
             <div className="py-6 text-center text-sm text-secondary">
               <p role="status">
                 {loading ? "搜索中…" : `站内未找到与「${query}」相关的鸡尾酒或原料`}
@@ -284,21 +289,27 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           )}
 
           {hasQuery && !loading && (
-            <ExternalSearchSection
-              query={query}
-              autoFetch={options.length === 0}
-              compact
-            />
+            <>
+              <div
+                id="search-explore-all"
+                role="option"
+                aria-selected={options.length - 1 === activeIndex}
+                onClick={() => go(exploreHref)}
+                onMouseMove={() => setActive(options.length - 1)}
+                className={`mt-2 flex w-full cursor-pointer items-center justify-between rounded-xl border border-subtle bg-canvas/50 px-3 py-2 text-xs text-amber transition-colors hover:border-accent-border hover:bg-elevated ${
+                  options.length - 1 === activeIndex ? "border-accent-border bg-elevated ring-1 ring-accent-border" : ""
+                }`}
+              >
+                <span>在酒单探索中筛选「{trimmedQuery}」的全部结果</span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              </div>
+              <ExternalSearchSection
+                query={query}
+                autoFetch={nResultOptions === 0}
+                compact
+              />
+            </>
           )}
-        </div>
-
-        {/* Footer hint */}
-        <div className="flex items-center justify-between border-t border-subtle bg-canvas/50 px-4 py-2 text-[11px] text-muted">
-          <span className="inline-flex items-center gap-1.5">
-            <Wine className="h-3 w-3 text-amber" />
-            支持中英文酒名、别名与原料检索
-          </span>
-          <span>↑↓ 选择 · Enter 打开 · ESC 关闭</span>
         </div>
       </div>
     </div>

@@ -34,6 +34,29 @@ pnpm dev
 | `pnpm data:check` | 校验全部原料树、外键、风味词表、本地图片存在性、配方指纹与 ABV 偏差 |
 | `pnpm data:seed` | 生成幂等的 PostgreSQL 种子文件 `db/seed.sql` |
 | `pnpm data:import-iba` | 从开源 IBA 数据集拉取冷启动候选酒单并输出缺口原料报告 |
+| `pnpm images:webp` | 将非 WebP 图片统一转码压缩为 WebP（限高 1400px，80% 质量）并更新清单 |
+| `pnpm images:sync-r2` | 将本地图片增量同步至 Cloudflare R2（支持 `--dry-run` / `--force` / `--prune`） |
+
+---
+
+## Cloudflare R2 图片托管（可选）
+
+默认零配置时，站点直接从 `public/images/cocktails/` 提供本地 WebP 图片；若生产环境希望通过 **Cloudflare R2 + CDN** 托管图片并瘦身 Docker 镜像：
+
+1. 在 Cloudflare R2 创建存储桶，开启公开访问域名（`pub-xxx.r2.dev` 或自定义域名如 `https://img.example.com`），并创建带读写权限的 S3 API Token。
+2. 在 `.env` 中填入：
+   ```env
+   NEXT_PUBLIC_IMAGE_BASE_URL="https://img.example.com"
+   R2_ACCOUNT_ID="你的 Cloudflare Account ID"
+   R2_BUCKET="你的存储桶名称"
+   R2_ACCESS_KEY_ID="..."
+   R2_SECRET_ACCESS_KEY="..."
+   ```
+3. 执行增量上传（自动跳过 MD5 一致的已传文件，并校验公开访问链路）：
+   ```bash
+   pnpm images:sync-r2
+   ```
+4. 使用 `docker compose up -d --build` 重新构建时，镜像会自动将图片 URL 切换至 R2，并跳过打包本地 `public/images/cocktails/` 大图。
 
 ---
 

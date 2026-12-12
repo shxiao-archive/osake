@@ -13,9 +13,6 @@ export default function NotFound() {
       <h1 className="font-serif-zh mt-2 text-2xl font-semibold text-primary sm:text-3xl">
         酒单上暂时没有这一页
       </h1>
-      <p className="mt-2 text-sm text-secondary">
-        你访问的鸡尾酒或原料链接可能已移动，不妨回到酒单探索重新发现今晚的一杯。
-      </p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <Link
           href="/"

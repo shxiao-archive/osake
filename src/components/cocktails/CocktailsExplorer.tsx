@@ -10,6 +10,7 @@ import { useUserState } from "@/context/UserStateContext";
 import {
   DIFFICULTY_LABELS,
   FLAVOR_TAG_GROUPS,
+  FLAVOR_TAG_MAP,
   FLAVOR_TAGS,
   GLASS_LABELS,
   METHOD_SHORT,
@@ -48,7 +49,7 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
   const searchParams = useSearchParams();
   const urlKey = searchParams.toString();
   const { state, hydrated } = useUserState();
-  const { bar } = useCatalog();
+  const { bar, ingredientMap } = useCatalog();
   const [filters, setFilters] = useState<CocktailFilterState>(
     () => parseFilters(new URLSearchParams(urlKey)).filters
   );
@@ -61,14 +62,16 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
   // URL -> state (back/forward, links to /cocktails?…). Ignore stale keys from our own
   // replaceState calls: by then window.location already holds a newer query.
   useEffect(() => {
-    if (urlKey !== window.location.search.replace(/^\?/, "")) return;
+    const currentUrlKey = new URLSearchParams(window.location.search).toString();
+    if (urlKey !== currentUrlKey) return;
     const next = parseFilters(new URLSearchParams(urlKey)).filters;
     setFilters((prev) => (serializeFilters(prev) === serializeFilters(next) ? prev : next));
   }, [urlKey]);
 
   // state -> URL (replace, so typing doesn't spam the history stack)
   useEffect(() => {
-    if (filterKey === window.location.search.replace(/^\?/, "")) return;
+    const currentUrlKey = new URLSearchParams(window.location.search).toString();
+    if (filterKey === currentUrlKey) return;
     window.history.replaceState(null, "", filterKey ? `?${filterKey}` : window.location.pathname);
   }, [filterKey]);
 
@@ -105,7 +108,6 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
     if (filters.query.trim()) count++;
     count += filters.baseSpiritIds.length;
     count += filters.flavorNotes.length;
-    if (filters.abvRange !== "all") count++;
     count += filters.methods.length;
     count += filters.glasses.length;
     count += filters.difficulties.length;
@@ -113,6 +115,71 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
     if (filters.barFilter !== "all") count++;
     return count;
   }, [filters]);
+
+  const activeChips = useMemo(() => {
+    const chips: { key: string; label: string; onRemove: () => void }[] = [];
+    if (filters.query.trim()) {
+      chips.push({
+        key: "q",
+        label: `关键词：${filters.query.trim()}`,
+        onRemove: () => setFilters((p) => ({ ...p, query: "" })),
+      });
+    }
+    if (filters.barFilter !== "all") {
+      chips.push({
+        key: "bar",
+        label: `酒柜：${filters.barFilter === "makeable" ? "可做" : "缺≤1样"}`,
+        onRemove: () => setFilters((p) => ({ ...p, barFilter: "all" })),
+      });
+    }
+    for (const id of filters.baseSpiritIds) {
+      const name =
+        QUICK_BASE_SPIRITS.find((s) => s.id === id)?.label ??
+        ingredientMap[id]?.name_zh ??
+        id;
+      chips.push({
+        key: `spirit-${id}`,
+        label: `基酒：${name}`,
+        onRemove: () => toggleArrayValue("baseSpiritIds", id),
+      });
+    }
+    for (const id of filters.flavorNotes) {
+      chips.push({
+        key: `flavor-${id}`,
+        label: `风味：${FLAVOR_TAG_MAP[id]?.label ?? id}`,
+        onRemove: () => toggleArrayValue("flavorNotes", id),
+      });
+    }
+    for (const m of filters.methods) {
+      chips.push({
+        key: `method-${m}`,
+        label: `技法：${METHOD_SHORT[m]}`,
+        onRemove: () => toggleArrayValue("methods", m),
+      });
+    }
+    for (const g of filters.glasses) {
+      chips.push({
+        key: `glass-${g}`,
+        label: `酒杯：${GLASS_LABELS[g]}`,
+        onRemove: () => toggleArrayValue("glasses", g),
+      });
+    }
+    for (const d of filters.difficulties) {
+      chips.push({
+        key: `difficulty-${d}`,
+        label: `难度：${DIFFICULTY_LABELS[d]}`,
+        onRemove: () => toggleArrayValue("difficulties", d),
+      });
+    }
+    for (const t of filters.tags) {
+      chips.push({
+        key: `tag-${t}`,
+        label: `标签：${t}`,
+        onRemove: () => toggleArrayValue("tags", t),
+      });
+    }
+    return chips;
+  }, [filters, ingredientMap]);
 
   const resetAll = () => setFilters(INITIAL_FILTERS);
 
@@ -129,7 +196,7 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
           onChange={(e) =>
             setFilters((p) => ({ ...p, query: e.target.value }))
           }
-          placeholder="筛选酒名、别名或原料…"
+          placeholder="筛选关键词…"
           className="w-full bg-transparent text-xs text-primary placeholder:text-muted focus:outline-none"
         />
         {filters.query && (
@@ -174,7 +241,7 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
           state.myBarIngredientIds.length === 0 &&
           filters.barFilter !== "all" && (
             <p className="text-[11px] text-terracotta">
-              酒柜尚未勾选原料，请先前往「我的酒柜」添加。
+              酒柜暂无原料
             </p>
           )}
       </div>
@@ -385,11 +452,10 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
                 酒单探索
               </h1>
               <p className="text-xs text-secondary">
-                当前匹配{" "}
                 <strong className="tabular-nums text-amber">
                   {results.length}
                 </strong>{" "}
-                / {cocktails.length} 款鸡尾酒
+                / {cocktails.length} 款
               </p>
             </div>
 
@@ -428,14 +494,44 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
             </div>
           </div>
 
+          {/* Active filter chips */}
+          {activeChips.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {activeChips.map((chip) => (
+                <button
+                  key={chip.key}
+                  type="button"
+                  onClick={chip.onRemove}
+                  aria-label={`移除筛选 ${chip.label}`}
+                  className="inline-flex items-center gap-1 rounded-full border border-accent-border bg-amber/12 px-2.5 py-1 text-[11px] text-amber transition-colors hover:bg-amber/22"
+                >
+                  <span>{chip.label}</span>
+                  <X className="h-3 w-3" aria-hidden />
+                </button>
+              ))}
+              {activeChips.length > 1 && (
+                <button
+                  type="button"
+                  onClick={resetAll}
+                  className="px-2 py-1 text-[11px] text-secondary hover:text-primary"
+                >
+                  清空全部
+                </button>
+              )}
+            </div>
+          )}
+
           {/* Grid */}
-          {results.length === 0 ? (
+          {filters.barFilter !== "all" && !hydrated ? (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
+              {Array.from({ length: 6 }, (_, i) => (
+                <div key={i} className="h-72 animate-pulse rounded-xl border border-subtle bg-surface" />
+              ))}
+            </div>
+          ) : results.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-subtle bg-surface px-4 py-14 text-center">
               <p className="font-serif-zh text-base text-primary">
-                没有完全符合当前筛选条件的鸡尾酒
-              </p>
-              <p className="mt-1 text-xs text-secondary">
-                试试放宽筛选条件，或直接在线检索站外未收录配方
+                未找到匹配的鸡尾酒
               </p>
               <button
                 type="button"

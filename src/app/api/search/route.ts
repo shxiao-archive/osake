@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
+import { FLAVOR_TAG_MAP } from "@/lib/constants";
 import { loadCocktails, loadIngredients } from "@/lib/db";
 import { MAX_QUERY_LENGTH } from "@/lib/filters";
+import { toIngredientMap } from "@/lib/matching";
 import { toCocktailSummary } from "@/lib/summary";
 import type { CocktailSummary } from "@/types/cocktail";
 
@@ -22,10 +24,26 @@ export async function GET(request: Request) {
     loadCocktails(),
     loadIngredients(),
   ]);
+  const ingredientMap = toIngredientMap(ingredients);
 
   const matchedCocktails = q
     ? cocktails
-        .filter((c) => includesQ([c.name, c.name_zh, ...c.aliases, c.category, ...c.tags], q))
+        .filter((c) => {
+          const ingredientNames = c.recipes
+            .flatMap((r) => r.ingredients)
+            .map((ri) => {
+              const ing = ingredientMap[ri.ingredient_id];
+              return ing ? [ing.name, ing.name_zh, ...ing.aliases].join(" ") : "";
+            });
+          const flavorText = c.flavor_notes.map((fid) => {
+            const meta = FLAVOR_TAG_MAP[fid];
+            return meta ? `${meta.label} ${meta.en}` : "";
+          });
+          return includesQ(
+            [c.name, c.name_zh, ...c.aliases, c.category, ...c.tags, ...flavorText, ...ingredientNames],
+            q
+          );
+        })
         .slice(0, 7)
     : cocktails.filter((c) => c.featured).slice(0, 6);
   const matchedIngredients = q

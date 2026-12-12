@@ -16,8 +16,15 @@ COPY . .
 # Baked into client bundles, sitemap, robots and OG URLs at build time.
 ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+ARG NEXT_PUBLIC_IMAGE_BASE_URL=
+ENV NEXT_PUBLIC_IMAGE_BASE_URL=$NEXT_PUBLIC_IMAGE_BASE_URL
+ARG LOW_MEMORY_BUILD=
+ENV LOW_MEMORY_BUILD=$LOW_MEMORY_BUILD
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN pnpm build
+RUN if [ "$LOW_MEMORY_BUILD" = "1" ]; then NODE_OPTIONS="--max-old-space-size=512" pnpm build; else pnpm build; fi
+
+# When images are served from Cloudflare R2 / CDN, omit local cocktail photos from the runtime image.
+RUN if [ -n "$NEXT_PUBLIC_IMAGE_BASE_URL" ]; then rm -rf /app/public/images/cocktails /app/.next/standalone/public/images/cocktails; fi
 
 FROM node:22-alpine AS runner
 WORKDIR /app

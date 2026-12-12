@@ -8,6 +8,7 @@ node_modules
 !.env.example
 .claude
 tests
+scripts
 data
 *.md
 tsconfig.tsbuildinfo

@@ -2,6 +2,7 @@ import { cache } from "react";
 import { Pool } from "pg";
 import { COCKTAILS } from "@/data/cocktails";
 import { INGREDIENTS } from "@/data/ingredients";
+import { getImageBaseUrl, resolveImageUrl } from "@/lib/images";
 import type {
   Cocktail,
   Difficulty,
@@ -86,13 +87,22 @@ export const loadIngredients = cache(async (): Promise<{
   }
 });
 
+function withResolvedImages(cocktails: Cocktail[]): Cocktail[] {
+  const base = getImageBaseUrl();
+  if (!base) return cocktails;
+  return cocktails.map((c) => ({
+    ...c,
+    image: { ...c.image, url: resolveImageUrl(c.image.url, base) },
+  }));
+}
+
 export const loadCocktails = cache(async (): Promise<{
   source: DataSource;
   cocktails: Cocktail[];
 }> => {
   const pool = getPgPool();
   if (!pool) {
-    return { source: "local", cocktails: COCKTAILS };
+    return { source: "local", cocktails: withResolvedImages(COCKTAILS) };
   }
 
   try {
@@ -167,7 +177,7 @@ export const loadCocktails = cache(async (): Promise<{
       tags: row.tags ?? [],
       difficulty: row.difficulty as Difficulty,
       image: {
-        url: row.image_url ?? `/images/cocktails/${row.id}.webp`,
+        url: resolveImageUrl(row.image_url ?? `/images/cocktails/${row.id}.webp`),
         author: row.image_author ?? "Wikimedia Commons",
         license: row.image_license ?? "CC BY-SA",
         source_url: row.image_source_url ?? undefined,
@@ -180,7 +190,7 @@ export const loadCocktails = cache(async (): Promise<{
     return { source: "postgres", cocktails };
   } catch (err) {
     console.error("[osake] loadCocktails fell back to local data:", err);
-    return { source: "fallback", cocktails: COCKTAILS };
+    return { source: "fallback", cocktails: withResolvedImages(COCKTAILS) };
   }
 });
 

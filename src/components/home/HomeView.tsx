@@ -12,12 +12,12 @@ import { evaluateCocktailMatch } from "@/lib/matching";
 import type { CocktailSummary } from "@/types/cocktail";
 
 const QUICK_TAGS = [
-  { label: "3 原料快手", href: `/cocktails?tag=${encodeURIComponent("3 原料快手")}`, desc: "极简经典，在家随手调" },
-  { label: "气泡清爽", href: "/cocktails?flavor=effervescent", desc: "柑橘与气泡，轻盈爽口" },
-  { label: "苦甜草本", href: "/cocktails?flavor=bittersweet", desc: "内格罗尼与意式开胃谱系" },
-  { label: "烈酒主导", href: "/cocktails?flavor=spirit-forward", desc: "古典、曼哈顿、干马天尼" },
-  { label: "柑橘酸爽", href: "/cocktails?flavor=citrus", desc: "酸酒与现榨柑橘风味" },
-  { label: "烟熏辛香", href: "/cocktails?flavor=spiced", desc: "青霉素、迈泰与辛香层次" },
+  { label: "3 原料快手", href: `/cocktails?tag=${encodeURIComponent("3 原料快手")}` },
+  { label: "气泡清爽", href: "/cocktails?flavor=effervescent" },
+  { label: "苦甜草本", href: "/cocktails?flavor=bittersweet,herbal" },
+  { label: "烈酒主导", href: "/cocktails?flavor=spirit-forward" },
+  { label: "柑橘酸爽", href: "/cocktails?flavor=citrus,tart" },
+  { label: "香料辛香", href: "/cocktails?flavor=spiced" },
 ];
 
 export function HomeView({
@@ -56,17 +56,9 @@ export function HomeView({
       <section className="grid gap-4 lg:grid-cols-12">
         {/* Left: Compact Search & Positioning */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-subtle bg-surface p-5 lg:col-span-7">
-          <div>
-            <p className="text-xs tracking-widest text-amber uppercase">
-              Home Bartending &amp; Chinese Cocktail Archive
-            </p>
-            <h1 className="font-serif-zh mt-1.5 text-2xl font-semibold text-primary sm:text-[28px]">
-              今晚想调一杯什么？
-            </h1>
-            <p className="mt-1 text-sm text-secondary">
-              多版本专业中文配方、树状原料酒柜匹配与行业风味标签检索。
-            </p>
-          </div>
+          <h1 className="font-serif-zh text-2xl font-semibold text-primary sm:text-[28px]">
+            今晚想调一杯什么？
+          </h1>
 
           <form onSubmit={handleSearchSubmit} className="space-y-2.5">
             <div className="flex items-center gap-2 rounded-xl border border-subtle bg-canvas px-3.5 py-2.5 focus-within:border-accent-border">
@@ -77,7 +69,7 @@ export function HomeView({
                 maxLength={100}
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
-                placeholder="输入酒名、英文名或原料，如「内格罗尼」「金酒」「青柠」…"
+                placeholder="搜索鸡尾酒或原料…"
                 className="w-full bg-transparent text-sm text-primary placeholder:text-muted focus:outline-none"
               />
               <button
@@ -110,7 +102,7 @@ export function HomeView({
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber">
                 <Wine className="h-3.5 w-3.5" />
-                我的酒柜 · 按现有原料找酒
+                我的酒柜
               </span>
               {hasBar ? (
                 <div className="mt-2 space-y-1">
@@ -122,25 +114,22 @@ export function HomeView({
                     款鸡尾酒
                   </div>
                   <p className="text-xs text-secondary">
-                    酒柜已勾选{" "}
+                    已选{" "}
                     <strong className="tabular-nums text-primary">
                       {state.myBarIngredientIds.length}
                     </strong>{" "}
-                    样原料 · 另有{" "}
+                    样 · 缺 1 样可调{" "}
                     <strong className="tabular-nums text-primary">
                       {missingOneCount}
                     </strong>{" "}
-                    款仅缺 1 样即可解锁
+                    款
                   </p>
                 </div>
               ) : (
-                <div className="mt-2 space-y-1">
+                <div className="mt-2">
                   <div className="font-serif-zh text-xl font-semibold text-primary">
-                    勾选家里的瓶瓶罐罐
+                    勾选现有原料
                   </div>
-                  <p className="text-xs leading-relaxed text-secondary">
-                    免登录本地保存，自动支持树状原料继承（有伦敦干金即满足金酒需求），并推荐下一瓶最值得入手的原料。
-                  </p>
                 </div>
               )}
             </div>
@@ -151,14 +140,14 @@ export function HomeView({
               href="/my-bar"
               className="inline-flex items-center gap-1.5 rounded-xl bg-amber px-4 py-2 text-xs font-semibold text-canvas transition-colors hover:bg-amber-hover"
             >
-              {hasBar ? "查看可调清单与添置建议" : "打开我的酒柜"}
+              {hasBar ? "查看可调酒单" : "打开我的酒柜"}
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               href="/ingredients"
               className="inline-flex items-center gap-1.5 rounded-xl border border-subtle bg-canvas/50 px-3.5 py-2 text-xs text-secondary transition-colors hover:border-accent-border hover:text-primary"
             >
-              浏览原料百科
+              原料百科
             </Link>
           </div>
         </div>
@@ -195,9 +184,6 @@ export function HomeView({
                 </span>
                 <ArrowRight className="h-3.5 w-3.5 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-amber" />
               </div>
-              <p className="mt-1 line-clamp-1 text-[11px] text-secondary">
-                {item.desc}
-              </p>
             </Link>
           ))}
         </div>
@@ -235,14 +221,9 @@ export function HomeView({
       {/* Curated classics */}
       <section className="space-y-3.5">
         <div className="flex items-center justify-between">
-          <div>
-            <h2 className="font-serif-zh text-lg font-semibold text-primary">
-              精选经典酒单
-            </h2>
-            <p className="text-xs text-secondary">
-              覆盖 IBA 官方经典与高人气现代精调，均配多源核验比例与风味画像
-            </p>
-          </div>
+          <h2 className="font-serif-zh text-lg font-semibold text-primary">
+            精选经典酒单
+          </h2>
           <Link
             href="/cocktails"
             className="inline-flex items-center gap-1 rounded-lg border border-subtle bg-surface px-3 py-1.5 text-xs text-primary transition-colors hover:border-accent-border hover:text-amber"

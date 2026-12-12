@@ -161,6 +161,7 @@ export const QUICK_BASE_SPIRITS = [
   { id: "whiskey", label: "威士忌", en: "Whiskey" },
   { id: "rum", label: "朗姆酒", en: "Rum" },
   { id: "tequila", label: "龙舌兰", en: "Tequila" },
+  { id: "mezcal", label: "梅斯卡尔", en: "Mezcal" },
   { id: "vodka", label: "伏特加", en: "Vodka" },
   { id: "brandy", label: "白兰地", en: "Brandy" },
   { id: "non-alcoholic", label: "无酒精", en: "Mocktail" },
@@ -173,7 +174,6 @@ export const STARTER_BAR_PRESETS = [
   {
     id: "beginner-5",
     name: "新手入门（9 样）",
-    description: "金酒、波本、金巴利、甜味美思 + 青柠汁、糖浆、苦精、汤力水、苏打水",
     ingredientIds: [
       "london-dry-gin",
       "bourbon",
@@ -189,7 +189,6 @@ export const STARTER_BAR_PRESETS = [
   {
     id: "classic-home-bar",
     name: "经典居家吧台（17 样）",
-    description: "覆盖内格罗尼、古典、马天尼、酸酒与高球家族",
     ingredientIds: [
       "london-dry-gin",
       "bourbon",

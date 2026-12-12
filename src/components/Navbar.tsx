@@ -59,9 +59,6 @@ export function Navbar() {
               <span className="font-serif-en text-2xl font-semibold tracking-wider text-amber transition-colors group-hover:text-amber-hover">
                 Osake
               </span>
-              <span className="hidden text-[11px] tracking-widest text-muted sm:inline">
-                居家调酒志
-              </span>
             </Link>
 
             <nav className="hidden items-center gap-1 md:flex">
@@ -102,7 +99,7 @@ export function Navbar() {
               aria-label="全局搜索"
             >
               <Search className="h-4 w-4 text-amber" />
-              <span className="hidden sm:inline">搜索酒单或原料…</span>
+              <span className="hidden sm:inline">搜索</span>
               <kbd className="hidden rounded border border-subtle bg-canvas px-1.5 py-0.5 text-[10px] text-muted lg:inline">
                 Ctrl K
               </kbd>

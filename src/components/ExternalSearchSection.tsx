@@ -111,7 +111,7 @@ export function ExternalSearchSection({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-xs font-medium text-secondary">
           <Globe className="h-3.5 w-3.5 text-amber" aria-hidden />
-          <span>在线扩展检索（站外未收录酒款）</span>
+          <span>站外检索</span>
         </div>
         {!triggered && (
           <button
@@ -220,12 +220,12 @@ export function ExternalSearchSection({
           ) : (
             <p className="py-1.5 text-xs text-muted">
               {errorKind === "invalid"
-                ? "搜索词过长，请精简后再试。"
+                ? "关键词过长"
                 : errorKind === "timeout"
-                  ? "TheCocktailDB 暂时响应超时，可直接通过下方权威酒谱站检索。"
+                  ? "TheCocktailDB 暂不可用"
                   : isChineseOnly
-                    ? "TheCocktailDB 仅支持英文酒名检索，建议输入英文名或直接点下方权威站查询。"
-                    : `TheCocktailDB 中未找到更多名为「${trimmed}」的未收录酒款。`}
+                    ? "仅支持英文检索"
+                    : "未找到更多结果"}
             </p>
           )}
         </div>

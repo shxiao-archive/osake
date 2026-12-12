@@ -50,9 +50,6 @@ function TreeNodeCard({
                 </span>
               )}
             </div>
-            <p className="mt-0.5 line-clamp-1 text-xs text-muted">
-              {ingredient.description_zh}
-            </p>
           </div>
         </Link>
 
@@ -149,7 +146,7 @@ export function IngredientsView({
             原料百科
           </h1>
           <p className="mt-1 text-xs text-secondary">
-            共收录 {ingredients.length} 种核心调酒原料，按树状谱系组织，点击任意原料可查看选购说明与关联酒单。
+            {ingredients.length} 种
           </p>
         </div>
 
@@ -194,7 +191,7 @@ export function IngredientsView({
             maxLength={100}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索原料名、别名或风味（如 伦敦干金、金巴利）…"
+            placeholder="搜索原料…"
             className="w-full bg-transparent text-sm text-primary placeholder:text-muted focus:outline-none"
           />
           {query && (
@@ -250,6 +247,21 @@ export function IngredientsView({
 
       {/* Content */}
       {query.trim() || viewMode === "grid" ? (
+        filtered.length === 0 ? (
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-subtle bg-surface px-4 py-14 text-center">
+            <p className="font-serif-zh text-base text-primary">未找到匹配的原料</p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setSelectedCategory("all");
+              }}
+              className="mt-4 rounded-lg bg-amber px-4 py-2 text-xs font-semibold text-canvas hover:bg-amber-hover"
+            >
+              重置筛选条件
+            </button>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((ing) => {
             const meta = CATEGORY_META[ing.category];
@@ -284,9 +296,6 @@ export function IngredientsView({
                       {ing.name}
                     </p>
                   </Link>
-                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-secondary">
-                    {ing.description_zh}
-                  </p>
                 </div>
 
                 <div className="flex items-center justify-between border-t border-subtle pt-2.5 text-xs">
@@ -321,6 +330,7 @@ export function IngredientsView({
             );
           })}
         </div>
+        )
       ) : (
         <div className="space-y-6">
           {CATEGORY_ORDER.filter(

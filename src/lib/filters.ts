@@ -5,7 +5,6 @@ export const INITIAL_FILTERS: CocktailFilterState = {
   query: "",
   baseSpiritIds: [],
   flavorNotes: [],
-  abvRange: "all",
   methods: [],
   glasses: [],
   difficulties: [],
@@ -14,9 +13,8 @@ export const INITIAL_FILTERS: CocktailFilterState = {
   sort: "recommended",
 };
 
-const ABV_RANGES = ["all", "non-alcoholic", "low", "medium", "high"] as const;
 const BAR_FILTERS = ["all", "makeable", "missing-one"] as const;
-const SORTS = ["recommended", "abv-asc", "abv-desc", "name"] as const;
+const SORTS = ["recommended", "name"] as const;
 const SLUG_RE = /^[a-z0-9-]{1,64}$/;
 export const MAX_QUERY_LENGTH = 100;
 
@@ -60,7 +58,6 @@ export function parseFilters(params: URLSearchParams): {
       query,
       baseSpiritIds: pick("spirit", list(params, "spirit"), (v) => SLUG_RE.test(v)),
       flavorNotes: pick("flavor", list(params, "flavor"), (v) => v in FLAVOR_TAG_MAP),
-      abvRange: one("abv", ABV_RANGES, "all"),
       methods: pick("method", list(params, "method"), (v) => v in METHOD_LABELS),
       glasses: pick("glass", list(params, "glass"), (v) => v in GLASS_LABELS),
       difficulties: pick("difficulty", list(params, "difficulty"), (v) => v in DIFFICULTY_LABELS),
@@ -87,7 +84,6 @@ export function serializeFilters(f: CocktailFilterState): string {
   for (const [key, values] of lists) {
     if (values.length > 0) p.set(key, values.join(","));
   }
-  if (f.abvRange !== "all") p.set("abv", f.abvRange);
   if (f.barFilter !== "all") p.set("bar", f.barFilter);
   if (f.sort !== "recommended") p.set("sort", f.sort);
   return p.toString();

@@ -32,6 +32,8 @@ function validateData(): { errors: string[]; warnings: string[] } {
       const imgPath = path.join(ROOT, "public", cocktail.image.url);
       if (!fs.existsSync(imgPath)) {
         errors.push(`Cocktail "${cocktail.id}" missing image file: ${imgPath}`);
+      } else if (!cocktail.image.url.endsWith(".webp")) {
+        warnings.push(`Cocktail "${cocktail.id}" image is not WebP (${cocktail.image.url}); run \`pnpm images:webp\`.`);
       }
     }
   }

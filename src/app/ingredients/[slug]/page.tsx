@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { BackButton } from "@/components/BackButton";
 import { BarToggleButton } from "@/components/BarToggleButton";
-import { CocktailCard } from "@/components/CocktailCard";
+import { IngredientCocktailsGrid } from "@/components/ingredients/IngredientCocktailsGrid";
 import { CATEGORY_META } from "@/lib/constants";
 import { loadCocktails, loadIngredientBySlug, loadIngredients } from "@/lib/db";
-import { getAncestorIds, getDescendantIds, toIngredientMap } from "@/lib/matching";
+import { getAncestorIds, getDefaultRecipe, getDescendantIds, toIngredientMap } from "@/lib/matching";
 import { toCocktailSummary } from "@/lib/summary";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -47,9 +48,15 @@ export default async function IngredientDetailPage({ params }: Props) {
     ...getDescendantIds(ingredient.id, ingredients),
     ...getAncestorIds(ingredient.id, ingredientMap),
   ]);
-  const relatedCocktails = cocktails
-    .filter((c) => c.recipes.some((r) => r.ingredients.some((ri) => related.has(ri.ingredient_id))))
-    .map(toCocktailSummary);
+  const priorityIngredientIds = Array.from(related);
+  const relatedEntries = cocktails.flatMap((c) => {
+    const defaultRecipe = getDefaultRecipe(c);
+    const matchedRecipe = defaultRecipe.ingredients.some((ri) => related.has(ri.ingredient_id))
+      ? defaultRecipe
+      : c.recipes.find((r) => r.ingredients.some((ri) => related.has(ri.ingredient_id)));
+    if (!matchedRecipe) return [];
+    return [{ cocktail: toCocktailSummary(c), recipeId: matchedRecipe.id }];
+  });
 
   const meta = CATEGORY_META[ingredient.category];
 
@@ -57,11 +64,9 @@ export default async function IngredientDetailPage({ params }: Props) {
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
       {/* Breadcrumb */}
       <nav aria-label="面包屑" className="flex flex-wrap items-center gap-1.5 text-xs text-secondary">
-        <Link
-          href="/ingredients"
-          className="inline-flex items-center gap-1 hover:text-amber"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
+        <BackButton fallbackHref="/ingredients" />
+        <ChevronRight className="h-3.5 w-3.5 text-muted" />
+        <Link href="/ingredients" className="hover:text-amber">
           原料百科
         </Link>
         {lineage.map((node) => (
@@ -126,7 +131,7 @@ export default async function IngredientDetailPage({ params }: Props) {
         {children.length > 0 && (
           <div className="mt-6 border-t border-subtle pt-4">
             <div className="text-xs font-medium text-secondary">
-              下级细分原料（拥有以下任一原料即可满足「{ingredient.name_zh}」需求）
+              下级细分原料
             </div>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {children.map((child) => (
@@ -151,18 +156,17 @@ export default async function IngredientDetailPage({ params }: Props) {
       {/* Related Cocktails */}
       <section className="space-y-4">
         <h2 className="font-serif-zh text-lg font-semibold text-primary">
-          使用「{ingredient.name_zh}」的鸡尾酒（{relatedCocktails.length} 款）
+          使用「{ingredient.name_zh}」的鸡尾酒（{relatedEntries.length} 款）
         </h2>
-        {relatedCocktails.length === 0 ? (
+        {relatedEntries.length === 0 ? (
           <p className="rounded-xl border border-subtle bg-surface p-8 text-center text-sm text-secondary">
             当前酒单暂未收录使用该原料的鸡尾酒。
           </p>
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {relatedCocktails.map((c) => (
-              <CocktailCard key={c.id} cocktail={c} />
-            ))}
-          </div>
+          <IngredientCocktailsGrid
+            entries={relatedEntries}
+            priorityIngredientIds={priorityIngredientIds}
+          />
         )}
       </section>
     </div>

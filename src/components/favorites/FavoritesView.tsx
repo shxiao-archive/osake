@@ -32,11 +32,11 @@ export function FavoritesView({ cocktails }: { cocktails: CocktailSummary[] }) {
             我的收藏
           </h1>
           <p className="mt-1 text-xs text-secondary">
-            本地已收藏{" "}
+            已收藏{" "}
             <strong className="tabular-nums text-amber">
               {hydrated ? state.favoriteCocktailIds.length : "–"}
             </strong>{" "}
-            款鸡尾酒，支持随时导出 JSON 备份。
+            款
           </p>
         </div>
 
@@ -69,9 +69,6 @@ export function FavoritesView({ cocktails }: { cocktails: CocktailSummary[] }) {
           <h2 className="font-serif-zh mt-3 text-lg font-semibold text-primary">
             {onlyMakeable ? "收藏的酒款中暂无当前可做的" : "还没有收藏任何鸡尾酒"}
           </h2>
-          <p className="mt-1 text-xs text-secondary">
-            点击酒单卡片或详情页右上角的爱心，即可保存你的心头好。
-          </p>
           <Link
             href="/cocktails"
             className="mt-5 rounded-xl bg-amber px-4 py-2 text-xs font-semibold text-canvas hover:bg-amber-hover"

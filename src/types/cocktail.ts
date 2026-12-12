@@ -141,13 +141,12 @@ export interface CocktailFilterState {
   query: string;
   baseSpiritIds: string[];
   flavorNotes: FlavorTagId[];
-  abvRange: "all" | "non-alcoholic" | "low" | "medium" | "high";
   methods: Method[];
   glasses: GlassType[];
   difficulties: Difficulty[];
   tags: string[];
   barFilter: "all" | "makeable" | "missing-one";
-  sort: "recommended" | "abv-asc" | "abv-desc" | "name";
+  sort: "recommended" | "name";
 }
 
 /** Ingredient fields shipped to the client (description stays on the server). */
