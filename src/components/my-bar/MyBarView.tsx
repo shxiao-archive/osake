@@ -74,9 +74,11 @@ function IngredientTreeRow({
             style={{ backgroundColor: meta.color }}
           />
           <span className="truncate font-medium">{ingredient.name_zh}</span>
-          <span className="font-serif-en hidden truncate text-[11px] italic text-muted sm:inline">
-            {ingredient.name}
-          </span>
+          {ingredient.name_zh !== ingredient.name && (
+            <span className="font-serif-en hidden truncate text-[11px] italic text-muted sm:inline">
+              {ingredient.name}
+            </span>
+          )}
         </div>
         {ingredient.abv > 0 && (
           <span className="tabular-nums shrink-0 text-[10.5px] text-muted">

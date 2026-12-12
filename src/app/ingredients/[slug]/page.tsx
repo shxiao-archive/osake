@@ -23,7 +23,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ingredient = await loadIngredientBySlug((await params).slug);
   if (!ingredient) return { title: "未找到该原料" };
-  const title = `${ingredient.name_zh} ${ingredient.name}`;
+  const title =
+    ingredient.name_zh === ingredient.name
+      ? ingredient.name
+      : `${ingredient.name_zh} ${ingredient.name}`;
   const description = ingredient.description_zh.slice(0, 150);
   return {
     title,
@@ -110,14 +113,21 @@ export default async function IngredientDetailPage({ params }: Props) {
             <h1 className="font-serif-zh text-3xl font-semibold text-primary">
               {ingredient.name_zh}
             </h1>
-            <p className="font-serif-en text-lg italic text-secondary">
-              {ingredient.name}
-            </p>
-            {ingredient.aliases.length > 0 && (
-              <p className="text-xs text-muted">
-                常见别名：{ingredient.aliases.join(" / ")}
+            {ingredient.name_zh !== ingredient.name && (
+              <p className="font-serif-en text-lg italic text-secondary">
+                {ingredient.name}
               </p>
             )}
+            {(() => {
+              const visibleAliases = ingredient.aliases.filter(
+                (a) => a !== ingredient.name && a !== ingredient.name_zh
+              );
+              return visibleAliases.length > 0 ? (
+                <p className="text-xs text-muted">
+                  常见别名：{visibleAliases.join(" / ")}
+                </p>
+              ) : null;
+            })()}
           </div>
 
           <BarToggleButton ingredientId={ingredient.id} />

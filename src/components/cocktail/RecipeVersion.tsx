@@ -65,7 +65,7 @@ export function CocktailActions() {
 
   const handleCopyRecipe = async () => {
     const lines = [
-      `${cocktail.name_zh} (${cocktail.name}) — ${recipe.recipe_name}`,
+      `${cocktail.name_zh === cocktail.name ? cocktail.name : `${cocktail.name_zh} (${cocktail.name})`} — ${recipe.recipe_name}`,
       `技法：${METHOD_LABELS[recipe.method]} | 酒杯：${GLASS_LABELS[recipe.glass]} | 冰块：${ICE_LABELS[recipe.ice]}`,
       "",
       "配料：",

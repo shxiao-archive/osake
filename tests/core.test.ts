@@ -212,10 +212,24 @@ describe("Dataset integrity", () => {
     assert.equal(new Set(fps).size, fps.length);
   });
 
-  it("gives every cocktail and ingredient a Chinese name", () => {
-    const cjk = /[\u4e00-\u9fff]/;
-    for (const c of COCKTAILS) assert.match(c.name_zh, cjk, c.id);
-    for (const i of INGREDIENTS) assert.match(i.name_zh, cjk, i.id);
+  it("gives every cocktail and ingredient a clean display name without mechanical AI suffixes", () => {
+    const mechanical = /(\s特调$|^[A-Za-z0-9].*（[\u4e00-\u9fff]+）$)/;
+    for (const c of COCKTAILS) {
+      assert.ok(c.name_zh.trim().length > 0, c.id);
+      assert.doesNotMatch(c.name_zh, mechanical, `${c.id}: ${c.name_zh}`);
+      assert.ok(!c.name.includes("\u00a0") && !c.name_zh.includes("\u00a0"), c.id);
+    }
+    for (const i of INGREDIENTS) {
+      assert.ok(i.name_zh.trim().length > 0, i.id);
+      assert.doesNotMatch(i.name_zh, mechanical, `${i.id}: ${i.name_zh}`);
+    }
+    // Regression checks for previously mistranslated terms
+    assert.equal(INGREDIENT_MAP["batter"].name_zh, "香料黄油基底");
+    assert.equal(INGREDIENT_MAP["pimms-1"].name_zh, "飘仙一号");
+    assert.equal(INGREDIENT_MAP["cocchi-aperitivo-americano"].name_zh, "Cocchi Americano");
+    assert.equal(COCKTAIL_MAP["hugo-spritz"].name_zh, "雨果气泡酒");
+    assert.equal(COCKTAIL_MAP["mulled-wine"].name_zh, "热红酒");
+    assert.equal(COCKTAIL_MAP["sangria"].name_zh, "桑格利亚");
   });
 
   it("names starter presets with their real ingredient count", () => {

@@ -247,52 +247,9 @@ const ZH_NAME_OVERRIDES: Record<string, string> = {
   "wiz-fizz": "奇才菲士",
 };
 
-/** Generate a clean Chinese display name for any remaining English cocktail title. */
+/** Return curated Chinese display name when a standard translation exists, else keep the original title. */
 function makeChineseName(slug: string, rawName: string): string {
-  if (ZH_NAME_OVERRIDES[slug]) return ZH_NAME_OVERRIDES[slug];
-
-  const lower = rawName.toLowerCase();
-  const suffixMap: [RegExp, string][] = [
-    [/negroni/i, "内格罗尼"],
-    [/martini/i, "马天尼"],
-    [/manhattan/i, "曼哈顿"],
-    [/margarita/i, "玛格丽特"],
-    [/daiquiri/i, "代基里"],
-    [/old[\s-]?fashioned/i, "古典"],
-    [/spritz/i, "气泡酒"],
-    [/highball/i, "高球"],
-    [/collins/i, "柯林斯"],
-    [/swizzle/i, "碎冰"],
-    [/mojito/i, "莫吉托"],
-    [/punch/i, "潘趣"],
-    [/sour/i, "酸酒"],
-    [/fizz/i, "菲士"],
-    [/smash/i, "粉碎"],
-    [/mule/i, "骡子"],
-    [/tonic|g&t/i, "汤力"],
-    [/gimlet/i, "螺丝锥"],
-    [/rickey/i, "瑞奇"],
-    [/julep/i, "朱莉普"],
-    [/cobbler/i, "碎冰杯"],
-    [/flip/i, "翻转"],
-    [/sling/i, "司令"],
-    [/toddy/i, "托迪"],
-    [/paloma/i, "帕洛玛"],
-    [/sazerac/i, "萨泽拉克"],
-    [/mai tai/i, "迈泰"],
-    [/colada/i, "椰林飘香"],
-    [/coffee|espresso/i, "咖啡特调"],
-    [/sbagliato/i, "误打误撞气泡"],
-    [/reviver/i, "复活者"],
-    [/gibson/i, "吉布森"],
-  ];
-
-  for (const [re, zh] of suffixMap) {
-    if (re.test(lower)) {
-      return `${rawName}（${zh}）`;
-    }
-  }
-  return `${rawName} 特调`;
+  return ZH_NAME_OVERRIDES[slug] ?? rawName;
 }
 
 function normalizeKey(raw: string): string {

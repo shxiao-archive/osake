@@ -211,9 +211,11 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                               <span className="font-serif-zh truncate text-sm font-medium text-primary">
                                 {c.name_zh}
                               </span>
-                              <span className="font-serif-en truncate text-xs italic text-secondary">
-                                {c.name}
-                              </span>
+                              {c.name_zh !== c.name && (
+                                <span className="font-serif-en truncate text-xs italic text-secondary">
+                                  {c.name}
+                                </span>
+                              )}
                             </div>
                             <div className="text-xs text-muted">{c.category}</div>
                           </div>
@@ -260,9 +262,11 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                               <span className="truncate text-sm text-primary">
                                 {ing.name_zh}
                               </span>
-                              <span className="font-serif-en truncate text-xs italic text-secondary">
-                                {ing.name}
-                              </span>
+                              {ing.name_zh !== ing.name && (
+                                <span className="font-serif-en truncate text-xs italic text-secondary">
+                                  {ing.name}
+                                </span>
+                              )}
                             </div>
                           </div>
                           <button

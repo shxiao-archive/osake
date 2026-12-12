@@ -106,7 +106,7 @@
     "id": "falernum",
     "parent_id": null,
     "name": "Falernum",
-    "name_zh": "法勒南香料糖浆酒",
+    "name_zh": "Falernum",
     "aliases": [
       "Velvet Falernum",
       "法勒南"
@@ -121,7 +121,7 @@
     "id": "cherry-heering",
     "parent_id": null,
     "name": "Cherry Heering",
-    "name_zh": "喜宁樱桃利口酒",
+    "name_zh": "Cherry Heering",
     "aliases": [
       "Heering",
       "樱桃白兰地"
@@ -130,7 +130,7 @@
     "abv": 21,
     "is_alcoholic": true,
     "is_pantry": false,
-    "description_zh": "喜宁樱桃利口酒（Cherry Heering）是酒精度约 21% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
+    "description_zh": "Cherry Heering是酒精度约 21% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
   },
   {
     "id": "bitters",
@@ -151,7 +151,7 @@
     "id": "galliano",
     "parent_id": null,
     "name": "Galliano",
-    "name_zh": "加利亚诺香草利口酒",
+    "name_zh": "Galliano",
     "aliases": [
       "加利安奴"
     ],
@@ -159,7 +159,7 @@
     "abv": 42.3,
     "is_alcoholic": true,
     "is_pantry": false,
-    "description_zh": "加利亚诺香草利口酒（Galliano）是酒精度约 42.3% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
+    "description_zh": "Galliano是酒精度约 42.3% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
   },
   {
     "id": "grand-marnier",
@@ -491,7 +491,7 @@
     "id": "fernet-branca",
     "parent_id": "amaro",
     "name": "Fernet Branca",
-    "name_zh": "菲奈特布兰卡苦酒",
+    "name_zh": "Fernet Branca",
     "aliases": [
       "菲奈特",
       "Fernet"
@@ -500,7 +500,7 @@
     "abv": 39,
     "is_alcoholic": true,
     "is_pantry": false,
-    "description_zh": "菲奈特布兰卡苦酒（Fernet Branca）是酒精度约 39% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
+    "description_zh": "Fernet Branca是酒精度约 39% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
   },
   {
     "id": "jamaican-rum",
@@ -562,7 +562,7 @@
     "id": "donns-mix",
     "parent_id": null,
     "name": "Donn's Mix",
-    "name_zh": "唐氏调和糖浆",
+    "name_zh": "Donn's Mix",
     "aliases": [
       "Donn's Mix",
       "西柚肉桂糖浆"
@@ -766,7 +766,7 @@
     "id": "amaro-averna",
     "parent_id": "amaro",
     "name": "Amaro Averna",
-    "name_zh": "阿维纳阿马罗",
+    "name_zh": "Amaro Averna",
     "aliases": [
       "Averna",
       "阿维纳"
@@ -775,7 +775,7 @@
     "abv": 29,
     "is_alcoholic": true,
     "is_pantry": false,
-    "description_zh": "阿维纳阿马罗（Amaro Averna）是酒精度约 29% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
+    "description_zh": "Amaro Averna是酒精度约 29% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
   },
   {
     "id": "olive-brine",
@@ -938,7 +938,7 @@
     "id": "cynar",
     "parent_id": "amaro",
     "name": "Cynar",
-    "name_zh": "奇娜朝鲜蓟苦酒",
+    "name_zh": "Cynar",
     "aliases": [
       "Cynar",
       "朝鲜蓟苦酒"
@@ -947,7 +947,7 @@
     "abv": 16.5,
     "is_alcoholic": true,
     "is_pantry": false,
-    "description_zh": "奇娜朝鲜蓟苦酒（Cynar）是酒精度约 16.5% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
+    "description_zh": "Cynar是酒精度约 16.5% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
   },
   {
     "id": "tequila-reposado",
@@ -968,7 +968,7 @@
     "id": "mole-bitters",
     "parent_id": "bitters",
     "name": "Mole Bitters",
-    "name_zh": "墨西哥可可香料苦精",
+    "name_zh": "Mole Bitters",
     "aliases": [
       "Mole 苦精"
     ],
@@ -976,7 +976,7 @@
     "abv": 53,
     "is_alcoholic": true,
     "is_pantry": false,
-    "description_zh": "墨西哥可可香料苦精（Mole Bitters）是高浓度芳香苦精，每次仅需数滴，用于收拢与提亮整杯酒的香气。"
+    "description_zh": "Mole Bitters是高浓度芳香苦精，每次仅需数滴，用于收拢与提亮整杯酒的香气。"
   },
   {
     "id": "gentian-liqueur",
@@ -996,7 +996,7 @@
     "id": "suze",
     "parent_id": "gentian-liqueur",
     "name": "Suze",
-    "name_zh": "苏滋龙胆草苦酒",
+    "name_zh": "Suze",
     "aliases": [
       "Suze",
       "苏滋"
@@ -1005,7 +1005,7 @@
     "abv": 15,
     "is_alcoholic": true,
     "is_pantry": false,
-    "description_zh": "苏滋龙胆草苦酒（Suze）是酒精度约 15% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
+    "description_zh": "Suze是酒精度约 15% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
   },
   {
     "id": "baileys-irish-cream",
@@ -1309,7 +1309,7 @@
     "id": "punt-e-mes",
     "parent_id": "sweet-vermouth",
     "name": "Punt e Mes",
-    "name_zh": "蓬特梅斯苦味美思",
+    "name_zh": "Punt e Mes",
     "aliases": [
       "Punt e Mes"
     ],
@@ -1317,7 +1317,7 @@
     "abv": 36,
     "is_alcoholic": true,
     "is_pantry": false,
-    "description_zh": "蓬特梅斯苦味美思（Punt e Mes）是酒精度约 36% 的葡萄酒类原料，开瓶后建议冷藏并尽快饮用，以保留新鲜果香。"
+    "description_zh": "Punt e Mes是酒精度约 36% 的葡萄酒类原料，开瓶后建议冷藏并尽快饮用，以保留新鲜果香。"
   },
   {
     "id": "manzanilla-sherry",
@@ -1366,7 +1366,7 @@
     "id": "strega",
     "parent_id": null,
     "name": "Strega",
-    "name_zh": "斯特雷加草本利口酒",
+    "name_zh": "Strega",
     "aliases": [
       "女巫利口酒",
       "Strega"
@@ -1375,7 +1375,7 @@
     "abv": 40,
     "is_alcoholic": true,
     "is_pantry": false,
-    "description_zh": "斯特雷加草本利口酒（Strega）是酒精度约 40% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
+    "description_zh": "Strega是酒精度约 40% 的利口酒，常以 5–20 ml 的用量为酒款增添甜度与标志性香气。"
   },
   {
     "id": "beet-juice",
@@ -1408,8 +1408,8 @@
   {
     "id": "lime-cordial",
     "parent_id": null,
-    "name": "Lime cordial",
-    "name_zh": "青柠甘露",
+    "name": "Lime Cordial",
+    "name_zh": "Lime Cordial",
     "aliases": [
       "Lime Cordial",
       "青柠浓缩糖浆",
@@ -1486,7 +1486,7 @@
     "id": "amaro-montenegro",
     "parent_id": "amaro",
     "name": "Amaro Montenegro",
-    "name_zh": "黑山阿马罗",
+    "name_zh": "Amaro Montenegro",
     "aliases": [
       "Montenegro",
       "蒙特内格罗阿马罗"
@@ -1500,7 +1500,7 @@
     "id": "italicus-rosolio-di-bergamotto",
     "parent_id": null,
     "name": "Italicus Rosolio di Bergamotto",
-    "name_zh": "意塔利库斯佛手柑利口酒",
+    "name_zh": "Italicus Rosolio di Bergamotto",
     "aliases": [
       "Italicus",
       "佛手柑利口酒"
@@ -1514,10 +1514,10 @@
     "id": "cocchi-aperitivo-americano",
     "parent_id": "fortified-wine",
     "name": "Cocchi Americano",
-    "name_zh": "科奇美式开胃酒",
+    "name_zh": "Cocchi Americano",
     "aliases": [
       "Cocchi Aperitivo Americano",
-      "科奇白开胃酒"
+      "科奇开胃酒"
     ],
     "category": "fortified-wine",
     "abv": 16.5,
@@ -1585,7 +1585,7 @@
     "id": "malort",
     "parent_id": "amaro",
     "name": "Jeppson's Malört",
-    "name_zh": "马洛特草本苦酒",
+    "name_zh": "Jeppson's Malört",
     "aliases": [
       "Malört",
       "芝加哥苦酒"
@@ -1599,7 +1599,7 @@
     "id": "domaine-la-boheme-gentiane-extra-bitter-aperitif",
     "parent_id": "gentian-liqueur",
     "name": "Gentiane Extra Bitter Aperitif",
-    "name_zh": "极苦龙胆开胃酒",
+    "name_zh": "Gentiane Extra Bitter Aperitif",
     "aliases": [
       "Salers Gentiane",
       "龙胆开胃酒"
@@ -1613,7 +1613,7 @@
     "id": "salers",
     "parent_id": "gentian-liqueur",
     "name": "Salers Gentiane",
-    "name_zh": "萨莱尔龙胆酒",
+    "name_zh": "Salers Gentiane",
     "aliases": [
       "Salers"
     ],
@@ -1626,7 +1626,7 @@
     "id": "ancho-reyes",
     "parent_id": null,
     "name": "Ancho Reyes",
-    "name_zh": "安丘辣椒利口酒",
+    "name_zh": "Ancho Reyes",
     "aliases": [
       "墨西哥辣椒利口酒",
       "Ancho Chile Liqueur"
@@ -1712,7 +1712,7 @@
     "id": "underberg",
     "parent_id": "bitters",
     "name": "Underberg",
-    "name_zh": "温德伯格草本苦酒",
+    "name_zh": "Underberg",
     "aliases": [
       "德国草本苦精"
     ],
@@ -1753,7 +1753,7 @@
     "id": "batter",
     "parent_id": null,
     "name": "Hot Buttered Rum Batter",
-    "name_zh": "香料黄油面糊",
+    "name_zh": "香料黄油基底",
     "aliases": [
       "香料黄油基底",
       "Spiced Butter Batter"
@@ -1793,7 +1793,7 @@
     "id": "gardenia-mix",
     "parent_id": null,
     "name": "Gardenia Mix",
-    "name_zh": "加德尼亚黄油蜂蜜糖浆",
+    "name_zh": "Gardenia Mix",
     "aliases": [
       "Gardenia Mix",
       "Donn's Gardenia Mix",
@@ -1936,7 +1936,7 @@
     "id": "bigallet-china-china",
     "parent_id": "amaro",
     "name": "Bigallet China-China",
-    "name_zh": "比加莱金鸡纳橙苦酒",
+    "name_zh": "Bigallet China-China",
     "aliases": [
       "China-China Amer",
       "金鸡纳利口酒"
@@ -1950,7 +1950,7 @@
     "id": "becherovka",
     "parent_id": "amaro",
     "name": "Becherovka",
-    "name_zh": "贝赫洛夫卡草本酒",
+    "name_zh": "Becherovka",
     "aliases": [
       "捷克温泉草本酒"
     ],
@@ -2057,7 +2057,7 @@
     "id": "fish-sauce-syrup",
     "parent_id": null,
     "name": "Fish Sauce Syrup",
-    "name_zh": "鱼露风味糖浆",
+    "name_zh": "Fish Sauce Syrup",
     "aliases": [
       "咸鲜鱼露糖浆"
     ],
@@ -2083,7 +2083,7 @@
     "id": "swedish-punsch",
     "parent_id": null,
     "name": "Swedish Punsch",
-    "name_zh": "瑞典潘趣酒",
+    "name_zh": "Swedish Punsch",
     "aliases": [
       "巴达维亚潘趣酒",
       "Kronan Punsch"
@@ -2113,7 +2113,7 @@
     "id": "spiced-brown-nectar",
     "parent_id": null,
     "name": "Spiced Brown Nectar",
-    "name_zh": "香料红糖蜜",
+    "name_zh": "Spiced Brown Nectar",
     "aliases": [
       "香料焦糖糖浆"
     ],
@@ -2139,7 +2139,7 @@
     "id": "genepy",
     "parent_id": "amaro",
     "name": "Génépy",
-    "name_zh": "阿尔卑斯热内皮草本酒",
+    "name_zh": "Génépy",
     "aliases": [
       "Genepi",
       "艾蒿利口酒"
@@ -2166,7 +2166,7 @@
     "id": "hot-honey-clove-syrup",
     "parent_id": null,
     "name": "Hot Honey-Clove Syrup",
-    "name_zh": "辣味丁香蜂蜜糖浆",
+    "name_zh": "Hot Honey-Clove Syrup",
     "aliases": [
       "辛辣蜂蜜糖浆"
     ],
@@ -2179,7 +2179,7 @@
     "id": "aperitivo-cappelletti",
     "parent_id": "amaro",
     "name": "Cappelletti Aperitivo",
-    "name_zh": "卡佩莱蒂红开胃酒",
+    "name_zh": "Cappelletti Aperitivo",
     "aliases": [
       "Cappelletti"
     ],
@@ -2232,7 +2232,7 @@
     "id": "sanbitter",
     "parent_id": null,
     "name": "Sanbittèr",
-    "name_zh": "圣必得无酒精红苦汽水",
+    "name_zh": "Sanbittèr",
     "aliases": [
       "意式无酒精苦味汽水"
     ],
@@ -2260,7 +2260,7 @@
     "id": "pasubio",
     "parent_id": "amaro",
     "name": "Pasubio Vino Amaro",
-    "name_zh": "帕苏比奥蓝莓阿马罗",
+    "name_zh": "Pasubio Vino Amaro",
     "aliases": [
       "Pasubio"
     ],
@@ -2286,7 +2286,7 @@
     "id": "amargo-vallet",
     "parent_id": "amaro",
     "name": "Amargo-Vallet",
-    "name_zh": "瓦莱特墨西哥苦酒",
+    "name_zh": "Amargo-Vallet",
     "aliases": [
       "墨西哥安格仕阿马罗"
     ],
@@ -2462,10 +2462,9 @@
     "id": "pimms-1",
     "parent_id": null,
     "name": "Pimm's No. 1",
-    "name_zh": "皮姆一号利口酒",
+    "name_zh": "飘仙一号",
     "aliases": [
-      "Pimm's #1",
-      "飘仙一号"
+      "Pimm's #1"
     ],
     "category": "liqueur",
     "abv": 25,
@@ -2517,7 +2516,7 @@
     "id": "spiced-wine-syrup",
     "parent_id": null,
     "name": "Spiced Wine Syrup",
-    "name_zh": "香料红酒糖浆",
+    "name_zh": "Spiced Wine Syrup",
     "aliases": [
       "热红酒浓缩糖浆"
     ],
@@ -2571,7 +2570,7 @@
     "id": "amaro-ramazzotti",
     "parent_id": "amaro",
     "name": "Amaro Ramazzotti",
-    "name_zh": "拉马佐蒂阿马罗",
+    "name_zh": "Amaro Ramazzotti",
     "aliases": [
       "Ramazzotti"
     ],
@@ -2624,7 +2623,7 @@
     "id": "arrack",
     "parent_id": "sugarcane-based-spirits",
     "name": "Batavia Arrack",
-    "name_zh": "巴达维亚亚力克酒",
+    "name_zh": "Batavia Arrack",
     "aliases": [
       "Arrack",
       "爪哇甘蔗烈酒"
@@ -2638,7 +2637,7 @@
     "id": "chinola-passionfruit",
     "parent_id": null,
     "name": "Chinola Passion Fruit Liqueur",
-    "name_zh": "奇诺拉百香果利口酒",
+    "name_zh": "Chinola Passion Fruit Liqueur",
     "aliases": [
       "Chinola"
     ],
@@ -2678,7 +2677,7 @@
     "id": "strawberry-shrub-syrup",
     "parent_id": null,
     "name": "Strawberry Shrub",
-    "name_zh": "草莓醋饮糖浆",
+    "name_zh": "Strawberry Shrub",
     "aliases": [
       "草莓 Shrub"
     ],
@@ -2759,7 +2758,7 @@
     "id": "bouquet-bitters",
     "parent_id": "bitters",
     "name": "Bouquet Bitters",
-    "name_zh": "花束芳香苦精",
+    "name_zh": "Bouquet Bitters",
     "aliases": [
       "花香苦精"
     ],
@@ -2772,7 +2771,7 @@
     "id": "pelinkovac",
     "parent_id": "amaro",
     "name": "Pelinkovac",
-    "name_zh": "佩林科瓦茨艾草苦酒",
+    "name_zh": "Pelinkovac",
     "aliases": [
       "克罗地亚苦酒"
     ],
@@ -2824,7 +2823,7 @@
     "id": "aveze",
     "parent_id": "gentian-liqueur",
     "name": "Avèze Gentiane",
-    "name_zh": "阿韦兹龙胆开胃酒",
+    "name_zh": "Avèze Gentiane",
     "aliases": [
       "Aveze"
     ],

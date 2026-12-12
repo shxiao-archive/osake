@@ -41,9 +41,11 @@ function TreeNodeCard({
               <span className="font-serif-zh text-sm font-semibold text-primary hover:text-amber">
                 {ingredient.name_zh}
               </span>
-              <span className="font-serif-en text-xs italic text-secondary">
-                {ingredient.name}
-              </span>
+              {ingredient.name_zh !== ingredient.name && (
+                <span className="font-serif-en text-xs italic text-secondary">
+                  {ingredient.name}
+                </span>
+              )}
               {ingredient.abv > 0 && (
                 <span className="tabular-nums rounded bg-canvas px-1.5 py-0.5 text-[10.5px] text-muted">
                   {ingredient.abv}% ABV
@@ -292,9 +294,11 @@ export function IngredientsView({
                     <h3 className="font-serif-zh text-base font-semibold text-primary hover:text-amber">
                       {ing.name_zh}
                     </h3>
-                    <p className="font-serif-en text-xs italic text-secondary">
-                      {ing.name}
-                    </p>
+                    {ing.name_zh !== ing.name && (
+                      <p className="font-serif-en text-xs italic text-secondary">
+                        {ing.name}
+                      </p>
+                    )}
                   </Link>
                 </div>
 

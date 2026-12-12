@@ -103,7 +103,7 @@ export function computeRecipeFingerprint(
   return `${method}|${tokens.join("+")}`;
 }
 
-const HAS_CJK = /[一-鿿]/;
+const MECHANICAL_ZH_SUFFIX = /(\s特调$|^[A-Za-z0-9].*（[\u4e00-\u9fff]+）$)/;
 const MAX_HISTORY_YEAR = new Date().getFullYear();
 const COPY_TYPOS = ["装饰装饰", "曲库"];
 
@@ -132,7 +132,10 @@ export function validateDataset(
   const hasChildren = new Set(ingredients.map((i) => i.parent_id).filter(Boolean));
 
   for (const ing of ingredients) {
-    if (!HAS_CJK.test(ing.name_zh)) errors.push(`Ingredient "${ing.id}" has untranslated name_zh "${ing.name_zh}"`);
+    if (!ing.name_zh.trim()) errors.push(`Ingredient "${ing.id}" has empty name_zh`);
+    if (MECHANICAL_ZH_SUFFIX.test(ing.name_zh)) {
+      errors.push(`Ingredient "${ing.id}" has mechanical suffix in name_zh "${ing.name_zh}"`);
+    }
     if (!used.has(ing.id) && !hasChildren.has(ing.id)) {
       errors.push(`Ingredient "${ing.id}" is an orphan (unused and has no children)`);
     }
@@ -159,7 +162,13 @@ export function validateDataset(
   const fingerprints = new Map<string, string>();
   const recipeIds = new Set<string>();
   for (const c of cocktails) {
-    if (!HAS_CJK.test(c.name_zh)) errors.push(`Cocktail "${c.id}" has untranslated name_zh "${c.name_zh}"`);
+    if (!c.name_zh.trim()) errors.push(`Cocktail "${c.id}" has empty name_zh`);
+    if (MECHANICAL_ZH_SUFFIX.test(c.name_zh)) {
+      errors.push(`Cocktail "${c.id}" has mechanical suffix in name_zh "${c.name_zh}"`);
+    }
+    if (c.name.includes("\u00a0") || c.name_zh.includes("\u00a0")) {
+      errors.push(`Cocktail "${c.id}" contains non-breaking space in name`);
+    }
     if (c.base_spirit_id && !ingMap.has(c.base_spirit_id)) {
       errors.push(`Cocktail "${c.id}" references missing base_spirit_id "${c.base_spirit_id}"`);
     }

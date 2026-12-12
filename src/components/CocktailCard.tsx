@@ -119,9 +119,11 @@ export function CocktailCard({
           <h3 className="font-serif-zh truncate text-[16px] font-semibold text-primary transition-colors group-hover:text-amber">
             {cocktail.name_zh}
           </h3>
-          <p className="font-serif-en truncate text-[13px] italic text-secondary">
-            {cocktail.name}
-          </p>
+          {cocktail.name_zh !== cocktail.name && (
+            <p className="font-serif-en truncate text-[13px] italic text-secondary">
+              {cocktail.name}
+            </p>
+          )}
         </Link>
 
         {/* Metadata line */}

@@ -97,7 +97,7 @@ export const GLASS_LABELS: Record<GlassType, string> = {
   martini: "马天尼杯",
   highball: "高球杯",
   collins: "柯林斯杯",
-  "nick-and-nora": "尼克与诺拉杯",
+  "nick-and-nora": "Nick & Nora 杯",
   flute: "笛形香槟杯",
   "copper-mug": "铜杯",
   hurricane: "飓风杯",

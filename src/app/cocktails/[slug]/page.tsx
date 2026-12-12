@@ -30,7 +30,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cocktail = await loadCocktailBySlug((await params).slug);
   if (!cocktail) return { title: "未找到该款鸡尾酒" };
-  const title = `${cocktail.name_zh} ${cocktail.name} 配方`;
+  const displayName =
+    cocktail.name_zh === cocktail.name ? cocktail.name : `${cocktail.name_zh} ${cocktail.name}`;
+  const title = `${displayName} 配方`;
   const description = cocktail.description_zh.slice(0, 150);
   return {
     title,
@@ -41,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url: `/cocktails/${cocktail.id}`,
-      images: [{ url: cocktail.image.url, alt: `${cocktail.name_zh} ${cocktail.name}` }],
+      images: [{ url: cocktail.image.url, alt: displayName }],
     },
   };
 }
@@ -52,7 +54,8 @@ function recipeJsonLd(cocktail: Cocktail, ingredients: Ingredient[]) {
   const json = {
     "@context": "https://schema.org",
     "@type": "Recipe",
-    name: `${cocktail.name_zh} ${cocktail.name}`,
+    name:
+      cocktail.name_zh === cocktail.name ? cocktail.name : `${cocktail.name_zh} ${cocktail.name}`,
     alternateName: cocktail.aliases,
     description: cocktail.description_zh,
     image: [new URL(cocktail.image.url, SITE_URL).toString()],
@@ -127,7 +130,11 @@ export default async function CocktailDetailPage({ params }: Props) {
             <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-subtle bg-surface">
               <img
                 src={cocktail.image.url}
-                alt={`${cocktail.name_zh} ${cocktail.name}`}
+                alt={
+                  cocktail.name_zh === cocktail.name
+                    ? cocktail.name
+                    : `${cocktail.name_zh} ${cocktail.name}`
+                }
                 className="h-full w-full object-cover"
               />
               <div
@@ -148,10 +155,17 @@ export default async function CocktailDetailPage({ params }: Props) {
               <h1 className="font-serif-zh text-3xl font-semibold text-primary sm:text-4xl">
                 {cocktail.name_zh}
               </h1>
-              <p className="font-serif-en mt-1 text-xl italic text-secondary">{cocktail.name}</p>
-              {cocktail.aliases.length > 0 && (
-                <p className="mt-1 text-xs text-muted">别名：{cocktail.aliases.join(" / ")}</p>
+              {cocktail.name_zh !== cocktail.name && (
+                <p className="font-serif-en mt-1 text-xl italic text-secondary">{cocktail.name}</p>
               )}
+              {(() => {
+                const visibleAliases = cocktail.aliases.filter(
+                  (a) => a !== cocktail.name && a !== cocktail.name_zh
+                );
+                return visibleAliases.length > 0 ? (
+                  <p className="mt-1 text-xs text-muted">别名：{visibleAliases.join(" / ")}</p>
+                ) : null;
+              })()}
             </div>
 
             <p className="text-sm leading-relaxed text-primary/90">{cocktail.description_zh}</p>
