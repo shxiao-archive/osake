@@ -26,10 +26,9 @@ import type {
 } from "../src/types/cocktail";
 
 const ROOT = process.cwd();
-const BA_COCKTAILS_DIR =
-  process.env.BAR_ASSISTANT_DATA_DIR
-    ? path.join(process.env.BAR_ASSISTANT_DATA_DIR, "cocktails")
-    : "C:\\Users\\SHX\\.gemini\\antigravity\\brain\\e156f123-8eda-4682-8b88-88941b1f9a05\\scratch\\bar-assistant-data\\data\\cocktails";
+const BA_COCKTAILS_DIR = process.env.BAR_ASSISTANT_DATA_DIR
+  ? path.join(process.env.BAR_ASSISTANT_DATA_DIR, "cocktails")
+  : path.join(ROOT, ".tmp", "bar-assistant-data", "data", "cocktails");
 
 const PUBLIC_IMG_DIR = path.join(ROOT, "public", "images", "cocktails");
 const CKT_IMPORTED_PATH = path.join(ROOT, "src", "data", "cocktails-imported.json");

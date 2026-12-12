@@ -21,7 +21,7 @@ import type {
 
 const SCRATCH_DATA =
   process.env.BAR_ASSISTANT_DATA_DIR ??
-  "C:\\Users\\SHX\\.gemini\\antigravity\\brain\\e156f123-8eda-4682-8b88-88941b1f9a05\\scratch\\bar-assistant-data\\data";
+  path.join(process.cwd(), ".tmp", "bar-assistant-data", "data");
 
 const PUBLIC_IMG_DIR = path.join(process.cwd(), "public", "images", "cocktails");
 const TARGET_NEW_COCKTAILS = 218; // 42 curated + 218 imported = 260 MVP cocktails
