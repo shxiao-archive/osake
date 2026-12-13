@@ -87,13 +87,24 @@ export const loadIngredients = cache(async (): Promise<{
   }
 });
 
+let cachedResolvedBase: string | undefined;
+let cachedResolvedCocktails: Cocktail[] | null = null;
+
 function withResolvedImages(cocktails: Cocktail[]): Cocktail[] {
   const base = getImageBaseUrl();
   if (!base) return cocktails;
-  return cocktails.map((c) => ({
+  if (cocktails === COCKTAILS && cachedResolvedCocktails && cachedResolvedBase === base) {
+    return cachedResolvedCocktails;
+  }
+  const resolved = cocktails.map((c) => ({
     ...c,
     image: { ...c.image, url: resolveImageUrl(c.image.url, base) },
   }));
+  if (cocktails === COCKTAILS) {
+    cachedResolvedBase = base;
+    cachedResolvedCocktails = resolved;
+  }
+  return resolved;
 }
 
 export const loadCocktails = cache(async (): Promise<{

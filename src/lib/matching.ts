@@ -10,8 +10,14 @@ import type {
   RecipeSummary,
 } from "@/types/cocktail";
 
+const ingredientMapCache = new WeakMap<IngredientSummary[], IngredientMap>();
+
 export function toIngredientMap(ingredients: IngredientSummary[]): IngredientMap {
-  return Object.fromEntries(ingredients.map((i) => [i.id, i]));
+  const cached = ingredientMapCache.get(ingredients);
+  if (cached) return cached;
+  const map = Object.fromEntries(ingredients.map((i) => [i.id, i]));
+  ingredientMapCache.set(ingredients, map);
+  return map;
 }
 
 /**
