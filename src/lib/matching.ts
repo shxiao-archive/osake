@@ -312,9 +312,33 @@ export function filterCocktails<C extends CocktailSummary>(
 
 const GENERIC_TAGS = new Set(["经典", "IBA 官方", "现代经典"]);
 
+function getRootIngredientId(
+  ingredientId: string,
+  ingredientMap: IngredientMap
+): string {
+  let current = ingredientMap[ingredientId];
+  let root = ingredientId;
+  for (let depth = 0; depth < 16 && current?.parent_id; depth++) {
+    root = current.parent_id;
+    current = ingredientMap[root];
+  }
+  return root;
+}
+
+function compareRelatedEntry<C extends CocktailSummary>(
+  a: { cocktail: C; score: number },
+  b: { cocktail: C; score: number }
+): number {
+  if (Math.abs(b.score - a.score) > 1e-6) return b.score - a.score;
+  const featDiff = Number(Boolean(b.cocktail.featured)) - Number(Boolean(a.cocktail.featured));
+  if (featDiff !== 0) return featDiff;
+  return a.cocktail.id.localeCompare(b.cocktail.id);
+}
+
 /**
  * Ranks related cocktails by weighted similarity across non-pantry ingredients,
  * ingredient ancestry, flavor notes, base spirit, method, category, and tags.
+ * Uses zero per-candidate Set/Array allocations so static generation stays fast on low-memory hosts.
  */
 export function findRelatedCocktails<C extends CocktailSummary>(
   target: C,
@@ -325,73 +349,68 @@ export function findRelatedCocktails<C extends CocktailSummary>(
   if (limit <= 0) return [];
   const targetRecipe = getDefaultRecipe(target);
 
-  const getCoreIngredients = (c: CocktailSummary) => {
-    const recipe = getDefaultRecipe(c);
-    const ids = new Set<string>();
-    const parents = new Set<string>();
-    for (const ri of recipe.ingredients) {
-      if (ri.is_optional) continue;
-      const ing = ingredientMap[ri.ingredient_id];
-      if (ing?.is_pantry) continue;
-      ids.add(ri.ingredient_id);
-      if (ing?.parent_id) parents.add(ing.parent_id);
-    }
-    return { ids, parents };
-  };
+  const targetIngIds = new Set<string>();
+  const targetParents = new Set<string>();
+  for (const ri of targetRecipe.ingredients) {
+    if (ri.is_optional) continue;
+    const ing = ingredientMap[ri.ingredient_id];
+    if (ing?.is_pantry) continue;
+    targetIngIds.add(ri.ingredient_id);
+    if (ing?.parent_id) targetParents.add(ing.parent_id);
+  }
 
-  const targetIng = getCoreIngredients(target);
   const targetFlavors = new Set(target.flavor_notes);
   const targetTags = new Set(target.tags.filter((t) => !GENERIC_TAGS.has(t)));
   const targetBaseRoot = target.base_spirit_id
-    ? getAncestorIds(target.base_spirit_id, ingredientMap).at(-1) ?? target.base_spirit_id
+    ? getRootIngredientId(target.base_spirit_id, ingredientMap)
     : null;
 
-  const scored: { cocktail: C; score: number }[] = [];
+  const top: { cocktail: C; score: number }[] = [];
 
-  for (const candidate of allCocktails) {
+  for (let i = 0; i < allCocktails.length; i++) {
+    const candidate = allCocktails[i];
     if (candidate.id === target.id) continue;
     const candRecipe = getDefaultRecipe(candidate);
-    const candIng = getCoreIngredients(candidate);
 
     let score = 0;
+    let candCoreCount = 0;
+    let exactIngMatches = 0;
 
     // 1. Exact shared core ingredients (+3.0) and shared parent lineage (+1.2)
-    let exactIngMatches = 0;
-    for (const id of candIng.ids) {
-      if (targetIng.ids.has(id)) {
+    for (let j = 0; j < candRecipe.ingredients.length; j++) {
+      const ri = candRecipe.ingredients[j];
+      if (ri.is_optional) continue;
+      const ing = ingredientMap[ri.ingredient_id];
+      if (ing?.is_pantry) continue;
+      candCoreCount += 1;
+
+      if (targetIngIds.has(ri.ingredient_id)) {
         score += 3.0;
         exactIngMatches += 1;
       } else {
-        const parentId = ingredientMap[id]?.parent_id;
-        if (parentId && (targetIng.ids.has(parentId) || targetIng.parents.has(parentId))) {
+        const parentId = ing?.parent_id;
+        if (
+          (parentId && (targetIngIds.has(parentId) || targetParents.has(parentId))) ||
+          targetParents.has(ri.ingredient_id)
+        ) {
           score += 1.2;
         }
       }
     }
-    for (const id of targetIng.ids) {
-      if (candIng.ids.has(id)) continue;
-      const parentId = ingredientMap[id]?.parent_id;
-      if (parentId && candIng.ids.has(parentId)) {
-        score += 1.2;
-      }
-    }
 
     // 2. Shared flavor notes (+2.0 each)
-    for (const f of candidate.flavor_notes) {
-      if (targetFlavors.has(f)) score += 2.0;
+    for (let j = 0; j < candidate.flavor_notes.length; j++) {
+      if (targetFlavors.has(candidate.flavor_notes[j])) score += 2.0;
     }
 
     // 3. Base spirit (+2.5 exact, +1.5 same root spirit)
     if (target.base_spirit_id && candidate.base_spirit_id) {
       if (candidate.base_spirit_id === target.base_spirit_id) {
         score += 2.5;
-      } else {
-        const candBaseRoot =
-          getAncestorIds(candidate.base_spirit_id, ingredientMap).at(-1) ??
-          candidate.base_spirit_id;
-        if (candBaseRoot === targetBaseRoot) {
-          score += 1.5;
-        }
+      } else if (
+        getRootIngredientId(candidate.base_spirit_id, ingredientMap) === targetBaseRoot
+      ) {
+        score += 1.5;
       }
     } else if (!target.base_spirit_id && !candidate.base_spirit_id) {
       score += 2.5;
@@ -402,30 +421,29 @@ export function findRelatedCocktails<C extends CocktailSummary>(
     if (candidate.category === target.category) score += 1.0;
 
     // 5. Shared specific tags (+0.4 each)
-    for (const tag of candidate.tags) {
-      if (targetTags.has(tag)) score += 0.4;
+    for (let j = 0; j < candidate.tags.length; j++) {
+      if (targetTags.has(candidate.tags[j])) score += 0.4;
     }
 
-    // Jaccard bonus on core ingredients so tight matches rank ahead of kitchen-sink recipes
-    const unionSize = targetIng.ids.size + candIng.ids.size - exactIngMatches;
+    // Jaccard bonus on core ingredients so tight matches rank ahead of sprawling recipes
+    const unionSize = targetIngIds.size + candCoreCount - exactIngMatches;
     if (unionSize > 0 && exactIngMatches > 0) {
       score += (exactIngMatches / unionSize) * 1.5;
     }
 
-    if (score > 0) {
-      scored.push({ cocktail: candidate, score });
+    if (score <= 0) continue;
+
+    const entry = { cocktail: candidate, score };
+    if (top.length < limit) {
+      top.push(entry);
+      top.sort(compareRelatedEntry);
+    } else if (compareRelatedEntry(entry, top[limit - 1]) < 0) {
+      top[limit - 1] = entry;
+      top.sort(compareRelatedEntry);
     }
   }
 
-  return scored
-    .sort((a, b) => {
-      if (Math.abs(b.score - a.score) > 1e-6) return b.score - a.score;
-      const featDiff = Number(Boolean(b.cocktail.featured)) - Number(Boolean(a.cocktail.featured));
-      if (featDiff !== 0) return featDiff;
-      return a.cocktail.id.localeCompare(b.cocktail.id);
-    })
-    .slice(0, limit)
-    .map((s) => s.cocktail);
+  return top.map((s) => s.cocktail);
 }
 
 /**
