@@ -8,14 +8,21 @@ import { INITIAL_FILTERS, parseFilters, serializeFilters } from "../src/lib/filt
 import { formatAmount, formatOz } from "../src/lib/format";
 import { resolveImageUrl } from "../src/lib/images";
 import {
+  buildBarSyncUrl,
+  decodeBarSyncPayload,
+  encodeBarSyncPayload,
+} from "../src/lib/bar-sync";
+import {
   buildSatisfiedMap,
   computePurchaseRecommendations,
   createBarContext,
   evaluateCocktailMatch,
   filterCocktails,
+  findRelatedCocktails,
   getAncestorIds,
   getDefaultRecipe,
   getDescendantIds,
+  pickRandomCocktail,
 } from "../src/lib/matching";
 import {
   computeRecipeFingerprint,
@@ -341,5 +348,136 @@ describe("Image URL resolution (local vs R2)", () => {
       resolveImageUrl("https://other.cdn.example/a.webp", "https://img.osake.bar"),
       "https://other.cdn.example/a.webp"
     );
+  });
+});
+
+describe("Batch Scaling (formatAmount with servings)", () => {
+  it("scales ml, oz, dash, and barspoon linearly while keeping top unscaled", () => {
+    assert.equal(
+      formatAmount({ amount_ml: 30, amount_raw: 30, unit_raw: "ml" }, "ml", 4),
+      "120 ml"
+    );
+    assert.equal(
+      formatAmount({ amount_ml: 22.5, amount_raw: 0.75, unit_raw: "oz" }, "oz", 2),
+      "1½ oz"
+    );
+    assert.equal(
+      formatAmount({ amount_ml: 2, amount_raw: 2, unit_raw: "dash" }, "ml", 3),
+      "6 抖 (dash)"
+    );
+    assert.equal(
+      formatAmount({ amount_ml: 5, amount_raw: 1, unit_raw: "barspoon" }, "ml", 2),
+      "2 吧勺"
+    );
+    assert.equal(
+      formatAmount({ amount_ml: null, amount_raw: 1, unit_raw: "top" }, "ml", 4),
+      "注满 (Top)"
+    );
+  });
+});
+
+describe("Personal Journal Sanitization", () => {
+  it("sanitizes valid journal entries, rejects invalid ratings/ids, and keeps backward compat", () => {
+    const legacy = sanitizeUserState({
+      version: 1,
+      myBarIngredientIds: ["gin"],
+      favoriteCocktailIds: [],
+    });
+    assert.ok(legacy);
+    assert.deepEqual(legacy.journal, {});
+
+    const state = sanitizeUserState(
+      {
+        version: 1,
+        myBarIngredientIds: [],
+        favoriteCocktailIds: [],
+        journal: {
+          negroni: {
+            made: true,
+            madeAt: "2026-12-13T00:00:00.000Z",
+            rating: 5,
+            note: "  金巴利减 5ml 更顺口  ",
+            updatedAt: "2026-12-13T00:00:00.000Z",
+          },
+          "whiskey-sour": {
+            made: false,
+            rating: 9, // invalid -> dropped, and no note/made -> entry dropped
+            note: "   ",
+            updatedAt: "2026-12-13T00:00:00.000Z",
+          },
+          "bad id!": { made: true, updatedAt: "" },
+          "ghost-drink": { made: true, updatedAt: "" },
+        },
+      },
+      {
+        cocktailIds: new Set(COCKTAILS.map((c) => c.id)),
+      }
+    );
+    assert.ok(state?.journal);
+    assert.deepEqual(Object.keys(state.journal), ["negroni"]);
+    assert.equal(state.journal.negroni.made, true);
+    assert.equal(state.journal.negroni.rating, 5);
+    assert.equal(state.journal.negroni.note, "金巴利减 5ml 更顺口");
+  });
+});
+
+describe("Cross-device Bar Sync Encoding", () => {
+  it("round-trips ingredient IDs and ignorePantry via sync code and full URL", () => {
+    const ids = ["london-dry-gin", "campari", "sweet-vermouth"];
+    const code = encodeBarSyncPayload(ids, false);
+    assert.ok(code.startsWith("v1."));
+
+    const validSet = new Set(INGREDIENTS.map((i) => i.id));
+    const fromCode = decodeBarSyncPayload(code, validSet);
+    assert.ok(fromCode);
+    assert.deepEqual(fromCode.ingredientIds, [...ids].sort());
+    assert.equal(fromCode.ignorePantry, false);
+    assert.equal(fromCode.droppedCount, 0);
+
+    const url = buildBarSyncUrl("https://osake.shxiao.xyz/", ids, true);
+    assert.ok(url.startsWith("https://osake.shxiao.xyz/my-bar#sync=v1."));
+    const fromUrl = decodeBarSyncPayload(url, validSet);
+    assert.ok(fromUrl);
+    assert.deepEqual(fromUrl.ingredientIds, [...ids].sort());
+    assert.equal(fromUrl.ignorePantry, true);
+  });
+
+  it("drops unknown IDs and rejects malformed sync strings", () => {
+    const code = encodeBarSyncPayload(["gin", "nonexistent-bottle"], true);
+    const decoded = decodeBarSyncPayload(code, new Set(["gin"]));
+    assert.ok(decoded);
+    assert.deepEqual(decoded.ingredientIds, ["gin"]);
+    assert.equal(decoded.droppedCount, 1);
+
+    assert.equal(decodeBarSyncPayload("not-a-valid-code"), null);
+    assert.equal(decodeBarSyncPayload("v1.%%%invalid%%%"), null);
+  });
+});
+
+describe("Related Cocktails Scoring & Random Picker", () => {
+  it("recommends closely related cocktails for Negroni without including itself", () => {
+    const negroni = COCKTAIL_MAP["negroni"];
+    assert.ok(negroni);
+    const related = findRelatedCocktails(negroni, COCKTAILS, INGREDIENT_MAP, 4);
+    assert.equal(related.length, 4);
+    assert.ok(related.every((c) => c.id !== "negroni"));
+    // Top recommendations for Negroni should share Campari/Sweet Vermouth/bittersweet profile
+    const topIds = related.map((c) => c.id);
+    assert.ok(
+      related.some((c) => c.flavor_notes.includes("bittersweet")),
+      `Expected bittersweet neighbors for Negroni, got: ${topIds.join(", ")}`
+    );
+  });
+
+  it("picks a random cocktail while avoiding immediate repeats", () => {
+    assert.equal(pickRandomCocktail([]), null);
+    const single = [COCKTAILS[0]];
+    assert.equal(pickRandomCocktail(single, single[0].id)?.id, single[0].id);
+
+    const pair = [COCKTAILS[0], COCKTAILS[1]];
+    for (let i = 0; i < 10; i++) {
+      const picked = pickRandomCocktail(pair, pair[0].id, () => i / 10);
+      assert.equal(picked?.id, pair[1].id);
+    }
   });
 });

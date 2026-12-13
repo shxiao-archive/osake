@@ -128,12 +128,21 @@ export interface Cocktail {
   featured?: boolean;
 }
 
+export interface CocktailJournalEntry {
+  made: boolean;
+  madeAt?: string;
+  rating?: number; // 1..5
+  note?: string;
+  updatedAt: string;
+}
+
 export interface UserState {
   version: 1;
   unit: DisplayUnit;
   ignorePantry: boolean;
   myBarIngredientIds: string[];
   favoriteCocktailIds: string[];
+  journal?: Record<string, CocktailJournalEntry>;
   updatedAt: string;
 }
 

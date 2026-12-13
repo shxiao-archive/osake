@@ -22,29 +22,33 @@ export function formatOz(ml: number): string {
 }
 
 /**
- * Formats a recipe ingredient amount according to the user's preferred display unit (ml / oz).
- * Non-liquid units (dash, barspoon, piece, drop, top) stay in their natural bar measure.
+ * Formats a recipe ingredient amount according to the user's preferred display unit (ml / oz)
+ * and optional batch multiplier (servings).
+ * Non-liquid units (dash, barspoon, piece, drop) scale linearly; `top` stays unscaled.
  */
 export function formatAmount(
   item: Pick<RecipeIngredient, "amount_ml" | "amount_raw" | "unit_raw">,
-  unit: DisplayUnit
+  unit: DisplayUnit,
+  servings = 1
 ): string {
+  const scale = Number.isFinite(servings) && servings > 0 ? servings : 1;
   switch (item.unit_raw) {
     case "dash":
-      return `${formatNumber(item.amount_raw)} 抖 (dash)`;
+      return `${formatNumber(item.amount_raw * scale)} 抖 (dash)`;
     case "drop":
-      return `${formatNumber(item.amount_raw)} 滴 (drop)`;
+      return `${formatNumber(item.amount_raw * scale)} 滴 (drop)`;
     case "barspoon":
-      return `${formatNumber(item.amount_raw)} 吧勺`;
+      return `${formatNumber(item.amount_raw * scale)} 吧勺`;
     case "piece":
-      return `${formatNumber(item.amount_raw)} 份`;
+      return `${formatNumber(item.amount_raw * scale)} 份`;
     case "top":
       return "注满 (Top)";
     default: {
       if (item.amount_ml === null) {
-        return `${formatNumber(item.amount_raw)} ${item.unit_raw}`;
+        return `${formatNumber(item.amount_raw * scale)} ${item.unit_raw}`;
       }
-      return unit === "ml" ? `${formatNumber(item.amount_ml)} ml` : formatOz(item.amount_ml);
+      const totalMl = item.amount_ml * scale;
+      return unit === "ml" ? `${formatNumber(totalMl)} ml` : formatOz(totalMl);
     }
   }
 }

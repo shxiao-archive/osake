@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Check,
   ChevronDown,
   ChevronRight,
+  Dices,
+  Link2,
   Plus,
   Search,
   Sparkles,
@@ -14,9 +16,12 @@ import {
   X,
 } from "lucide-react";
 import { BackupControls } from "@/components/BackupControls";
+import { BarSyncModal } from "@/components/BarSyncModal";
 import { CocktailCard } from "@/components/CocktailCard";
+import { RandomPickerModal } from "@/components/RandomPickerModal";
 import { useCatalog } from "@/context/CatalogContext";
 import { useUserState } from "@/context/UserStateContext";
+import { decodeBarSyncPayload, type DecodedBarSync } from "@/lib/bar-sync";
 import {
   CATEGORY_META,
   CATEGORY_ORDER,
@@ -140,6 +145,30 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
   );
   const [mobilePane, setMobilePane] = useState<"picker" | "results">("picker");
   const [expandedRecId, setExpandedRecId] = useState<string | null>(null);
+  const [syncOpen, setSyncOpen] = useState(false);
+  const [incomingSync, setIncomingSync] = useState<DecodedBarSync | null>(null);
+  const [randomOpen, setRandomOpen] = useState(false);
+
+  const validIngredientIds = useMemo(
+    () => new Set(ingredients.map((i) => i.id)),
+    [ingredients]
+  );
+
+  // Detect `#sync=...` hash when opening a cross-device bar sync link.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || !hash.includes("sync=")) return;
+    const decoded = decodeBarSyncPayload(hash, validIngredientIds);
+    if (decoded) {
+      setIncomingSync(decoded);
+      setSyncOpen(true);
+    }
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search
+    );
+  }, [validIngredientIds]);
 
   const selectedSet = useMemo(
     () => new Set(hydrated ? state.myBarIngredientIds : []),
@@ -187,6 +216,28 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
           <h1 className="font-serif-zh text-2xl font-semibold text-primary">
             我的酒柜
           </h1>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setRandomOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-accent-border bg-amber/12 px-3 py-1.5 text-xs font-medium text-amber transition-colors hover:bg-amber/22"
+          >
+            <Dices className="h-3.5 w-3.5" />
+            今晚喝什么
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setIncomingSync(null);
+              setSyncOpen(true);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-subtle bg-surface px-3 py-1.5 text-xs text-secondary transition-colors hover:border-accent-border hover:text-primary"
+          >
+            <Link2 className="h-3.5 w-3.5 text-amber" />
+            跨设备同步
+          </button>
         </div>
 
         {/* Mobile pane switcher */}
@@ -608,6 +659,20 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
           )}
         </section>
       </div>
+
+      <BarSyncModal
+        open={syncOpen}
+        incomingSync={incomingSync}
+        onClose={() => {
+          setSyncOpen(false);
+          setIncomingSync(null);
+        }}
+      />
+      <RandomPickerModal
+        open={randomOpen}
+        onClose={() => setRandomOpen(false)}
+        cocktails={cocktails}
+      />
     </div>
   );
 }

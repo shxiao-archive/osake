@@ -309,3 +309,143 @@ export function filterCocktails<C extends CocktailSummary>(
     }
   });
 }
+
+const GENERIC_TAGS = new Set(["经典", "IBA 官方", "现代经典"]);
+
+/**
+ * Ranks related cocktails by weighted similarity across non-pantry ingredients,
+ * ingredient ancestry, flavor notes, base spirit, method, category, and tags.
+ */
+export function findRelatedCocktails<C extends CocktailSummary>(
+  target: C,
+  allCocktails: C[],
+  ingredientMap: IngredientMap,
+  limit = 4
+): C[] {
+  if (limit <= 0) return [];
+  const targetRecipe = getDefaultRecipe(target);
+
+  const getCoreIngredients = (c: CocktailSummary) => {
+    const recipe = getDefaultRecipe(c);
+    const ids = new Set<string>();
+    const parents = new Set<string>();
+    for (const ri of recipe.ingredients) {
+      if (ri.is_optional) continue;
+      const ing = ingredientMap[ri.ingredient_id];
+      if (ing?.is_pantry) continue;
+      ids.add(ri.ingredient_id);
+      if (ing?.parent_id) parents.add(ing.parent_id);
+    }
+    return { ids, parents };
+  };
+
+  const targetIng = getCoreIngredients(target);
+  const targetFlavors = new Set(target.flavor_notes);
+  const targetTags = new Set(target.tags.filter((t) => !GENERIC_TAGS.has(t)));
+  const targetBaseRoot = target.base_spirit_id
+    ? getAncestorIds(target.base_spirit_id, ingredientMap).at(-1) ?? target.base_spirit_id
+    : null;
+
+  const scored: { cocktail: C; score: number }[] = [];
+
+  for (const candidate of allCocktails) {
+    if (candidate.id === target.id) continue;
+    const candRecipe = getDefaultRecipe(candidate);
+    const candIng = getCoreIngredients(candidate);
+
+    let score = 0;
+
+    // 1. Exact shared core ingredients (+3.0) and shared parent lineage (+1.2)
+    let exactIngMatches = 0;
+    for (const id of candIng.ids) {
+      if (targetIng.ids.has(id)) {
+        score += 3.0;
+        exactIngMatches += 1;
+      } else {
+        const parentId = ingredientMap[id]?.parent_id;
+        if (parentId && (targetIng.ids.has(parentId) || targetIng.parents.has(parentId))) {
+          score += 1.2;
+        }
+      }
+    }
+    for (const id of targetIng.ids) {
+      if (candIng.ids.has(id)) continue;
+      const parentId = ingredientMap[id]?.parent_id;
+      if (parentId && candIng.ids.has(parentId)) {
+        score += 1.2;
+      }
+    }
+
+    // 2. Shared flavor notes (+2.0 each)
+    for (const f of candidate.flavor_notes) {
+      if (targetFlavors.has(f)) score += 2.0;
+    }
+
+    // 3. Base spirit (+2.5 exact, +1.5 same root spirit)
+    if (target.base_spirit_id && candidate.base_spirit_id) {
+      if (candidate.base_spirit_id === target.base_spirit_id) {
+        score += 2.5;
+      } else {
+        const candBaseRoot =
+          getAncestorIds(candidate.base_spirit_id, ingredientMap).at(-1) ??
+          candidate.base_spirit_id;
+        if (candBaseRoot === targetBaseRoot) {
+          score += 1.5;
+        }
+      }
+    } else if (!target.base_spirit_id && !candidate.base_spirit_id) {
+      score += 2.5;
+    }
+
+    // 4. Same method (+1.0) & same category (+1.0)
+    if (candRecipe.method === targetRecipe.method) score += 1.0;
+    if (candidate.category === target.category) score += 1.0;
+
+    // 5. Shared specific tags (+0.4 each)
+    for (const tag of candidate.tags) {
+      if (targetTags.has(tag)) score += 0.4;
+    }
+
+    // Jaccard bonus on core ingredients so tight matches rank ahead of kitchen-sink recipes
+    const unionSize = targetIng.ids.size + candIng.ids.size - exactIngMatches;
+    if (unionSize > 0 && exactIngMatches > 0) {
+      score += (exactIngMatches / unionSize) * 1.5;
+    }
+
+    if (score > 0) {
+      scored.push({ cocktail: candidate, score });
+    }
+  }
+
+  return scored
+    .sort((a, b) => {
+      if (Math.abs(b.score - a.score) > 1e-6) return b.score - a.score;
+      const featDiff = Number(Boolean(b.cocktail.featured)) - Number(Boolean(a.cocktail.featured));
+      if (featDiff !== 0) return featDiff;
+      return a.cocktail.id.localeCompare(b.cocktail.id);
+    })
+    .slice(0, limit)
+    .map((s) => s.cocktail);
+}
+
+/**
+ * Picks a random cocktail from candidates, avoiding immediate repeat when >= 2 candidates exist.
+ */
+export function pickRandomCocktail<C extends CocktailSummary>(
+  candidates: C[],
+  excludeId?: string,
+  rng: () => number = Math.random
+): C | null {
+  if (candidates.length === 0) return null;
+  const pool =
+    excludeId && candidates.length > 1
+      ? candidates.filter((c) => c.id !== excludeId)
+      : candidates;
+  const effectivePool = pool.length > 0 ? pool : candidates;
+  const raw = rng();
+  const idx = Math.min(
+    effectivePool.length - 1,
+    Math.max(0, Math.floor(raw * effectivePool.length))
+  );
+  return effectivePool[idx];
+}

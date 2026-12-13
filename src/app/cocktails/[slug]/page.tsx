@@ -7,6 +7,7 @@ import { CocktailCard } from "@/components/CocktailCard";
 import {
   CocktailActions,
   MakeableBadge,
+  PersonalJournalCard,
   RecipePanel,
   RecipeSpecs,
   RecipeVersionProvider,
@@ -14,7 +15,7 @@ import {
 import { DIFFICULTY_LABELS, FLAVOR_TAG_MAP, METHOD_LABELS, SITE_NAME, SITE_URL } from "@/lib/constants";
 import { loadCocktailBySlug, loadCocktails, loadIngredients } from "@/lib/db";
 import { formatAmount } from "@/lib/format";
-import { getDefaultRecipe } from "@/lib/matching";
+import { findRelatedCocktails, getDefaultRecipe, toIngredientMap } from "@/lib/matching";
 import { toCocktailSummary } from "@/lib/summary";
 import type { Cocktail, Ingredient } from "@/types/cocktail";
 
@@ -87,14 +88,10 @@ export default async function CocktailDetailPage({ params }: Props) {
   const baseSpiritName = cocktail.base_spirit_id
     ? ingredients.find((i) => i.id === cocktail.base_spirit_id)?.name_zh ?? "复合基酒"
     : "无酒精";
-  const related = cocktails
-    .filter(
-      (c) =>
-        c.id !== cocktail.id &&
-        (c.base_spirit_id === cocktail.base_spirit_id || c.category === cocktail.category)
-    )
-    .slice(0, 4)
-    .map(toCocktailSummary);
+  const ingredientMap = toIngredientMap(ingredients);
+  const related = findRelatedCocktails(cocktail, cocktails, ingredientMap, 4).map(
+    toCocktailSummary
+  );
 
   return (
     <RecipeVersionProvider
@@ -233,6 +230,8 @@ export default async function CocktailDetailPage({ params }: Props) {
         </section>
 
         <RecipePanel />
+
+        <PersonalJournalCard />
 
         {/* History & Culture */}
         <section className="rounded-2xl border border-subtle bg-surface/60 p-5 sm:p-6">

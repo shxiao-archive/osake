@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Search, Sparkles, Wine } from "lucide-react";
+import { ArrowRight, Dices, Search, Sparkles, Wine } from "lucide-react";
 import { CocktailCard } from "@/components/CocktailCard";
+import { RandomPickerModal } from "@/components/RandomPickerModal";
 import { useCatalog } from "@/context/CatalogContext";
 import { useUserState } from "@/context/UserStateContext";
+import { fetchCocktailSummaries, getCachedCocktailSummaries } from "@/lib/client-catalog";
 import { QUICK_BASE_SPIRITS } from "@/lib/constants";
 import { evaluateCocktailMatch } from "@/lib/matching";
 import type { CocktailSummary } from "@/types/cocktail";
@@ -21,28 +23,48 @@ const QUICK_TAGS = [
 ];
 
 export function HomeView({
-  cocktails,
+  totalCount,
   featuredCocktails,
 }: {
-  cocktails: CocktailSummary[];
+  totalCount: number;
   featuredCocktails: CocktailSummary[];
 }) {
   const router = useRouter();
   const [searchText, setSearchText] = useState("");
+  const [randomOpen, setRandomOpen] = useState(false);
+  const [allCocktails, setAllCocktails] = useState<CocktailSummary[] | null>(
+    () => getCachedCocktailSummaries()
+  );
   const { state } = useUserState();
   const { bar, hasBar } = useCatalog();
 
+  // Only fetch the full slim summaries list on demand when the user actually has a bar.
+  useEffect(() => {
+    if (!hasBar || allCocktails !== null) return;
+    let active = true;
+    fetchCocktailSummaries()
+      .then((list) => {
+        if (active) setAllCocktails(list);
+      })
+      .catch(() => {
+        // Fallback silently; My Bar page still computes the full list server-side.
+      });
+    return () => {
+      active = false;
+    };
+  }, [hasBar, allCocktails]);
+
   const { makeableList, missingOneCount } = useMemo(() => {
-    if (!hasBar) return { makeableList: [], missingOneCount: 0 };
+    if (!hasBar || !allCocktails) return { makeableList: [], missingOneCount: 0 };
     const makeable: CocktailSummary[] = [];
     let miss1 = 0;
-    for (const c of cocktails) {
+    for (const c of allCocktails) {
       const res = evaluateCocktailMatch(c, bar);
       if (res.missingCount === 0) makeable.push(c);
       else if (res.missingCount === 1) miss1 += 1;
     }
     return { makeableList: makeable, missingOneCount: miss1 };
-  }, [hasBar, cocktails, bar]);
+  }, [hasBar, allCocktails, bar]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,9 +78,19 @@ export function HomeView({
       <section className="grid gap-4 lg:grid-cols-12">
         {/* Left: Compact Search & Positioning */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-subtle bg-surface p-5 lg:col-span-7">
-          <h1 className="font-serif-zh text-2xl font-semibold text-primary sm:text-[28px]">
-            今晚想调一杯什么？
-          </h1>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h1 className="font-serif-zh text-2xl font-semibold text-primary sm:text-[28px]">
+              今晚想调一杯什么？
+            </h1>
+            <button
+              type="button"
+              onClick={() => setRandomOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-accent-border bg-amber/12 px-3 py-1.5 text-xs font-medium text-amber transition-colors hover:bg-amber/22"
+            >
+              <Dices className="h-3.5 w-3.5" />
+              随机来一杯
+            </button>
+          </div>
 
           <form onSubmit={handleSearchSubmit} className="space-y-2.5">
             <div className="flex items-center gap-2 rounded-xl border border-subtle bg-canvas px-3.5 py-2.5 focus-within:border-accent-border">
@@ -106,23 +138,35 @@ export function HomeView({
               </span>
               {hasBar ? (
                 <div className="mt-2 space-y-1">
-                  <div className="font-serif-zh text-xl font-semibold text-primary">
-                    立即可调{" "}
-                    <span className="tabular-nums text-amber">
-                      {makeableList.length}
-                    </span>{" "}
-                    款鸡尾酒
-                  </div>
+                  {allCocktails === null ? (
+                    <div className="font-serif-zh text-xl font-semibold text-primary">
+                      正在匹配可调酒单…
+                    </div>
+                  ) : (
+                    <div className="font-serif-zh text-xl font-semibold text-primary">
+                      立即可调{" "}
+                      <span className="tabular-nums text-amber">
+                        {makeableList.length}
+                      </span>{" "}
+                      款鸡尾酒
+                    </div>
+                  )}
                   <p className="text-xs text-secondary">
                     已选{" "}
                     <strong className="tabular-nums text-primary">
                       {state.myBarIngredientIds.length}
                     </strong>{" "}
-                    样 · 缺 1 样可调{" "}
-                    <strong className="tabular-nums text-primary">
-                      {missingOneCount}
-                    </strong>{" "}
-                    款
+                    样
+                    {allCocktails !== null && (
+                      <>
+                        {" "}
+                        · 缺 1 样可调{" "}
+                        <strong className="tabular-nums text-primary">
+                          {missingOneCount}
+                        </strong>{" "}
+                        款
+                      </>
+                    )}
                   </p>
                 </div>
               ) : (
@@ -228,7 +272,7 @@ export function HomeView({
             href="/cocktails"
             className="inline-flex items-center gap-1 rounded-lg border border-subtle bg-surface px-3 py-1.5 text-xs text-primary transition-colors hover:border-accent-border hover:text-amber"
           >
-            浏览全部 {cocktails.length} 款
+            浏览全部 {totalCount} 款
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -239,6 +283,12 @@ export function HomeView({
           ))}
         </div>
       </section>
+
+      <RandomPickerModal
+        open={randomOpen}
+        onClose={() => setRandomOpen(false)}
+        cocktails={allCocktails ?? undefined}
+      />
     </div>
   );
 }

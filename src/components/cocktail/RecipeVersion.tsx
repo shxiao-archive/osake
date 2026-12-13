@@ -2,8 +2,18 @@
 
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Check, Copy, Heart, Plus, Sparkles } from "lucide-react";
-import { useUserState } from "@/context/UserStateContext";
+import {
+  Check,
+  CheckCircle2,
+  Copy,
+  Heart,
+  Minus,
+  NotebookPen,
+  Plus,
+  Sparkles,
+  Star,
+} from "lucide-react";
+import { MAX_JOURNAL_NOTE_LENGTH, useUserState } from "@/context/UserStateContext";
 import { useCatalog } from "@/context/CatalogContext";
 import { GLASS_LABELS, ICE_LABELS, METHOD_LABELS } from "@/lib/constants";
 import { formatAmount } from "@/lib/format";
@@ -12,10 +22,15 @@ import type { Cocktail, Recipe, RecipeIngredient } from "@/types/cocktail";
 
 type DetailCocktail = Pick<Cocktail, "id" | "name" | "name_zh" | "recipes">;
 
+const MAX_SERVINGS = 20;
+const PRESET_SERVINGS = [1, 2, 4] as const;
+
 const RecipeVersionContext = createContext<{
   cocktail: DetailCocktail;
   recipe: Recipe;
   setRecipeId: (id: string) => void;
+  servings: number;
+  setServings: React.Dispatch<React.SetStateAction<number>>;
 } | null>(null);
 
 function useRecipeVersion() {
@@ -24,7 +39,7 @@ function useRecipeVersion() {
   return ctx;
 }
 
-/** Shares the selected recipe version between the server-rendered sections of the detail page. */
+/** Shares the selected recipe version & batch servings between the sections of the detail page. */
 export function RecipeVersionProvider({
   cocktail,
   children,
@@ -33,6 +48,7 @@ export function RecipeVersionProvider({
   children: React.ReactNode;
 }) {
   const [recipeId, setRecipeId] = useState(() => getDefaultRecipe(cocktail).id);
+  const [servings, setServings] = useState(1);
 
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get("recipe");
@@ -42,36 +58,40 @@ export function RecipeVersionProvider({
   }, [cocktail.id, cocktail.recipes]);
 
   const recipe = cocktail.recipes.find((r) => r.id === recipeId) ?? getDefaultRecipe(cocktail);
-  const value = useMemo(() => ({ cocktail, recipe, setRecipeId }), [cocktail, recipe]);
+  const value = useMemo(
+    () => ({ cocktail, recipe, setRecipeId, servings, setServings }),
+    [cocktail, recipe, servings]
+  );
   return <RecipeVersionContext.Provider value={value}>{children}</RecipeVersionContext.Provider>;
 }
 
 /** Renders ml and oz side by side; CSS on <html data-unit> shows one (no hydration flash). */
-export function Amount({ item }: { item: RecipeIngredient }) {
+export function Amount({ item, servings = 1 }: { item: RecipeIngredient; servings?: number }) {
   return (
     <>
-      <span className="unit-ml">{formatAmount(item, "ml")}</span>
-      <span className="unit-oz">{formatAmount(item, "oz")}</span>
+      <span className="unit-ml">{formatAmount(item, "ml", servings)}</span>
+      <span className="unit-oz">{formatAmount(item, "oz", servings)}</span>
     </>
   );
 }
 
 export function CocktailActions() {
-  const { cocktail, recipe } = useRecipeVersion();
+  const { cocktail, recipe, servings } = useRecipeVersion();
   const { state, hydrated, isFavorite, toggleFavorite } = useUserState();
   const { ingredientMap } = useCatalog();
   const [copied, setCopied] = useState(false);
   const fav = hydrated && isFavorite(cocktail.id);
 
   const handleCopyRecipe = async () => {
+    const servingsSuffix = servings > 1 ? `（×${servings} 杯）` : "";
     const lines = [
-      `${cocktail.name_zh === cocktail.name ? cocktail.name : `${cocktail.name_zh} (${cocktail.name})`} — ${recipe.recipe_name}`,
+      `${cocktail.name_zh === cocktail.name ? cocktail.name : `${cocktail.name_zh} (${cocktail.name})`} — ${recipe.recipe_name}${servingsSuffix}`,
       `技法：${METHOD_LABELS[recipe.method]} | 酒杯：${GLASS_LABELS[recipe.glass]} | 冰块：${ICE_LABELS[recipe.ice]}`,
       "",
-      "配料：",
+      servings > 1 ? `配料（${servings} 杯份）：` : "配料：",
       ...recipe.ingredients.map((ri) => {
         const ing = ingredientMap[ri.ingredient_id];
-        return `- ${ing?.name_zh ?? ri.ingredient_id}：${formatAmount(ri, state.unit)}${ri.note_zh ? `（${ri.note_zh}）` : ""}`;
+        return `- ${ing?.name_zh ?? ri.ingredient_id}：${formatAmount(ri, state.unit, servings)}${ri.note_zh ? `（${ri.note_zh}）` : ""}`;
       }),
       "",
       "步骤：",
@@ -154,13 +174,17 @@ export function RecipeSpecs() {
 }
 
 export function RecipePanel() {
-  const { cocktail, recipe, setRecipeId } = useRecipeVersion();
+  const { cocktail, recipe, setRecipeId, servings, setServings } = useRecipeVersion();
   const { state, hydrated, setUnit, toggleBarIngredient } = useUserState();
   const { ingredientMap, bar, hasBar } = useCatalog();
 
+  const adjustServings = (delta: number) => {
+    setServings((prev) => Math.min(MAX_SERVINGS, Math.max(1, prev + delta)));
+  };
+
   return (
     <section className="rounded-2xl border border-subtle bg-surface p-5 sm:p-6">
-      {/* Version tabs + ml/oz unit toggle */}
+      {/* Version tabs + servings multiplier + ml/oz unit toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-subtle pb-4">
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="配方版本">
           {cocktail.recipes.map((r) => {
@@ -183,28 +207,79 @@ export function RecipePanel() {
           })}
         </div>
 
-        <div
-          className="inline-flex rounded-lg border border-subtle bg-canvas p-0.5 text-xs"
-          role="group"
-          aria-label="单位切换"
-        >
-          {(["ml", "oz"] as const).map((u) => {
-            // Before hydration neither button is highlighted, so a saved "oz" never flashes "ml".
-            const active = hydrated && state.unit === u;
-            return (
-              <button
-                key={u}
-                type="button"
-                onClick={() => setUnit(u)}
-                aria-pressed={active}
-                className={`rounded-md px-3 py-1 font-medium transition-colors ${
-                  active ? "bg-amber text-canvas" : "text-secondary hover:text-primary"
-                }`}
-              >
-                {u}
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Batch scaling controls */}
+          <div
+            className="inline-flex items-center rounded-lg border border-subtle bg-canvas p-0.5 text-xs"
+            role="group"
+            aria-label="杯数倍增"
+          >
+            {PRESET_SERVINGS.map((n) => {
+              const active = servings === n;
+              return (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setServings(n)}
+                  aria-pressed={active}
+                  className={`tabular-nums rounded-md px-2 py-1 font-medium transition-colors ${
+                    active ? "bg-amber text-canvas" : "text-secondary hover:text-primary"
+                  }`}
+                >
+                  {n}×
+                </button>
+              );
+            })}
+            <span className="mx-0.5 h-3.5 w-px bg-subtle" aria-hidden />
+            <button
+              type="button"
+              onClick={() => adjustServings(-1)}
+              disabled={servings <= 1}
+              aria-label="减少一杯"
+              className="rounded-md p-1 text-secondary transition-colors hover:text-primary disabled:opacity-35"
+            >
+              <Minus className="h-3 w-3" />
+            </button>
+            <span
+              className="tabular-nums min-w-[2.4rem] text-center text-[11px] font-medium text-primary"
+              aria-live="polite"
+            >
+              {servings} 杯
+            </span>
+            <button
+              type="button"
+              onClick={() => adjustServings(1)}
+              disabled={servings >= MAX_SERVINGS}
+              aria-label="增加一杯"
+              className="rounded-md p-1 text-secondary transition-colors hover:text-primary disabled:opacity-35"
+            >
+              <Plus className="h-3 w-3" />
+            </button>
+          </div>
+
+          <div
+            className="inline-flex rounded-lg border border-subtle bg-canvas p-0.5 text-xs"
+            role="group"
+            aria-label="单位切换"
+          >
+            {(["ml", "oz"] as const).map((u) => {
+              // Before hydration neither button is highlighted, so a saved "oz" never flashes "ml".
+              const active = hydrated && state.unit === u;
+              return (
+                <button
+                  key={u}
+                  type="button"
+                  onClick={() => setUnit(u)}
+                  aria-pressed={active}
+                  className={`rounded-md px-3 py-1 font-medium transition-colors ${
+                    active ? "bg-amber text-canvas" : "text-secondary hover:text-primary"
+                  }`}
+                >
+                  {u}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -213,6 +288,11 @@ export function RecipePanel() {
         <div className="space-y-3 md:col-span-5">
           <div className="flex items-center justify-between">
             <h2 className="font-serif-zh text-base font-semibold text-primary">配料清单</h2>
+            {servings > 1 && (
+              <span className="tabular-nums rounded-full border border-accent-border bg-amber/12 px-2 py-0.5 text-[11px] font-medium text-amber">
+                按 {servings} 杯换算
+              </span>
+            )}
           </div>
 
           <ul className="divide-y divide-subtle rounded-xl border border-subtle bg-canvas/40">
@@ -269,7 +349,7 @@ export function RecipePanel() {
 
                   <div className="flex shrink-0 items-center gap-2">
                     <span className="tabular-nums text-sm font-medium text-amber">
-                      <Amount item={item} />
+                      <Amount item={item} servings={servings} />
                     </span>
                     {hydrated && !owned && !item.is_optional && (
                       <button
@@ -315,6 +395,133 @@ export function RecipePanel() {
                 {recipe.creator ? ` · ${recipe.creator}` : ""}
               </p>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function formatDateShort(iso?: string): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/** Local personal check-in, 1-5 star rating, and tasting/tweak notes for this cocktail. */
+export function PersonalJournalCard() {
+  const { cocktail } = useRecipeVersion();
+  const { hydrated, getJournalEntry, toggleMade, setRating, setNote } = useUserState();
+  const entry = hydrated ? getJournalEntry(cocktail.id) : undefined;
+  const [draft, setDraft] = useState("");
+  const [savedNotice, setSavedNotice] = useState(false);
+
+  useEffect(() => {
+    setDraft(entry?.note ?? "");
+  }, [entry?.note, cocktail.id]);
+
+  const made = Boolean(entry?.made);
+  const rating = entry?.rating ?? 0;
+  const dirty = draft.trim() !== (entry?.note ?? "").trim();
+
+  const handleSaveNote = () => {
+    setNote(cocktail.id, draft);
+    setSavedNotice(true);
+    setTimeout(() => setSavedNotice(false), 1800);
+  };
+
+  return (
+    <section className="rounded-2xl border border-subtle bg-surface/80 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-amber">
+          <NotebookPen className="h-4 w-4" />
+          <h2 className="font-serif-zh text-base font-semibold text-primary">我的调酒记录</h2>
+          <span className="text-[11px] text-muted">仅保存在当前浏览器 · 随备份文件同步</span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          {/* Made check-in button */}
+          <button
+            type="button"
+            onClick={() => toggleMade(cocktail.id)}
+            disabled={!hydrated}
+            aria-pressed={made}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+              made
+                ? "border-emerald/60 bg-emerald/25 text-[#9FE0BE]"
+                : "border-subtle bg-canvas/60 text-secondary hover:border-accent-border hover:text-primary"
+            }`}
+          >
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            <span>
+              {made
+                ? `已调过${entry?.madeAt ? ` · ${formatDateShort(entry.madeAt)}` : ""}`
+                : "标记为已调过"}
+            </span>
+          </button>
+
+          {/* 1-5 Star rating */}
+          <div className="inline-flex items-center gap-0.5 rounded-lg border border-subtle bg-canvas/60 px-2 py-1" role="group" aria-label="个人评分">
+            {[1, 2, 3, 4, 5].map((star) => {
+              const filled = star <= rating;
+              return (
+                <button
+                  key={star}
+                  type="button"
+                  disabled={!hydrated}
+                  onClick={() => setRating(cocktail.id, rating === star ? undefined : star)}
+                  aria-label={rating === star ? `取消 ${star} 星评分` : `评为 ${star} 星`}
+                  aria-pressed={rating === star}
+                  className="p-0.5 transition-transform hover:scale-110"
+                >
+                  <Star
+                    className={`h-4 w-4 ${
+                      filled ? "fill-amber text-amber" : "text-muted hover:text-amber/70"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+            {rating > 0 && (
+              <span className="tabular-nums ml-1 text-[11px] font-medium text-amber">
+                {rating}.0
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Tasting / tweak note */}
+      <div className="mt-4 space-y-2">
+        <textarea
+          aria-label="个人调酒笔记"
+          rows={2}
+          maxLength={MAX_JOURNAL_NOTE_LENGTH}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onBlur={() => {
+            if (hydrated && dirty) handleSaveNote();
+          }}
+          placeholder="记录你的私房微调比例、选用的基酒品牌或品饮感受（例如：金巴利减 5ml 更顺口）…"
+          className="w-full resize-y rounded-xl border border-subtle bg-canvas/70 px-3.5 py-2.5 text-sm text-primary placeholder:text-muted focus:border-accent-border focus:outline-none"
+        />
+        <div className="flex items-center justify-between text-[11px] text-muted">
+          <span aria-live="polite" className="text-[#9FE0BE]">
+            {savedNotice ? "已保存到本地调酒记录" : ""}
+          </span>
+          <div className="flex items-center gap-3">
+            <span className="tabular-nums">
+              {draft.length}/{MAX_JOURNAL_NOTE_LENGTH}
+            </span>
+            <button
+              type="button"
+              onClick={handleSaveNote}
+              disabled={!hydrated || !dirty}
+              className="rounded-lg border border-accent-border bg-amber/15 px-3 py-1 text-xs font-medium text-amber transition-colors hover:bg-amber/25 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              保存笔记
+            </button>
           </div>
         </div>
       </div>
