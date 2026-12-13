@@ -188,13 +188,13 @@ export function BarSyncModal({ open, onClose, incomingSync }: BarSyncModalProps)
           {/* Section 1: Export current bar */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-primary">1. 发送当前酒柜到手机 / 其他设备</span>
+              <span className="font-medium text-primary">1. 发送当前酒柜到其他设备</span>
               <span className="tabular-nums text-muted">
                 当前 {state.myBarIngredientIds.length} 样原料
               </span>
             </div>
             <p className="text-xs leading-relaxed text-secondary">
-              复制下方同步链接发送到手机（微信、备忘录或隔空投送），打开链接即可一键导入，数据不经过服务器。
+              复制下方同步链接发送到其他设备，打开链接即可一键导入
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <button

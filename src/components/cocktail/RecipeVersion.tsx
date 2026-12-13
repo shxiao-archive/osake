@@ -288,11 +288,6 @@ export function RecipePanel() {
         <div className="space-y-3 md:col-span-5">
           <div className="flex items-center justify-between">
             <h2 className="font-serif-zh text-base font-semibold text-primary">配料清单</h2>
-            {servings > 1 && (
-              <span className="tabular-nums rounded-full border border-accent-border bg-amber/12 px-2 py-0.5 text-[11px] font-medium text-amber">
-                按 {servings} 杯换算
-              </span>
-            )}
           </div>
 
           <ul className="divide-y divide-subtle rounded-xl border border-subtle bg-canvas/40">
@@ -437,7 +432,6 @@ export function PersonalJournalCard() {
         <div className="flex items-center gap-2 text-amber">
           <NotebookPen className="h-4 w-4" />
           <h2 className="font-serif-zh text-base font-semibold text-primary">我的调酒记录</h2>
-          <span className="text-[11px] text-muted">仅保存在当前浏览器 · 随备份文件同步</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -503,7 +497,6 @@ export function PersonalJournalCard() {
           onBlur={() => {
             if (hydrated && dirty) handleSaveNote();
           }}
-          placeholder="记录你的私房微调比例、选用的基酒品牌或品饮感受（例如：金巴利减 5ml 更顺口）…"
           className="w-full resize-y rounded-xl border border-subtle bg-canvas/70 px-3.5 py-2.5 text-sm text-primary placeholder:text-muted focus:border-accent-border focus:outline-none"
         />
         <div className="flex items-center justify-between text-[11px] text-muted">
