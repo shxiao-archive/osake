@@ -25,7 +25,7 @@ export function BackupControls({ cocktailIds }: { cocktailIds: string[] }) {
   };
 
   const btn =
-    "inline-flex items-center gap-1.5 rounded-lg border border-subtle bg-canvas px-2.5 py-1.5 text-[11px] text-secondary hover:border-accent-border hover:text-primary";
+    "inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-canvas/55 px-2.5 py-1.5 text-[11px] text-secondary backdrop-blur-md transition-colors hover:border-accent-border hover:text-primary";
 
   return (
     <div className="flex flex-wrap items-center gap-2">

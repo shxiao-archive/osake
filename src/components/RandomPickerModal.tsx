@@ -115,7 +115,7 @@ export function RandomPickerModal({ open, onClose, cocktails }: RandomPickerModa
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="random-picker-title"
@@ -123,9 +123,9 @@ export function RandomPickerModal({ open, onClose, cocktails }: RandomPickerModa
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-accent-border/60 bg-surface shadow-2xl">
+      <div className="speakeasy-modal w-full max-w-md overflow-hidden rounded-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-subtle px-5 py-4">
+        <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
           <div className="flex items-center gap-2">
             <Dices className="h-4.5 w-4.5 text-amber" />
             <h2 id="random-picker-title" className="font-serif-zh text-lg font-semibold text-primary">
@@ -136,16 +136,16 @@ export function RandomPickerModal({ open, onClose, cocktails }: RandomPickerModa
             type="button"
             onClick={onClose}
             aria-label="关闭弹窗"
-            className="rounded-lg p-1.5 text-muted transition-colors hover:bg-elevated hover:text-primary"
+            className="rounded-lg p-1.5 text-muted transition-colors hover:bg-white/[0.07] hover:text-primary"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Scope & Spirit Filters */}
-        <div className="space-y-2.5 border-b border-subtle bg-canvas/35 px-5 py-3.5">
+        <div className="space-y-2.5 border-b border-white/[0.08] bg-canvas/35 px-5 py-3.5">
           <div className="flex items-center justify-between gap-2">
-            <div className="inline-flex rounded-lg border border-subtle bg-canvas p-0.5 text-xs">
+            <div className="inline-flex rounded-lg border border-white/[0.08] bg-canvas/70 p-0.5 text-xs">
               <button
                 type="button"
                 disabled={makeableList.length === 0}
@@ -183,8 +183,8 @@ export function RandomPickerModal({ open, onClose, cocktails }: RandomPickerModa
               onClick={() => setSpiritId("all")}
               className={`rounded-full border px-2.5 py-0.5 text-[11px] transition-colors ${
                 spiritId === "all"
-                  ? "border-amber bg-amber/20 font-medium text-amber"
-                  : "border-subtle bg-surface text-secondary hover:border-accent-border hover:text-primary"
+                  ? "border-amber/70 bg-amber/[0.18] font-medium text-amber"
+                  : "border-white/[0.08] bg-white/[0.035] text-secondary hover:border-accent-border hover:text-primary"
               }`}
             >
               不限基酒
@@ -196,8 +196,8 @@ export function RandomPickerModal({ open, onClose, cocktails }: RandomPickerModa
                 onClick={() => setSpiritId(sp.id)}
                 className={`rounded-full border px-2.5 py-0.5 text-[11px] transition-colors ${
                   spiritId === sp.id
-                    ? "border-amber bg-amber/20 font-medium text-amber"
-                    : "border-subtle bg-surface text-secondary hover:border-accent-border hover:text-primary"
+                    ? "border-amber/70 bg-amber/[0.18] font-medium text-amber"
+                    : "border-white/[0.08] bg-white/[0.035] text-secondary hover:border-accent-border hover:text-primary"
                 }`}
               >
                 {sp.label}
@@ -221,23 +221,23 @@ export function RandomPickerModal({ open, onClose, cocktails }: RandomPickerModa
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="overflow-hidden rounded-xl border border-subtle bg-canvas/50">
+              <div className="overflow-hidden rounded-xl border border-white/[0.09] bg-canvas/55">
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-canvas">
                   <img
                     src={picked.image.url}
                     alt={picked.name_zh}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover brightness-[0.92] contrast-[1.04]"
                   />
                   <div
                     className="pointer-events-none absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(to top, rgba(14,17,16,0.85) 0%, transparent 55%)",
+                        "linear-gradient(to top, rgba(11,14,13,0.9) 0%, rgba(11,14,13,0.22) 50%, rgba(8,11,10,0.25) 100%)",
                     }}
                   />
                   {pickedMatch && pickedMatch.missingCount === 0 && (
-                    <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full border border-emerald/50 bg-emerald/85 px-2.5 py-0.5 text-[11px] font-medium text-primary backdrop-blur-sm">
-                      <Sparkles className="h-3 w-3 text-[#9FE0BE]" />
+                    <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full border border-emerald/50 bg-emerald/85 px-2.5 py-0.5 text-[11px] font-medium text-primary backdrop-blur-md">
+                      <Sparkles className="h-3 w-3 text-[#A8ECC8]" />
                       酒柜立即可做
                     </span>
                   )}
@@ -256,9 +256,9 @@ export function RandomPickerModal({ open, onClose, cocktails }: RandomPickerModa
                 <div className="space-y-2.5 p-3.5">
                   <div className="flex flex-wrap items-center gap-1.5 text-xs text-secondary">
                     <span className="font-medium text-amber">{baseSpiritName}</span>
-                    <span className="text-muted">·</span>
+                    <span className="text-muted/60">·</span>
                     <span>{METHOD_SHORT[pickedRecipe.method]}</span>
-                    <span className="text-muted">·</span>
+                    <span className="text-muted/60">·</span>
                     <span>{GLASS_LABELS[pickedRecipe.glass]}</span>
                   </div>
 
@@ -270,7 +270,7 @@ export function RandomPickerModal({ open, onClose, cocktails }: RandomPickerModa
                         return (
                           <span
                             key={fid}
-                            className="rounded-md border border-subtle bg-surface px-2 py-0.5 text-[10.5px] text-secondary"
+                            className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[10.5px] text-secondary"
                           >
                             {meta.label}
                           </span>
@@ -295,7 +295,7 @@ export function RandomPickerModal({ open, onClose, cocktails }: RandomPickerModa
                   type="button"
                   onClick={() => roll(picked.id)}
                   disabled={candidates.length <= 1}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-subtle bg-canvas px-4 py-2.5 text-xs font-medium text-primary transition-colors hover:border-accent-border hover:bg-elevated disabled:opacity-40"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.09] bg-canvas/65 px-4 py-2.5 text-xs font-medium text-primary transition-all duration-200 hover:border-accent-border hover:bg-white/[0.06] disabled:opacity-40"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   换一杯
@@ -303,7 +303,7 @@ export function RandomPickerModal({ open, onClose, cocktails }: RandomPickerModa
                 <Link
                   href={`/cocktails/${picked.id}`}
                   onClick={onClose}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber px-4 py-2.5 text-xs font-semibold text-canvas transition-colors hover:bg-amber-hover"
+                  className="speakeasy-btn-primary inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold"
                 >
                   查看配方
                   <ArrowRight className="h-3.5 w-3.5" />

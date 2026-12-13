@@ -11,10 +11,10 @@ export function BarToggleButton({ ingredientId }: { ingredientId: string }) {
       type="button"
       onClick={() => toggleBarIngredient(ingredientId)}
       aria-pressed={owned}
-      className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
+      className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-200 ${
         owned
-          ? "border-emerald/50 bg-emerald/20 text-[#9FE0BE]"
-          : "border-amber bg-amber text-canvas hover:bg-amber-hover"
+          ? "border border-emerald/55 bg-emerald/22 text-[#A4E8C4]"
+          : "speakeasy-btn-primary"
       }`}
     >
       {owned ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}

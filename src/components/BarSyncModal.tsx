@@ -88,7 +88,7 @@ export function BarSyncModal({ open, onClose, incomingSync }: BarSyncModalProps)
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="bar-sync-title"
@@ -96,8 +96,8 @@ export function BarSyncModal({ open, onClose, incomingSync }: BarSyncModalProps)
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-lg rounded-2xl border border-accent-border/60 bg-surface p-5 shadow-2xl sm:p-6">
-        <div className="flex items-center justify-between gap-3 border-b border-subtle pb-3.5">
+      <div className="speakeasy-modal w-full max-w-lg rounded-2xl p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
           <div className="flex items-center gap-2">
             <Link2 className="h-4.5 w-4.5 text-amber" />
             <h2 id="bar-sync-title" className="font-serif-zh text-lg font-semibold text-primary">
@@ -108,7 +108,7 @@ export function BarSyncModal({ open, onClose, incomingSync }: BarSyncModalProps)
             type="button"
             onClick={onClose}
             aria-label="关闭弹窗"
-            className="rounded-lg p-1.5 text-muted transition-colors hover:bg-elevated hover:text-primary"
+            className="rounded-lg p-1.5 text-muted transition-colors hover:bg-white/[0.07] hover:text-primary"
           >
             <X className="h-4 w-4" />
           </button>
@@ -117,7 +117,7 @@ export function BarSyncModal({ open, onClose, incomingSync }: BarSyncModalProps)
         <div className="mt-4 space-y-5">
           {/* Incoming preview banner when opened via #sync link or pasted code */}
           {parsedInput && (
-            <div className="space-y-3 rounded-xl border border-accent-border bg-amber/10 p-4">
+            <div className="space-y-3 rounded-xl border border-accent-border bg-amber/[0.1] p-4">
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-amber">
                   {incomingSync && !pasteValue.trim()
@@ -134,7 +134,7 @@ export function BarSyncModal({ open, onClose, incomingSync }: BarSyncModalProps)
                   {parsedInput.ingredientIds.slice(0, 24).map((id) => (
                     <span
                       key={id}
-                      className="rounded-full border border-subtle bg-canvas/80 px-2 py-0.5 text-[11px] text-primary"
+                      className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[11px] text-primary"
                     >
                       {ingredientMap[id]?.name_zh ?? id}
                     </span>
@@ -159,7 +159,7 @@ export function BarSyncModal({ open, onClose, incomingSync }: BarSyncModalProps)
                 <button
                   type="button"
                   onClick={() => handleApply("merge")}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-amber px-3.5 py-2 text-xs font-semibold text-canvas transition-colors hover:bg-amber-hover"
+                  className="speakeasy-btn-primary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold"
                 >
                   <Merge className="h-3.5 w-3.5" />
                   合并到当前酒柜
@@ -167,7 +167,7 @@ export function BarSyncModal({ open, onClose, incomingSync }: BarSyncModalProps)
                 <button
                   type="button"
                   onClick={() => handleApply("replace")}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-accent-border bg-canvas/70 px-3.5 py-2 text-xs font-medium text-primary transition-colors hover:bg-elevated"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-accent-border bg-canvas/65 px-3.5 py-2 text-xs font-medium text-primary transition-colors hover:bg-white/[0.06]"
                 >
                   <Replace className="h-3.5 w-3.5" />
                   覆盖当前酒柜
@@ -179,7 +179,7 @@ export function BarSyncModal({ open, onClose, incomingSync }: BarSyncModalProps)
           {resultMsg && (
             <div
               role="status"
-              className="rounded-xl border border-emerald/50 bg-emerald/20 px-3.5 py-2.5 text-xs text-[#9FE0BE]"
+              className="rounded-xl border border-emerald/50 bg-emerald/22 px-3.5 py-2.5 text-xs text-[#A4E8C4]"
             >
               {resultMsg}
             </div>
@@ -200,7 +200,7 @@ export function BarSyncModal({ open, onClose, incomingSync }: BarSyncModalProps)
               <button
                 type="button"
                 onClick={() => handleCopy("url")}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-amber px-3.5 py-2 text-xs font-semibold text-canvas transition-colors hover:bg-amber-hover"
+                className="speakeasy-btn-primary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold"
               >
                 {copiedType === "url" ? (
                   <Check className="h-3.5 w-3.5" />
@@ -212,10 +212,10 @@ export function BarSyncModal({ open, onClose, incomingSync }: BarSyncModalProps)
               <button
                 type="button"
                 onClick={() => handleCopy("code")}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-subtle bg-canvas px-3 py-2 text-xs text-secondary transition-colors hover:border-accent-border hover:text-primary"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-canvas/60 px-3 py-2 text-xs text-secondary transition-colors hover:border-accent-border hover:text-primary"
               >
                 {copiedType === "code" ? (
-                  <Check className="h-3.5 w-3.5 text-[#9FE0BE]" />
+                  <Check className="h-3.5 w-3.5 text-[#A4E8C4]" />
                 ) : (
                   <Copy className="h-3.5 w-3.5" />
                 )}
@@ -225,7 +225,7 @@ export function BarSyncModal({ open, onClose, incomingSync }: BarSyncModalProps)
           </div>
 
           {/* Section 2: Import via pasted link or code */}
-          <div className="space-y-2 border-t border-subtle pt-4">
+          <div className="space-y-2 border-t border-white/[0.08] pt-4">
             <label htmlFor="bar-sync-input" className="flex items-center gap-1.5 text-xs font-medium text-primary">
               <QrCode className="h-3.5 w-3.5 text-amber" />
               2. 粘贴来自其他设备的同步链接或口令
@@ -236,7 +236,7 @@ export function BarSyncModal({ open, onClose, incomingSync }: BarSyncModalProps)
               value={pasteValue}
               onChange={(e) => setPasteValue(e.target.value)}
               placeholder="粘贴以 https://.../my-bar#sync=v1... 或 v1. 开头的同步口令"
-              className="w-full resize-none rounded-xl border border-subtle bg-canvas px-3 py-2 text-xs text-primary placeholder:text-muted focus:border-accent-border focus:outline-none"
+              className="speakeasy-input w-full resize-none rounded-xl px-3 py-2 text-xs text-primary placeholder:text-muted focus:outline-none"
             />
             {hasInvalidPaste && (
               <p className="text-[11px] text-terracotta">

@@ -65,18 +65,18 @@ export function FavoritesView({ cocktails }: { cocktails: CocktailSummary[] }) {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <h1 className="font-serif-zh text-2xl font-semibold text-primary">
             收藏与调酒记录
           </h1>
-          <div className="inline-flex rounded-xl border border-subtle bg-surface p-1 text-xs">
+          <div className="speakeasy-panel inline-flex rounded-xl p-1 text-xs">
             <button
               type="button"
               onClick={() => setActiveTab("favorites")}
               aria-pressed={activeTab === "favorites"}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition-colors ${
                 activeTab === "favorites"
-                  ? "bg-amber font-semibold text-canvas"
+                  ? "bg-amber font-semibold text-canvas shadow-[0_0_14px_-4px_rgba(216,167,96,0.5)]"
                   : "text-secondary hover:text-primary"
               }`}
             >
@@ -86,7 +86,7 @@ export function FavoritesView({ cocktails }: { cocktails: CocktailSummary[] }) {
                 className={`tabular-nums rounded-full px-1.5 py-0.5 text-[10px] ${
                   activeTab === "favorites"
                     ? "bg-canvas/20 text-canvas"
-                    : "bg-canvas text-muted"
+                    : "bg-canvas/70 text-muted"
                 }`}
               >
                 {hydrated ? state.favoriteCocktailIds.length : "–"}
@@ -98,7 +98,7 @@ export function FavoritesView({ cocktails }: { cocktails: CocktailSummary[] }) {
               aria-pressed={activeTab === "journal"}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition-colors ${
                 activeTab === "journal"
-                  ? "bg-amber font-semibold text-canvas"
+                  ? "bg-amber font-semibold text-canvas shadow-[0_0_14px_-4px_rgba(216,167,96,0.5)]"
                   : "text-secondary hover:text-primary"
               }`}
             >
@@ -108,7 +108,7 @@ export function FavoritesView({ cocktails }: { cocktails: CocktailSummary[] }) {
                 className={`tabular-nums rounded-full px-1.5 py-0.5 text-[10px] ${
                   activeTab === "journal"
                     ? "bg-canvas/20 text-canvas"
-                    : "bg-canvas text-muted"
+                    : "bg-canvas/70 text-muted"
                 }`}
               >
                 {hydrated ? allJournalItems.length : "–"}
@@ -148,10 +148,10 @@ export function FavoritesView({ cocktails }: { cocktails: CocktailSummary[] }) {
               type="button"
               onClick={() => setJournalFilter(f.id)}
               aria-pressed={journalFilter === f.id}
-              className={`rounded-full border px-3 py-1 transition-colors ${
+              className={`rounded-full border px-3 py-1 transition-all duration-150 ${
                 journalFilter === f.id
-                  ? "border-amber bg-amber/20 font-medium text-amber"
-                  : "border-subtle bg-surface text-secondary hover:border-accent-border hover:text-primary"
+                  ? "border-amber/70 bg-amber/[0.18] font-medium text-amber shadow-[0_0_16px_-6px_rgba(216,167,96,0.5)]"
+                  : "border-white/[0.08] bg-surface/55 text-secondary hover:border-accent-border hover:text-primary"
               }`}
             >
               {f.label}
@@ -164,19 +164,19 @@ export function FavoritesView({ cocktails }: { cocktails: CocktailSummary[] }) {
         // Skeleton until localStorage is read, so returning users never see the empty state flash.
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-busy="true">
           {Array.from({ length: 4 }, (_, i) => (
-            <div key={i} className="h-72 animate-pulse rounded-xl border border-subtle bg-surface" />
+            <div key={i} className="speakeasy-panel h-72 animate-pulse rounded-2xl" />
           ))}
         </div>
       ) : activeTab === "favorites" ? (
         favCocktails.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-subtle bg-surface py-20 text-center">
-            <Heart className="h-10 w-10 text-amber/60" />
+          <div className="speakeasy-panel flex flex-col items-center justify-center rounded-2xl py-20 text-center">
+            <Heart className="h-10 w-10 text-amber/65" />
             <h2 className="font-serif-zh mt-3 text-lg font-semibold text-primary">
               {onlyMakeable ? "收藏的酒款中暂无当前可做的" : "还没有收藏任何鸡尾酒"}
             </h2>
             <Link
               href="/cocktails"
-              className="mt-5 rounded-xl bg-amber px-4 py-2 text-xs font-semibold text-canvas hover:bg-amber-hover"
+              className="speakeasy-btn-primary mt-5 rounded-xl px-4 py-2 text-xs font-semibold"
             >
               去酒单探索逛逛
             </Link>
@@ -189,8 +189,8 @@ export function FavoritesView({ cocktails }: { cocktails: CocktailSummary[] }) {
           </div>
         )
       ) : visibleJournalItems.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-subtle bg-surface py-20 text-center">
-          <NotebookPen className="h-10 w-10 text-amber/60" />
+        <div className="speakeasy-panel flex flex-col items-center justify-center rounded-2xl py-20 text-center">
+          <NotebookPen className="h-10 w-10 text-amber/65" />
           <h2 className="font-serif-zh mt-3 text-lg font-semibold text-primary">
             {allJournalItems.length === 0
               ? "还没有任何调酒记录"
@@ -201,7 +201,7 @@ export function FavoritesView({ cocktails }: { cocktails: CocktailSummary[] }) {
           </p>
           <Link
             href="/cocktails"
-            className="mt-5 rounded-xl bg-amber px-4 py-2 text-xs font-semibold text-canvas hover:bg-amber-hover"
+            className="speakeasy-btn-primary mt-5 rounded-xl px-4 py-2 text-xs font-semibold"
           >
             去酒单探索逛逛
           </Link>
@@ -213,11 +213,11 @@ export function FavoritesView({ cocktails }: { cocktails: CocktailSummary[] }) {
               <CocktailCard cocktail={cocktail} />
               <Link
                 href={`/cocktails/${cocktail.id}`}
-                className="space-y-1.5 rounded-xl border border-subtle bg-surface/90 p-3 text-xs transition-colors hover:border-accent-border"
+                className="speakeasy-tile space-y-1.5 rounded-xl p-3 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   {entry.made ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#9FE0BE]">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#A4E8C4]">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       已调过{entry.madeAt ? ` · ${formatDateShort(entry.madeAt)}` : ""}
                     </span>

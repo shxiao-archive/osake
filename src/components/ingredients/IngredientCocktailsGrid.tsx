@@ -37,7 +37,7 @@ export function IngredientCocktailsGrid({
           <button
             type="button"
             onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
-            className="rounded-xl border border-subtle bg-surface px-6 py-2.5 text-xs text-primary transition-colors hover:border-accent-border hover:text-amber"
+            className="rounded-xl border border-white/[0.1] bg-surface/65 px-6 py-2.5 text-xs text-primary backdrop-blur-md transition-all duration-200 hover:border-accent-border hover:bg-amber/[0.1] hover:text-amber hover:shadow-[0_0_20px_-8px_rgba(216,167,96,0.4)]"
           >
             加载更多（已显示 {visibleCount} / {entries.length}）
           </button>

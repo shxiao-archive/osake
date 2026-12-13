@@ -113,15 +113,15 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   };
 
   const optionClass = (index: number) =>
-    `flex w-full cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-elevated ${
-      index === activeIndex ? "bg-elevated ring-1 ring-accent-border" : ""
+    `flex w-full cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-white/[0.06] ${
+      index === activeIndex ? "bg-amber/[0.1] ring-1 ring-accent-border" : ""
     }`;
   const nCocktails = results.cocktails.length;
   const nResultOptions = nCocktails + results.ingredients.length;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-16 backdrop-blur-sm sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-16 backdrop-blur-md sm:pt-24"
       onClick={onClose}
     >
       <div
@@ -129,12 +129,12 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         aria-modal="true"
         aria-label="全局搜索"
         data-search-modal
-        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-accent-border bg-surface shadow-2xl"
+        className="speakeasy-modal w-full max-w-2xl overflow-hidden rounded-2xl"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
       >
         {/* Search input header */}
-        <div className="flex items-center gap-3 border-b border-subtle px-4 py-3.5">
+        <div className="flex items-center gap-3 border-b border-white/[0.08] px-4 py-3.5">
           {loading ? (
             <Loader2 className="h-4.5 w-4.5 shrink-0 animate-spin text-amber" aria-hidden />
           ) : (
@@ -158,7 +158,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-secondary hover:bg-elevated hover:text-primary"
+            className="rounded-lg p-1 text-secondary hover:bg-white/[0.07] hover:text-primary"
             aria-label="关闭搜索"
           >
             <X className="h-4 w-4" />
@@ -204,7 +204,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                           <img
                             src={c.image.url}
                             alt=""
-                            className="h-10 w-10 shrink-0 rounded-lg object-cover"
+                            className="h-10 w-10 shrink-0 rounded-lg object-cover ring-1 ring-white/[0.08]"
                           />
                           <div className="min-w-0 flex-1">
                             <div className="flex items-baseline gap-2">
@@ -220,7 +220,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                             <div className="text-xs text-muted">{c.category}</div>
                           </div>
                           {match && match.missingCount === 0 && (
-                            <span className="shrink-0 rounded-full bg-emerald/25 px-2 py-0.5 text-[11px] text-[#9FE0BE]">
+                            <span className="shrink-0 rounded-full bg-emerald/25 px-2 py-0.5 text-[11px] text-[#A4E8C4]">
                               可做
                             </span>
                           )}
@@ -276,8 +276,8 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                             aria-label={`${ing.name_zh}：${inBar ? "已在酒柜" : "加入酒柜"}`}
                             className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] transition-colors ${
                               inBar
-                                ? "border-emerald/50 bg-emerald/20 text-[#9FE0BE]"
-                                : "border-subtle bg-canvas/60 text-secondary hover:border-accent-border hover:text-primary"
+                                ? "border-emerald/50 bg-emerald/22 text-[#A4E8C4]"
+                                : "border-white/[0.09] bg-canvas/55 text-secondary hover:border-accent-border hover:text-primary"
                             }`}
                           >
                             {inBar ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
@@ -300,8 +300,8 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                 aria-selected={options.length - 1 === activeIndex}
                 onClick={() => go(exploreHref)}
                 onMouseMove={() => setActive(options.length - 1)}
-                className={`mt-2 flex w-full cursor-pointer items-center justify-between rounded-xl border border-subtle bg-canvas/50 px-3 py-2 text-xs text-amber transition-colors hover:border-accent-border hover:bg-elevated ${
-                  options.length - 1 === activeIndex ? "border-accent-border bg-elevated ring-1 ring-accent-border" : ""
+                className={`mt-2 flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/[0.08] bg-canvas/50 px-3 py-2 text-xs text-amber transition-colors hover:border-accent-border hover:bg-amber/[0.1] ${
+                  options.length - 1 === activeIndex ? "border-accent-border bg-amber/[0.12] ring-1 ring-accent-border" : ""
                 }`}
               >
                 <span>在酒单探索中筛选「{trimmedQuery}」的全部结果</span>

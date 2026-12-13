@@ -114,10 +114,10 @@ export function CocktailActions() {
       <button
         type="button"
         onClick={handleCopyRecipe}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-subtle bg-surface px-3 py-1.5 text-xs text-secondary transition-colors hover:border-accent-border hover:text-primary"
+        className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-surface/65 px-3 py-1.5 text-xs text-secondary backdrop-blur-md transition-all duration-200 hover:border-accent-border hover:text-primary"
       >
         {copied ? (
-          <Check className="h-3.5 w-3.5 text-[#9FE0BE]" />
+          <Check className="h-3.5 w-3.5 text-[#A4E8C4]" />
         ) : (
           <Copy className="h-3.5 w-3.5" />
         )}
@@ -127,10 +127,10 @@ export function CocktailActions() {
         type="button"
         onClick={() => toggleFavorite(cocktail.id)}
         aria-pressed={fav}
-        className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition-colors ${
+        className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs backdrop-blur-md transition-all duration-200 ${
           fav
-            ? "border-amber/60 bg-amber/20 text-amber"
-            : "border-subtle bg-surface text-secondary hover:border-accent-border hover:text-primary"
+            ? "border-amber/60 bg-amber/[0.18] text-amber shadow-[0_0_18px_-6px_rgba(216,167,96,0.45)]"
+            : "border-white/[0.09] bg-surface/65 text-secondary hover:border-accent-border hover:text-primary"
         }`}
       >
         <Heart className={`h-3.5 w-3.5 ${fav ? "fill-current" : ""}`} />
@@ -145,8 +145,8 @@ export function MakeableBadge() {
   const { bar, hasBar } = useCatalog();
   if (!hasBar || evaluateRecipeMatch(recipe, bar).missingIngredientIds.length > 0) return null;
   return (
-    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-emerald/50 bg-emerald/85 px-3 py-1 text-xs font-medium text-primary backdrop-blur-sm">
-      <Sparkles className="h-3.5 w-3.5 text-[#9FE0BE]" />
+    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-emerald/50 bg-emerald/85 px-3 py-1 text-xs font-medium text-primary shadow-[0_4px_14px_-4px_rgba(0,0,0,0.7)] backdrop-blur-md">
+      <Sparkles className="h-3.5 w-3.5 text-[#A8ECC8]" />
       当前酒柜立即可做
     </span>
   );
@@ -164,7 +164,7 @@ export function RecipeSpecs() {
   return (
     <>
       {cells.map(([label, value]) => (
-        <div key={label} className="rounded-xl border border-subtle bg-surface px-3 py-2.5">
+        <div key={label} className="speakeasy-panel rounded-xl px-3.5 py-2.5">
           <div className="text-[11px] text-muted">{label}</div>
           <div className="tabular-nums mt-0.5 text-sm font-medium text-primary">{value}</div>
         </div>
@@ -183,9 +183,9 @@ export function RecipePanel() {
   };
 
   return (
-    <section className="rounded-2xl border border-subtle bg-surface p-5 sm:p-6">
+    <section className="speakeasy-panel rounded-2xl p-5 sm:p-6">
       {/* Version tabs + servings multiplier + ml/oz unit toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-subtle pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-4">
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="配方版本">
           {cocktail.recipes.map((r) => {
             const active = r.id === recipe.id;
@@ -195,10 +195,10 @@ export function RecipePanel() {
                 type="button"
                 onClick={() => setRecipeId(r.id)}
                 aria-pressed={active}
-                className={`rounded-lg border px-3 py-1.5 text-xs transition-colors ${
+                className={`rounded-lg border px-3 py-1.5 text-xs transition-all duration-150 ${
                   active
-                    ? "border-amber bg-amber/20 font-semibold text-amber"
-                    : "border-subtle bg-canvas/50 text-secondary hover:border-accent-border hover:text-primary"
+                    ? "border-amber/70 bg-amber/[0.18] font-semibold text-amber shadow-[0_0_16px_-6px_rgba(216,167,96,0.5)]"
+                    : "border-white/[0.07] bg-canvas/45 text-secondary hover:border-accent-border hover:text-primary"
                 }`}
               >
                 {r.recipe_name}
@@ -210,7 +210,7 @@ export function RecipePanel() {
         <div className="flex flex-wrap items-center gap-2">
           {/* Batch scaling controls */}
           <div
-            className="inline-flex items-center rounded-lg border border-subtle bg-canvas p-0.5 text-xs"
+            className="inline-flex items-center rounded-lg border border-white/[0.08] bg-canvas/65 p-0.5 text-xs"
             role="group"
             aria-label="杯数倍增"
           >
@@ -230,7 +230,7 @@ export function RecipePanel() {
                 </button>
               );
             })}
-            <span className="mx-0.5 h-3.5 w-px bg-subtle" aria-hidden />
+            <span className="mx-0.5 h-3.5 w-px bg-white/[0.09]" aria-hidden />
             <button
               type="button"
               onClick={() => adjustServings(-1)}
@@ -258,7 +258,7 @@ export function RecipePanel() {
           </div>
 
           <div
-            className="inline-flex rounded-lg border border-subtle bg-canvas p-0.5 text-xs"
+            className="inline-flex rounded-lg border border-white/[0.08] bg-canvas/65 p-0.5 text-xs"
             role="group"
             aria-label="单位切换"
           >
@@ -290,7 +290,7 @@ export function RecipePanel() {
             <h2 className="font-serif-zh text-base font-semibold text-primary">配料清单</h2>
           </div>
 
-          <ul className="divide-y divide-subtle rounded-xl border border-subtle bg-canvas/40">
+          <ul className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.07] bg-canvas/45">
             {recipe.ingredients.map((item) => {
               const ing = ingredientMap[item.ingredient_id];
               const satisfiedBy = hasBar ? bar.satisfiedMap[item.ingredient_id] : undefined;
@@ -310,9 +310,9 @@ export function RecipePanel() {
                       aria-hidden
                       className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
                         !hasBar
-                          ? "bg-amber/50"
+                          ? "bg-amber/55"
                           : owned
-                            ? "bg-[#5BC28E]"
+                            ? "bg-[#65CE98] shadow-[0_0_8px_rgba(101,206,152,0.55)]"
                             : "border border-muted bg-transparent"
                       }`}
                     />
@@ -320,12 +320,12 @@ export function RecipePanel() {
                       <div className="flex flex-wrap items-baseline gap-1.5">
                         <Link
                           href={`/ingredients/${item.ingredient_id}`}
-                          className="text-sm font-medium text-primary hover:text-amber"
+                          className="text-sm font-medium text-primary transition-colors hover:text-amber"
                         >
                           {ing?.name_zh ?? item.ingredient_id}
                         </Link>
                         {item.is_optional && (
-                          <span className="rounded bg-elevated px-1.5 py-0.5 text-[10px] text-muted">
+                          <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[10px] text-muted">
                             可选
                           </span>
                         )}
@@ -352,7 +352,7 @@ export function RecipePanel() {
                         onClick={() => toggleBarIngredient(item.ingredient_id)}
                         title="加入我的酒柜"
                         aria-label={`将${ing?.name_zh ?? item.ingredient_id}加入我的酒柜`}
-                        className="rounded-md border border-subtle p-1 text-muted transition-colors hover:border-accent-border hover:text-amber"
+                        className="rounded-md border border-white/[0.08] p-1 text-muted transition-colors hover:border-accent-border hover:text-amber"
                       >
                         <Plus className="h-3 w-3" />
                       </button>
@@ -369,8 +369,8 @@ export function RecipePanel() {
 
           <ol className="space-y-3.5">
             {recipe.steps_zh.map((step, idx) => (
-              <li key={idx} className="flex gap-3.5 text-[15px] leading-[1.8] text-primary/90">
-                <span className="tabular-nums mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-accent-border bg-amber/10 text-xs font-semibold text-amber">
+              <li key={idx} className="flex gap-3.5 text-[15px] leading-[1.85] text-primary/90">
+                <span className="tabular-nums mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-accent-border/80 bg-amber/[0.12] text-xs font-semibold text-amber shadow-[0_0_12px_-4px_rgba(216,167,96,0.4)]">
                   {idx + 1}
                 </span>
                 <span>{step}</span>
@@ -378,7 +378,7 @@ export function RecipePanel() {
             ))}
           </ol>
 
-          <div className="grid gap-3 rounded-xl border border-subtle bg-canvas/50 p-4 text-xs sm:grid-cols-2">
+          <div className="grid gap-3 rounded-xl border border-white/[0.07] bg-canvas/45 p-4 text-xs sm:grid-cols-2">
             <div>
               <span className="text-muted">装饰物</span>
               <p className="mt-1 text-sm text-primary">{recipe.garnish_zh}</p>
@@ -427,7 +427,7 @@ export function PersonalJournalCard() {
   };
 
   return (
-    <section className="rounded-2xl border border-subtle bg-surface/80 p-5 sm:p-6">
+    <section className="speakeasy-panel rounded-2xl p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-amber">
           <NotebookPen className="h-4 w-4" />
@@ -443,8 +443,8 @@ export function PersonalJournalCard() {
             aria-pressed={made}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
               made
-                ? "border-emerald/60 bg-emerald/25 text-[#9FE0BE]"
-                : "border-subtle bg-canvas/60 text-secondary hover:border-accent-border hover:text-primary"
+                ? "border-emerald/55 bg-emerald/22 text-[#A4E8C4]"
+                : "border-white/[0.08] bg-canvas/55 text-secondary hover:border-accent-border hover:text-primary"
             }`}
           >
             <CheckCircle2 className="h-3.5 w-3.5" />
@@ -456,7 +456,7 @@ export function PersonalJournalCard() {
           </button>
 
           {/* 1-5 Star rating */}
-          <div className="inline-flex items-center gap-0.5 rounded-lg border border-subtle bg-canvas/60 px-2 py-1" role="group" aria-label="个人评分">
+          <div className="inline-flex items-center gap-0.5 rounded-lg border border-white/[0.08] bg-canvas/55 px-2 py-1" role="group" aria-label="个人评分">
             {[1, 2, 3, 4, 5].map((star) => {
               const filled = star <= rating;
               return (
@@ -497,10 +497,10 @@ export function PersonalJournalCard() {
           onBlur={() => {
             if (hydrated && dirty) handleSaveNote();
           }}
-          className="w-full resize-y rounded-xl border border-subtle bg-canvas/70 px-3.5 py-2.5 text-sm text-primary placeholder:text-muted focus:border-accent-border focus:outline-none"
+          className="speakeasy-input w-full resize-y rounded-xl px-3.5 py-2.5 text-sm text-primary placeholder:text-muted focus:outline-none"
         />
         <div className="flex items-center justify-between text-[11px] text-muted">
-          <span aria-live="polite" className="text-[#9FE0BE]">
+          <span aria-live="polite" className="text-[#A4E8C4]">
             {savedNotice ? "已保存到本地调酒记录" : ""}
           </span>
           <div className="flex items-center gap-3">

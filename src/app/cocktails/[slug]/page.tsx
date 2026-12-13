@@ -108,15 +108,17 @@ export default async function CocktailDetailPage({ params }: Props) {
       />
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
         {/* Breadcrumb */}
-        <div className="flex items-center justify-between text-xs text-secondary">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-secondary">
           <nav aria-label="面包屑" className="flex items-center gap-2">
             <BackButton fallbackHref="/cocktails" />
-            <span className="text-muted">/</span>
-            <Link href="/cocktails" className="hover:text-amber">
+            <span className="text-muted/60">/</span>
+            <Link href="/cocktails" className="transition-colors hover:text-amber">
               酒单探索
             </Link>
-            <span className="text-muted">/</span>
-            <span aria-current="page">{cocktail.category}</span>
+            <span className="text-muted/60">/</span>
+            <span aria-current="page" className="text-primary/85">
+              {cocktail.category}
+            </span>
           </nav>
           <CocktailActions />
         </div>
@@ -124,7 +126,7 @@ export default async function CocktailDetailPage({ params }: Props) {
         {/* Hero: Photo + Overview */}
         <section className="grid gap-6 md:grid-cols-12 md:items-start">
           <div className="space-y-2 md:col-span-5">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-subtle bg-surface">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/[0.1] bg-surface shadow-[0_24px_56px_-18px_rgba(0,0,0,0.88),0_0_44px_-18px_rgba(216,167,96,0.2)]">
               <img
                 src={cocktail.image.url}
                 alt={
@@ -132,12 +134,13 @@ export default async function CocktailDetailPage({ params }: Props) {
                     ? cocktail.name
                     : `${cocktail.name_zh} ${cocktail.name}`
                 }
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover brightness-[0.94] contrast-[1.04]"
               />
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
-                  background: "linear-gradient(to top, rgba(14,17,16,0.6) 0%, transparent 32%)",
+                  background:
+                    "linear-gradient(to top, rgba(11,14,13,0.68) 0%, rgba(11,14,13,0.08) 36%, rgba(8,11,10,0.22) 100%)",
                 }}
               />
               <MakeableBadge />
@@ -171,15 +174,15 @@ export default async function CocktailDetailPage({ params }: Props) {
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
               <Link
                 href={`/cocktails?spirit=${encodeURIComponent(cocktail.base_spirit_id ?? "non-alcoholic")}`}
-                className="group rounded-xl border border-subtle bg-surface px-3 py-2.5 transition-colors hover:border-accent-border"
+                className="speakeasy-tile group rounded-xl px-3.5 py-2.5"
               >
                 <div className="text-[11px] text-muted">主基酒</div>
-                <div className="mt-0.5 text-sm font-medium text-amber group-hover:text-amber-hover">
+                <div className="mt-0.5 text-sm font-medium text-amber transition-colors group-hover:text-amber-hover">
                   {baseSpiritName}
                 </div>
               </Link>
               <RecipeSpecs />
-              <div className="rounded-xl border border-subtle bg-surface px-3 py-2.5">
+              <div className="speakeasy-panel rounded-xl px-3.5 py-2.5">
                 <div className="text-[11px] text-muted">难度</div>
                 <div className="mt-0.5 text-sm font-medium text-primary">
                   {DIFFICULTY_LABELS[cocktail.difficulty]}
@@ -188,7 +191,7 @@ export default async function CocktailDetailPage({ params }: Props) {
             </div>
 
             {/* Industry Flavor Notes + Occasion Tags */}
-            <div className="space-y-4 rounded-2xl border border-subtle bg-surface/70 p-4">
+            <div className="speakeasy-panel space-y-4 rounded-2xl p-4 sm:p-5">
               <div className="space-y-2">
                 <div className="text-xs font-medium text-secondary">风味特征</div>
                 <div className="flex flex-wrap gap-2">
@@ -199,7 +202,7 @@ export default async function CocktailDetailPage({ params }: Props) {
                       <Link
                         key={fid}
                         href={`/cocktails?flavor=${fid}`}
-                        className="inline-flex items-baseline gap-1.5 rounded-full border border-accent-border bg-amber/12 px-3 py-1 text-xs transition-colors hover:bg-amber/22"
+                        className="inline-flex items-baseline gap-1.5 rounded-full border border-accent-border/80 bg-amber/[0.12] px-3 py-1 text-xs transition-all duration-200 hover:border-amber hover:bg-amber/[0.22] hover:shadow-[0_0_16px_-6px_rgba(216,167,96,0.5)]"
                       >
                         <span className="font-medium text-amber">{meta.label}</span>
                         <span className="font-serif-en text-[11px] italic text-amber/75">
@@ -211,14 +214,14 @@ export default async function CocktailDetailPage({ params }: Props) {
                 </div>
               </div>
 
-              <div className="space-y-2 border-t border-subtle pt-3">
+              <div className="space-y-2 border-t border-white/[0.07] pt-3.5">
                 <div className="text-xs font-medium text-secondary">流派与饮用场景</div>
                 <div className="flex flex-wrap gap-1.5">
                   {cocktail.tags.map((tag) => (
                     <Link
                       key={tag}
                       href={`/cocktails?tag=${encodeURIComponent(tag)}`}
-                      className="rounded-full border border-subtle bg-canvas/70 px-2.5 py-1 text-xs text-secondary transition-colors hover:border-accent-border hover:text-amber"
+                      className="rounded-full bg-white/[0.05] px-2.5 py-1 text-xs text-secondary transition-colors hover:bg-amber/[0.14] hover:text-amber"
                     >
                       {tag}
                     </Link>
@@ -234,7 +237,7 @@ export default async function CocktailDetailPage({ params }: Props) {
         <PersonalJournalCard />
 
         {/* History & Culture */}
-        <section className="rounded-2xl border border-subtle bg-surface/60 p-5 sm:p-6">
+        <section className="speakeasy-panel rounded-2xl p-5 sm:p-6">
           <div className="flex items-center gap-2 text-amber">
             <Wine className="h-4 w-4" />
             <h2 className="font-serif-zh text-base font-semibold text-primary">历史与文化背景</h2>
@@ -243,7 +246,7 @@ export default async function CocktailDetailPage({ params }: Props) {
         </section>
 
         {related.length > 0 && (
-          <section className="space-y-3.5">
+          <section className="space-y-4">
             <h2 className="font-serif-zh text-lg font-semibold text-primary">同基酒 / 相似风格推荐</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {related.map((c) => (

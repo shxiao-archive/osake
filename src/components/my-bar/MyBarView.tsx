@@ -60,8 +60,8 @@ function IngredientTreeRow({
         style={{ paddingLeft: `${depth * 16 + 10}px` }}
         className={`flex w-full items-center justify-between gap-2 rounded-lg py-1.5 pr-2.5 text-left text-xs transition-colors ${
           checked
-            ? "bg-amber/15 text-primary"
-            : "text-secondary hover:bg-elevated/70 hover:text-primary"
+            ? "bg-amber/[0.15] text-primary"
+            : "text-secondary hover:bg-white/[0.045] hover:text-primary"
         }`}
       >
         <div className="flex min-w-0 items-center gap-2">
@@ -69,7 +69,7 @@ function IngredientTreeRow({
             className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
               checked
                 ? "border-amber bg-amber text-canvas"
-                : "border-subtle bg-canvas"
+                : "border-white/[0.12] bg-canvas/70"
             }`}
           >
             {checked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -93,7 +93,7 @@ function IngredientTreeRow({
       </button>
 
       {children.length > 0 && (
-        <div className="mt-0.5 space-y-0.5 border-l border-subtle/60 ml-4">
+        <div className="mt-0.5 ml-4 space-y-0.5 border-l border-white/[0.07]">
           {children.map((child) => (
             <IngredientTreeRow
               key={child.id}
@@ -222,7 +222,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
           <button
             type="button"
             onClick={() => setRandomOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-accent-border bg-amber/12 px-3 py-1.5 text-xs font-medium text-amber transition-colors hover:bg-amber/22"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-accent-border/80 bg-amber/[0.12] px-3 py-1.5 text-xs font-medium text-amber backdrop-blur-md transition-all duration-200 hover:border-amber hover:bg-amber/[0.2] hover:shadow-[0_0_18px_-6px_rgba(216,167,96,0.45)]"
           >
             <Dices className="h-3.5 w-3.5" />
             今晚喝什么
@@ -233,7 +233,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
               setIncomingSync(null);
               setSyncOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-subtle bg-surface px-3 py-1.5 text-xs text-secondary transition-colors hover:border-accent-border hover:text-primary"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-surface/65 px-3 py-1.5 text-xs text-secondary backdrop-blur-md transition-all duration-200 hover:border-accent-border hover:text-primary"
           >
             <Link2 className="h-3.5 w-3.5 text-amber" />
             跨设备同步
@@ -241,14 +241,14 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
         </div>
 
         {/* Mobile pane switcher */}
-        <div className="grid w-full grid-cols-2 gap-1 rounded-xl border border-subtle bg-surface p-1 lg:hidden">
+        <div className="speakeasy-panel grid w-full grid-cols-2 gap-1 rounded-xl p-1 lg:hidden">
           <button
             type="button"
             onClick={() => setMobilePane("picker")}
             aria-pressed={mobilePane === "picker"}
-            className={`rounded-lg py-2 text-xs font-medium ${
+            className={`rounded-lg py-2 text-xs font-medium transition-colors ${
               mobilePane === "picker"
-                ? "bg-amber text-canvas"
+                ? "bg-amber font-semibold text-canvas"
                 : "text-secondary"
             }`}
           >
@@ -258,9 +258,9 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
             type="button"
             onClick={() => setMobilePane("results")}
             aria-pressed={mobilePane === "results"}
-            className={`rounded-lg py-2 text-xs font-medium ${
+            className={`rounded-lg py-2 text-xs font-medium transition-colors ${
               mobilePane === "results"
-                ? "bg-amber text-canvas"
+                ? "bg-amber font-semibold text-canvas"
                 : "text-secondary"
             }`}
           >
@@ -273,7 +273,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
       <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left: Ingredient Picker (38% -> 5 cols) */}
         <section
-          className={`space-y-4 rounded-2xl border border-subtle bg-surface p-4 lg:sticky lg:top-20 lg:col-span-5 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto ${
+          className={`speakeasy-panel space-y-4 rounded-2xl p-4 lg:sticky lg:top-20 lg:col-span-5 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto ${
             mobilePane === "picker" ? "block" : "hidden lg:block"
           }`}
         >
@@ -285,7 +285,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                 <button
                   type="button"
                   onClick={clearBar}
-                  className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-terracotta"
+                  className="inline-flex items-center gap-1 text-[11px] text-muted transition-colors hover:text-terracotta"
                 >
                   <Trash2 className="h-3 w-3" />
                   清空酒柜
@@ -298,7 +298,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                   key={preset.id}
                   type="button"
                   onClick={() => setBarIngredients(preset.ingredientIds)}
-                  className="rounded-xl border border-subtle bg-canvas/60 p-2.5 text-left transition-colors hover:border-accent-border hover:bg-elevated"
+                  className="rounded-xl border border-white/[0.08] bg-canvas/45 p-2.5 text-left transition-all duration-200 hover:border-accent-border hover:bg-amber/[0.09] hover:shadow-[0_0_18px_-8px_rgba(216,167,96,0.4)]"
                 >
                   <div className="text-xs font-medium text-amber">
                     {preset.name}
@@ -310,7 +310,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
 
           {/* Selected tags summary */}
           {selectedSet.size > 0 && (
-            <div className="space-y-1.5 rounded-xl border border-accent-border/40 bg-canvas/50 p-3">
+            <div className="space-y-1.5 rounded-xl border border-accent-border/45 bg-canvas/45 p-3">
               <div className="text-[11px] text-secondary">
                 已选原料（{selectedSet.size}）
               </div>
@@ -324,7 +324,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                       type="button"
                       onClick={() => toggleBarIngredient(id)}
                       aria-label={`从酒柜移除${ing.name_zh}`}
-                      className="inline-flex items-center gap-1 rounded-full border border-amber/40 bg-amber/15 px-2.5 py-0.5 text-[11px] text-amber hover:bg-amber/25"
+                      className="inline-flex items-center gap-1 rounded-full border border-amber/40 bg-amber/[0.15] px-2.5 py-0.5 text-[11px] text-amber transition-colors hover:bg-amber/[0.26]"
                     >
                       {ing.name_zh}
                       <X className="h-3 w-3" />
@@ -336,8 +336,8 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
           )}
 
           {/* Search box */}
-          <div className="flex items-center gap-2 rounded-xl border border-subtle bg-canvas px-3 py-2 focus-within:border-accent-border">
-            <Search className="h-4 w-4 shrink-0 text-muted" />
+          <div className="speakeasy-input flex items-center gap-2 rounded-xl px-3 py-2">
+            <Search className="h-4 w-4 shrink-0 text-amber/80" />
             <input
               type="search"
               aria-label="搜索原料"
@@ -377,10 +377,10 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                       onClick={() => toggleBarIngredient(ing.id)}
                       role="checkbox"
                       aria-checked={checked}
-                      className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs ${
+                      className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
                         checked
-                          ? "bg-amber/15 text-primary"
-                          : "text-secondary hover:bg-elevated"
+                          ? "bg-amber/[0.15] text-primary"
+                          : "text-secondary hover:bg-white/[0.045]"
                       }`}
                     >
                       <div className="flex items-center gap-2">
@@ -388,7 +388,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                           className={`flex h-4 w-4 items-center justify-center rounded border ${
                             checked
                               ? "border-amber bg-amber text-canvas"
-                              : "border-subtle bg-canvas"
+                              : "border-white/[0.12] bg-canvas/70"
                           }`}
                         >
                           {checked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -423,7 +423,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                 return (
                   <div
                     key={cat}
-                    className="overflow-hidden rounded-xl border border-subtle bg-canvas/35"
+                    className="overflow-hidden rounded-xl border border-white/[0.07] bg-canvas/35"
                   >
                     <button
                       type="button"
@@ -432,7 +432,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                       }
                       aria-expanded={isOpen}
                       aria-controls={`bar-cat-${cat}`}
-                      className="flex w-full items-center justify-between px-3 py-2.5 text-xs font-medium text-primary hover:bg-elevated/50"
+                      className="flex w-full items-center justify-between px-3 py-2.5 text-xs font-medium text-primary transition-colors hover:bg-white/[0.04]"
                     >
                       <div className="flex items-center gap-2">
                         {isOpen ? (
@@ -454,7 +454,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                     </button>
 
                     {isOpen && (
-                      <div id={`bar-cat-${cat}`} className="space-y-0.5 border-t border-subtle p-1.5">
+                      <div id={`bar-cat-${cat}`} className="space-y-0.5 border-t border-white/[0.06] p-1.5">
                         {roots.map((root) => (
                           <IngredientTreeRow
                             key={root.id}
@@ -474,7 +474,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
           )}
 
           {/* Export / Import JSON */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-subtle pt-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-3 text-xs">
             <BackupControls cocktailIds={cocktailIds} />
           </div>
         </section>
@@ -487,7 +487,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
         >
           {/* Purchase recommendation card */}
           {recommendations.length > 0 && (
-            <div className="rounded-2xl border border-accent-border/60 bg-gradient-to-br from-surface to-[#19211E] p-4 sm:p-5">
+            <div className="speakeasy-panel-warm rounded-2xl p-4 sm:p-5">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-amber" />
                 <h2 className="font-serif-zh text-base font-semibold text-primary">
@@ -502,7 +502,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                   return (
                     <div
                       key={rec.ingredient.id}
-                      className="rounded-xl border border-subtle bg-canvas/55 px-3.5 py-2.5"
+                      className="rounded-xl border border-white/[0.07] bg-canvas/50 px-3.5 py-2.5 transition-colors hover:border-accent-border/60"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <button
@@ -531,14 +531,14 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                           <Link
                             href={`/ingredients/${rec.ingredient.id}`}
                             aria-label={`查看${rec.ingredient.name_zh}原料详情`}
-                            className="rounded-lg border border-subtle bg-surface px-2 py-1 text-[11px] text-muted transition-colors hover:border-accent-border hover:text-primary"
+                            className="rounded-lg border border-white/[0.08] bg-surface/65 px-2 py-1 text-[11px] text-muted transition-colors hover:border-accent-border hover:text-primary"
                           >
                             详情
                           </Link>
                           <button
                             type="button"
                             onClick={() => toggleBarIngredient(rec.ingredient.id)}
-                            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-subtle bg-surface px-2.5 py-1 text-[11px] text-secondary hover:border-accent-border hover:text-amber"
+                            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/[0.08] bg-surface/65 px-2.5 py-1 text-[11px] text-secondary transition-colors hover:border-accent-border hover:text-amber"
                           >
                             <Plus className="h-3 w-3" />
                             加入酒柜
@@ -547,12 +547,12 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                       </div>
 
                       {expanded && (
-                        <div className="mt-2 flex flex-wrap gap-1.5 border-t border-subtle pt-2">
+                        <div className="mt-2 flex flex-wrap gap-1.5 border-t border-white/[0.07] pt-2">
                           {rec.unlockedCocktails.map((c) => (
                             <Link
                               key={c.id}
                               href={`/cocktails/${c.id}`}
-                              className="rounded-full border border-subtle bg-surface px-2.5 py-0.5 text-[11px] text-primary hover:border-accent-border hover:text-amber"
+                              className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[11px] text-primary transition-colors hover:bg-amber/[0.16] hover:text-amber"
                             >
                               {c.name_zh}
                             </Link>
@@ -567,7 +567,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
           )}
 
           {/* Result controls: Ignore pantry switch + 3-tier tabs */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-subtle bg-surface px-4 py-3">
+          <div className="speakeasy-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
             <div className="flex items-center gap-1.5">
               {(
                 [
@@ -583,8 +583,8 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                   aria-pressed={resultTab === tab.id}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs transition-colors ${
                     resultTab === tab.id
-                      ? "bg-amber font-semibold text-canvas"
-                      : "text-secondary hover:bg-elevated hover:text-primary"
+                      ? "bg-amber font-semibold text-canvas shadow-[0_0_14px_-4px_rgba(216,167,96,0.5)]"
+                      : "text-secondary hover:bg-white/[0.05] hover:text-primary"
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -592,7 +592,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                     className={`tabular-nums rounded-full px-1.5 py-0.5 text-[10px] ${
                       resultTab === tab.id
                         ? "bg-canvas/20 text-canvas"
-                        : "bg-canvas text-muted"
+                        : "bg-canvas/70 text-muted"
                     }`}
                   >
                     {tab.count}
@@ -616,12 +616,12 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
           {!hydrated ? (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2" aria-busy="true">
               {Array.from({ length: 4 }, (_, i) => (
-                <div key={i} className="h-72 animate-pulse rounded-xl border border-subtle bg-surface" />
+                <div key={i} className="speakeasy-panel h-72 animate-pulse rounded-2xl" />
               ))}
             </div>
           ) : selectedSet.size === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-subtle bg-surface px-6 py-16 text-center">
-              <Wine className="h-10 w-10 text-amber/70" />
+            <div className="speakeasy-panel flex flex-col items-center justify-center rounded-2xl px-6 py-16 text-center">
+              <Wine className="h-10 w-10 text-amber/75" />
               <h3 className="font-serif-zh mt-3 text-lg font-semibold text-primary">
                 你的酒柜还是空的
               </h3>
@@ -630,13 +630,13 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                 onClick={() =>
                   setBarIngredients(STARTER_BAR_PRESETS[0].ingredientIds)
                 }
-                className="mt-5 rounded-xl bg-amber px-4 py-2 text-xs font-semibold text-canvas hover:bg-amber-hover"
+                className="speakeasy-btn-primary mt-5 rounded-xl px-4 py-2 text-xs font-semibold"
               >
                 填入「{STARTER_BAR_PRESETS[0].name}」
               </button>
             </div>
           ) : activeResultList.length === 0 ? (
-            <div className="rounded-2xl border border-subtle bg-surface py-14 text-center text-sm text-secondary">
+            <div className="speakeasy-panel rounded-2xl py-14 text-center text-sm text-secondary">
               暂无匹配酒款
             </div>
           ) : (

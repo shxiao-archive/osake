@@ -47,21 +47,21 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-subtle bg-canvas/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-canvas/72 backdrop-blur-xl shadow-[0_1px_0_rgba(216,167,96,0.08),0_14px_34px_-18px_rgba(0,0,0,0.85)]">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:h-16 sm:px-6">
-          {/* Left: Brand + Desktop Nav */}
+          {/* Left: Pure serif wordmark + Desktop Nav */}
           <div className="flex items-center gap-8">
             <Link
               href="/"
               className="group flex items-baseline gap-2"
               aria-label="Osake 首页"
             >
-              <span className="font-serif-en text-2xl font-semibold tracking-wider text-amber transition-colors group-hover:text-amber-hover">
+              <span className="font-serif-en text-[25px] font-semibold tracking-[0.09em] text-amber transition-all duration-200 group-hover:text-amber-hover group-hover:drop-shadow-[0_0_14px_rgba(216,167,96,0.45)]">
                 Osake
               </span>
             </Link>
 
-            <nav className="hidden items-center gap-1 md:flex">
+            <nav className="hidden items-center gap-1.5 md:flex">
               {NAV_ITEMS.map((item) => {
                 const active =
                   item.href === "/"
@@ -72,10 +72,10 @@ export function Navbar() {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition-colors ${
+                    className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition-all duration-200 ${
                       active
-                        ? "bg-elevated font-medium text-amber"
-                        : "text-secondary hover:bg-surface hover:text-primary"
+                        ? "bg-amber/[0.1] font-medium text-amber shadow-[inset_0_1px_0_rgba(238,198,138,0.16)]"
+                        : "text-secondary hover:bg-white/[0.04] hover:text-primary"
                     }`}
                   >
                     <span>{item.label}</span>
@@ -83,6 +83,12 @@ export function Navbar() {
                       <span className="tabular-nums rounded-full bg-amber/20 px-1.5 py-0.5 text-[10.5px] font-medium text-amber">
                         {barCount}
                       </span>
+                    )}
+                    {active && (
+                      <span
+                        aria-hidden
+                        className="pointer-events-none absolute right-2.5 -bottom-[15px] left-2.5 h-[2px] rounded-full bg-gradient-to-r from-transparent via-amber to-transparent shadow-[0_0_10px_rgba(216,167,96,0.85)]"
+                      />
                     )}
                   </Link>
                 );
@@ -95,12 +101,12 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2.5 rounded-lg border border-subtle bg-surface px-3 py-1.5 text-sm text-secondary transition-colors hover:border-accent-border hover:text-primary"
+              className="flex items-center gap-2.5 rounded-lg border border-white/[0.09] bg-surface/65 px-3 py-1.5 text-sm text-secondary backdrop-blur-md transition-all duration-200 hover:border-accent-border hover:bg-elevated/75 hover:text-primary hover:shadow-[0_0_18px_-8px_rgba(216,167,96,0.4)]"
               aria-label="全局搜索"
             >
               <Search className="h-4 w-4 text-amber" />
               <span className="hidden sm:inline">搜索</span>
-              <kbd className="hidden rounded border border-subtle bg-canvas px-1.5 py-0.5 text-[10px] text-muted lg:inline">
+              <kbd className="hidden rounded border border-white/[0.08] bg-canvas/75 px-1.5 py-0.5 text-[10px] text-muted lg:inline">
                 Ctrl K
               </kbd>
             </button>
@@ -109,10 +115,10 @@ export function Navbar() {
               href="/favorites"
               aria-label="我的收藏"
               aria-current={pathname === "/favorites" ? "page" : undefined}
-              className={`relative inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-sm transition-colors ${
+              className={`relative inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-sm backdrop-blur-md transition-all duration-200 ${
                 pathname === "/favorites"
-                  ? "border-accent-border bg-elevated text-amber"
-                  : "border-subtle bg-surface text-secondary hover:border-accent-border hover:text-primary"
+                  ? "border-accent-border bg-amber/[0.12] text-amber shadow-[0_0_20px_-8px_rgba(216,167,96,0.45)]"
+                  : "border-white/[0.09] bg-surface/65 text-secondary hover:border-accent-border hover:bg-elevated/75 hover:text-primary hover:shadow-[0_0_18px_-8px_rgba(216,167,96,0.35)]"
               }`}
             >
               <Heart
@@ -132,7 +138,7 @@ export function Navbar() {
       </header>
 
       {/* Mobile bottom tab bar */}
-      <nav className="fixed right-0 bottom-0 left-0 z-40 border-t border-subtle bg-canvas/95 backdrop-blur-md md:hidden">
+      <nav className="fixed right-0 bottom-0 left-0 z-40 border-t border-white/[0.08] bg-canvas/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl shadow-[0_-10px_30px_-14px_rgba(0,0,0,0.85)] md:hidden">
         <div className="grid grid-cols-4">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -149,6 +155,12 @@ export function Navbar() {
                   active ? "text-amber" : "text-secondary"
                 }`}
               >
+                {active && (
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute top-0 left-1/2 h-[2px] w-8 -translate-x-1/2 rounded-full bg-amber shadow-[0_0_10px_rgba(216,167,96,0.85)]"
+                  />
+                )}
                 <div className="relative">
                   <Icon className="h-4.5 w-4.5" />
                   {item.href === "/my-bar" && barCount > 0 && (

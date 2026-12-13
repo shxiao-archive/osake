@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter, Noto_Serif_SC } from "next/font/google";
+import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { CatalogProvider } from "@/context/CatalogContext";
 import { UserStateProvider } from "@/context/UserStateContext";
 import { SITE_NAME, SITE_URL, USER_STATE_STORAGE_KEY } from "@/lib/constants";
-import { loadIngredients } from "@/lib/db";
+import { loadCocktails, loadIngredients } from "@/lib/db";
 import { toIngredientSummary } from "@/lib/summary";
 import "./globals.css";
 
@@ -58,7 +59,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { ingredients } = await loadIngredients();
+  const [{ ingredients }, { cocktails }] = await Promise.all([
+    loadIngredients(),
+    loadCocktails(),
+  ]);
   return (
     <html
       lang="zh-CN"
@@ -68,11 +72,16 @@ export default async function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: UNIT_BOOT_SCRIPT }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-canvas text-primary">
+      <body className="relative flex min-h-screen flex-col bg-canvas text-primary">
+        <div aria-hidden className="speakeasy-backdrop" />
         <UserStateProvider>
           <CatalogProvider ingredients={ingredients.map(toIngredientSummary)}>
             <Navbar />
-            <main className="flex-1 pb-20 md:pb-12">{children}</main>
+            <main className="flex-1">{children}</main>
+            <Footer
+              cocktailCount={cocktails.length}
+              ingredientCount={ingredients.length}
+            />
             <ScrollToTopButton />
           </CatalogProvider>
         </UserStateProvider>

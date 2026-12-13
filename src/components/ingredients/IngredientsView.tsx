@@ -27,7 +27,7 @@ function TreeNodeCard({
 
   return (
     <div style={{ marginLeft: depth > 0 ? `${depth * 20}px` : 0 }}>
-      <div className="flex items-center justify-between gap-3 rounded-xl border border-subtle bg-surface px-4 py-3 transition-colors hover:border-accent-border">
+      <div className="speakeasy-tile flex items-center justify-between gap-3 rounded-xl px-4 py-3">
         <Link
           href={`/ingredients/${ingredient.id}`}
           className="flex min-w-0 flex-1 items-center gap-3"
@@ -38,7 +38,7 @@ function TreeNodeCard({
           />
           <div className="min-w-0">
             <div className="flex flex-wrap items-baseline gap-2">
-              <span className="font-serif-zh text-sm font-semibold text-primary hover:text-amber">
+              <span className="font-serif-zh text-sm font-semibold text-primary transition-colors hover:text-amber">
                 {ingredient.name_zh}
               </span>
               {ingredient.name_zh !== ingredient.name && (
@@ -47,7 +47,7 @@ function TreeNodeCard({
                 </span>
               )}
               {ingredient.abv > 0 && (
-                <span className="tabular-nums rounded bg-canvas px-1.5 py-0.5 text-[10.5px] text-muted">
+                <span className="tabular-nums rounded-full bg-white/[0.055] px-2 py-0.5 text-[10.5px] text-muted">
                   {ingredient.abv}% ABV
                 </span>
               )}
@@ -66,8 +66,8 @@ function TreeNodeCard({
             aria-label={`${ingredient.name_zh}：${owned ? "已在酒柜" : "加入酒柜"}`}
             className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] transition-colors ${
               owned
-                ? "border-emerald/50 bg-emerald/20 text-[#9FE0BE]"
-                : "border-subtle bg-canvas/60 text-secondary hover:border-accent-border hover:text-amber"
+                ? "border-emerald/50 bg-emerald/22 text-[#A4E8C4]"
+                : "border-white/[0.09] bg-canvas/55 text-secondary hover:border-accent-border hover:text-amber"
             }`}
           >
             {owned ? (
@@ -86,7 +86,7 @@ function TreeNodeCard({
       </div>
 
       {children.length > 0 && (
-        <div className="mt-2 space-y-2 border-l border-subtle/70 pl-2">
+        <div className="mt-2 space-y-2 border-l border-white/[0.08] pl-2">
           {children.map((child) => (
             <TreeNodeCard
               key={child.id}
@@ -153,14 +153,14 @@ export function IngredientsView({
         </div>
 
         {/* View switcher */}
-        <div className="inline-flex rounded-xl border border-subtle bg-surface p-1 text-xs">
+        <div className="speakeasy-panel inline-flex rounded-xl p-1 text-xs">
           <button
             type="button"
             onClick={() => setViewMode("tree")}
             aria-pressed={viewMode === "tree"}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition-colors ${
               viewMode === "tree"
-                ? "bg-amber font-semibold text-canvas"
+                ? "bg-amber font-semibold text-canvas shadow-[0_0_14px_-4px_rgba(216,167,96,0.5)]"
                 : "text-secondary hover:text-primary"
             }`}
           >
@@ -173,7 +173,7 @@ export function IngredientsView({
             aria-pressed={viewMode === "grid"}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition-colors ${
               viewMode === "grid"
-                ? "bg-amber font-semibold text-canvas"
+                ? "bg-amber font-semibold text-canvas shadow-[0_0_14px_-4px_rgba(216,167,96,0.5)]"
                 : "text-secondary hover:text-primary"
             }`}
           >
@@ -184,8 +184,8 @@ export function IngredientsView({
       </div>
 
       {/* Search + Category filter bar */}
-      <div className="space-y-3 rounded-2xl border border-subtle bg-surface p-4">
-        <div className="flex items-center gap-2 rounded-xl border border-subtle bg-canvas px-3 py-2 focus-within:border-accent-border">
+      <div className="speakeasy-panel space-y-3 rounded-2xl p-4">
+        <div className="speakeasy-input flex items-center gap-2 rounded-xl px-3.5 py-2.5">
           <Search className="h-4 w-4 text-amber" />
           <input
             type="search"
@@ -213,10 +213,10 @@ export function IngredientsView({
             type="button"
             onClick={() => setSelectedCategory("all")}
             aria-pressed={selectedCategory === "all"}
-            className={`rounded-full border px-3 py-1 text-xs transition-colors ${
+            className={`rounded-full border px-3 py-1 text-xs transition-all duration-150 ${
               selectedCategory === "all"
-                ? "border-amber bg-amber/20 font-medium text-amber"
-                : "border-subtle bg-canvas/60 text-secondary hover:border-accent-border hover:text-primary"
+                ? "border-amber/70 bg-amber/[0.18] font-medium text-amber shadow-[0_0_16px_-6px_rgba(216,167,96,0.5)]"
+                : "border-white/[0.08] bg-white/[0.035] text-secondary hover:border-accent-border hover:text-primary"
             }`}
           >
             全部分类
@@ -230,10 +230,10 @@ export function IngredientsView({
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
                 aria-pressed={active}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-all duration-150 ${
                   active
-                    ? "border-amber bg-amber/20 font-medium text-amber"
-                    : "border-subtle bg-canvas/60 text-secondary hover:border-accent-border hover:text-primary"
+                    ? "border-amber/70 bg-amber/[0.18] font-medium text-amber shadow-[0_0_16px_-6px_rgba(216,167,96,0.5)]"
+                    : "border-white/[0.08] bg-white/[0.035] text-secondary hover:border-accent-border hover:text-primary"
                 }`}
               >
                 <span
@@ -250,7 +250,7 @@ export function IngredientsView({
       {/* Content */}
       {query.trim() || viewMode === "grid" ? (
         filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-subtle bg-surface px-4 py-14 text-center">
+          <div className="speakeasy-panel flex flex-col items-center justify-center rounded-2xl px-4 py-14 text-center">
             <p className="font-serif-zh text-base text-primary">未找到匹配的原料</p>
             <button
               type="button"
@@ -258,13 +258,13 @@ export function IngredientsView({
                 setQuery("");
                 setSelectedCategory("all");
               }}
-              className="mt-4 rounded-lg bg-amber px-4 py-2 text-xs font-semibold text-canvas hover:bg-amber-hover"
+              className="speakeasy-btn-primary mt-4 rounded-xl px-4 py-2 text-xs font-semibold"
             >
               重置筛选条件
             </button>
           </div>
         ) : (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((ing) => {
             const meta = CATEGORY_META[ing.category];
             const owned = checkInBar(ing.id);
@@ -272,12 +272,12 @@ export function IngredientsView({
             return (
               <div
                 key={ing.id}
-                className="flex flex-col justify-between gap-3 rounded-xl border border-subtle bg-surface p-4 transition-colors hover:border-accent-border"
+                className="speakeasy-tile flex flex-col justify-between gap-3 rounded-2xl p-4"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-medium"
+                      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-medium"
                       style={{
                         color: meta.color,
                         backgroundColor: meta.bg,
@@ -290,8 +290,8 @@ export function IngredientsView({
                       {ing.abv > 0 ? `${ing.abv}% ABV` : "无酒精"}
                     </span>
                   </div>
-                  <Link href={`/ingredients/${ing.id}`} className="mt-2 block">
-                    <h3 className="font-serif-zh text-base font-semibold text-primary hover:text-amber">
+                  <Link href={`/ingredients/${ing.id}`} className="mt-2.5 block">
+                    <h3 className="font-serif-zh text-base font-semibold text-primary transition-colors hover:text-amber">
                       {ing.name_zh}
                     </h3>
                     {ing.name_zh !== ing.name && (
@@ -302,7 +302,7 @@ export function IngredientsView({
                   </Link>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-subtle pt-2.5 text-xs">
+                <div className="flex items-center justify-between border-t border-white/[0.06] pt-2.5 text-xs">
                   <span className="tabular-nums text-muted">
                     关联 {usageCount} 款鸡尾酒
                   </span>
@@ -311,10 +311,10 @@ export function IngredientsView({
                     onClick={() => toggleBarIngredient(ing.id)}
                     aria-pressed={owned}
                     aria-label={`${ing.name_zh}：${owned ? "已在酒柜" : "加入酒柜"}`}
-                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] ${
+                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] transition-colors ${
                       owned
-                        ? "border-emerald/50 bg-emerald/20 text-[#9FE0BE]"
-                        : "border-subtle bg-canvas text-secondary hover:border-accent-border hover:text-amber"
+                        ? "border-emerald/50 bg-emerald/22 text-[#A4E8C4]"
+                        : "border-white/[0.09] bg-canvas/55 text-secondary hover:border-accent-border hover:text-amber"
                     }`}
                   >
                     {owned ? (

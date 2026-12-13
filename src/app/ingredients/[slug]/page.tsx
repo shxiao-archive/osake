@@ -68,20 +68,20 @@ export default async function IngredientDetailPage({ params }: Props) {
       {/* Breadcrumb */}
       <nav aria-label="面包屑" className="flex flex-wrap items-center gap-1.5 text-xs text-secondary">
         <BackButton fallbackHref="/ingredients" />
-        <ChevronRight className="h-3.5 w-3.5 text-muted" />
-        <Link href="/ingredients" className="hover:text-amber">
+        <ChevronRight className="h-3.5 w-3.5 text-muted/60" />
+        <Link href="/ingredients" className="transition-colors hover:text-amber">
           原料百科
         </Link>
         {lineage.map((node) => (
           <React.Fragment key={node.id}>
-            <ChevronRight className="h-3.5 w-3.5 text-muted" />
+            <ChevronRight className="h-3.5 w-3.5 text-muted/60" />
             <Link
               href={`/ingredients/${node.id}`}
               aria-current={node.id === ingredient.id ? "page" : undefined}
               className={
                 node.id === ingredient.id
                   ? "font-medium text-primary"
-                  : "hover:text-amber"
+                  : "transition-colors hover:text-amber"
               }
             >
               {node.name_zh}
@@ -91,7 +91,7 @@ export default async function IngredientDetailPage({ params }: Props) {
       </nav>
 
       {/* Main info card */}
-      <section className="rounded-2xl border border-subtle bg-surface p-6">
+      <section className="speakeasy-panel-warm rounded-2xl p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -105,7 +105,7 @@ export default async function IngredientDetailPage({ params }: Props) {
               >
                 {meta.label}
               </span>
-              <span className="tabular-nums rounded-full border border-subtle bg-canvas px-2.5 py-0.5 text-xs text-secondary">
+              <span className="tabular-nums rounded-full bg-white/[0.055] px-2.5 py-0.5 text-xs text-secondary">
                 {ingredient.abv > 0 ? `标准酒精度 ${ingredient.abv}% ABV` : "无酒精原料"}
               </span>
             </div>
@@ -139,7 +139,7 @@ export default async function IngredientDetailPage({ params }: Props) {
 
         {/* Sub-ingredients if any */}
         {children.length > 0 && (
-          <div className="mt-6 border-t border-subtle pt-4">
+          <div className="mt-6 border-t border-white/[0.07] pt-4">
             <div className="text-xs font-medium text-secondary">
               下级细分原料
             </div>
@@ -148,7 +148,7 @@ export default async function IngredientDetailPage({ params }: Props) {
                 <Link
                   key={child.id}
                   href={`/ingredients/${child.id}`}
-                  className="inline-flex items-baseline gap-1.5 rounded-full border border-subtle bg-canvas px-3 py-1.5 text-xs transition-colors hover:border-accent-border hover:text-amber"
+                  className="inline-flex items-baseline gap-1.5 rounded-full border border-white/[0.08] bg-canvas/55 px-3 py-1.5 text-xs transition-all duration-150 hover:border-accent-border hover:bg-amber/[0.1] hover:text-amber"
                 >
                   <span className="font-medium text-primary">
                     {child.name_zh}
@@ -169,7 +169,7 @@ export default async function IngredientDetailPage({ params }: Props) {
           使用「{ingredient.name_zh}」的鸡尾酒（{relatedEntries.length} 款）
         </h2>
         {relatedEntries.length === 0 ? (
-          <p className="rounded-xl border border-subtle bg-surface p-8 text-center text-sm text-secondary">
+          <p className="speakeasy-panel rounded-2xl p-8 text-center text-sm text-secondary">
             当前酒单暂未收录使用该原料的鸡尾酒。
           </p>
         ) : (

@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, ChevronRight, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { CocktailCard } from "@/components/CocktailCard";
 import { ExternalSearchSection } from "@/components/ExternalSearchSection";
 import { useCatalog } from "@/context/CatalogContext";
@@ -45,6 +45,8 @@ const POPULAR_TAGS = [
   "低度易饮",
 ];
 
+type CollapsibleGroupKey = "glasses" | "difficulties" | "tags";
+
 export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] }) {
   const searchParams = useSearchParams();
   const urlKey = searchParams.toString();
@@ -53,6 +55,14 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
   const [filters, setFilters] = useState<CocktailFilterState>(
     () => parseFilters(new URLSearchParams(urlKey)).filters
   );
+  const [openGroups, setOpenGroups] = useState<Record<CollapsibleGroupKey, boolean>>(() => {
+    const initial = parseFilters(new URLSearchParams(urlKey)).filters;
+    return {
+      glasses: initial.glasses.length > 0,
+      difficulties: initial.difficulties.length > 0,
+      tags: initial.tags.length > 0,
+    };
+  });
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   // Stable identity: FilterDrawer's focus/scroll effect must run once per open.
   const closeDrawer = useCallback(() => setMobileDrawerOpen(false), []);
@@ -66,6 +76,11 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
     if (urlKey !== currentUrlKey) return;
     const next = parseFilters(new URLSearchParams(urlKey)).filters;
     setFilters((prev) => (serializeFilters(prev) === serializeFilters(next) ? prev : next));
+    setOpenGroups((prev) => ({
+      glasses: prev.glasses || next.glasses.length > 0,
+      difficulties: prev.difficulties || next.difficulties.length > 0,
+      tags: prev.tags || next.tags.length > 0,
+    }));
   }, [urlKey]);
 
   // state -> URL (replace, so typing doesn't spam the history stack)
@@ -81,6 +96,10 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
     () => filterCocktails(cocktails, filters, bar),
     [cocktails, filters, bar]
   );
+
+  const toggleGroup = (key: CollapsibleGroupKey) => {
+    setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   const toggleArrayValue = <T extends string>(
     key:
@@ -183,11 +202,18 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
 
   const resetAll = () => setFilters(INITIAL_FILTERS);
 
+  const chipClass = (active: boolean) =>
+    `rounded-full border px-2.5 py-1 text-[11.5px] transition-all duration-150 ${
+      active
+        ? "border-amber/70 bg-amber/[0.18] font-medium text-amber shadow-[0_0_16px_-6px_rgba(216,167,96,0.5)]"
+        : "border-white/[0.07] bg-white/[0.035] text-secondary hover:border-accent-border hover:bg-white/[0.06] hover:text-primary"
+    }`;
+
   const filterPanelBody = (
     <div className="space-y-5 text-xs">
       {/* Search inside sidebar */}
-      <div className="flex items-center gap-2 rounded-lg border border-subtle bg-canvas px-2.5 py-2 focus-within:border-accent-border">
-        <Search className="h-3.5 w-3.5 shrink-0 text-muted" />
+      <div className="speakeasy-input flex items-center gap-2 rounded-xl px-3 py-2">
+        <Search className="h-3.5 w-3.5 shrink-0 text-amber/80" />
         <input
           type="search"
           aria-label="筛选酒名、别名或原料"
@@ -214,7 +240,7 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
       {/* My Bar toggle */}
       <div className="space-y-2">
         <div className="font-medium text-secondary">我的酒柜匹配</div>
-        <div className="grid grid-cols-3 gap-1 rounded-lg bg-canvas p-1">
+        <div className="grid grid-cols-3 gap-1 rounded-xl border border-white/[0.07] bg-canvas/65 p-1">
           {(
             [
               { id: "all", label: "全部" },
@@ -227,9 +253,9 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
               type="button"
               onClick={() => setFilters((p) => ({ ...p, barFilter: opt.id }))}
               aria-pressed={filters.barFilter === opt.id}
-              className={`rounded-md py-1.5 text-[11px] transition-colors ${
+              className={`rounded-lg py-1.5 text-[11px] transition-colors ${
                 filters.barFilter === opt.id
-                  ? "bg-amber font-semibold text-canvas"
+                  ? "bg-amber font-semibold text-canvas shadow-[0_0_14px_-4px_rgba(216,167,96,0.55)]"
                   : "text-secondary hover:text-primary"
               }`}
             >
@@ -258,11 +284,7 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
                 type="button"
                 onClick={() => toggleArrayValue("baseSpiritIds", sp.id)}
                 aria-pressed={active}
-                className={`rounded-full border px-2.5 py-1 text-[11.5px] transition-colors ${
-                  active
-                    ? "border-amber bg-amber/20 font-medium text-amber"
-                    : "border-subtle bg-canvas/60 text-secondary hover:border-accent-border hover:text-primary"
-                }`}
+                className={chipClass(active)}
               >
                 {sp.label}
               </button>
@@ -296,11 +318,11 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
                     key={tag.id}
                     type="button"
                     onClick={() => toggleArrayValue("flavorNotes", tag.id)}
-                aria-pressed={active}
-                    className={`rounded-full border px-2.5 py-1 text-[11px] transition-colors ${
+                    aria-pressed={active}
+                    className={`rounded-full border px-2.5 py-1 text-[11px] transition-all duration-150 ${
                       active
-                        ? "border-amber bg-amber/20 font-medium text-amber"
-                        : "border-subtle bg-canvas/60 text-secondary hover:border-accent-border hover:text-primary"
+                        ? "border-amber/70 bg-amber/[0.18] font-medium text-amber shadow-[0_0_16px_-6px_rgba(216,167,96,0.5)]"
+                        : "border-white/[0.07] bg-white/[0.035] text-secondary hover:border-accent-border hover:bg-white/[0.06] hover:text-primary"
                     }`}
                   >
                     {tag.label}
@@ -324,11 +346,7 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
                 type="button"
                 onClick={() => toggleArrayValue("methods", m)}
                 aria-pressed={active}
-                className={`rounded-full border px-2.5 py-1 text-[11.5px] transition-colors ${
-                  active
-                    ? "border-amber bg-amber/20 font-medium text-amber"
-                    : "border-subtle bg-canvas/60 text-secondary hover:border-accent-border hover:text-primary"
-                }`}
+                className={chipClass(active)}
               >
                 {METHOD_SHORT[m]}
               </button>
@@ -337,78 +355,139 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
         </div>
       </div>
 
-      {/* Glass */}
-      <div className="space-y-2">
-        <div className="font-medium text-secondary">酒杯类型</div>
-        <div className="flex flex-wrap gap-1.5">
-          {ALL_GLASSES.map((g) => {
-            const active = filters.glasses.includes(g);
-            return (
-              <button
-                key={g}
-                type="button"
-                onClick={() => toggleArrayValue("glasses", g)}
-                aria-pressed={active}
-                className={`rounded-full border px-2.5 py-1 text-[11.5px] transition-colors ${
-                  active
-                    ? "border-amber bg-amber/20 font-medium text-amber"
-                    : "border-subtle bg-canvas/60 text-secondary hover:border-accent-border hover:text-primary"
-                }`}
-              >
-                {GLASS_LABELS[g]}
-              </button>
-            );
-          })}
+      {/* Lower-frequency collapsible filter groups */}
+      <div className="space-y-2 border-t border-white/[0.07] pt-3.5">
+        {/* Glass */}
+        <div className="rounded-xl border border-white/[0.06] bg-canvas/35">
+          <button
+            type="button"
+            onClick={() => toggleGroup("glasses")}
+            aria-expanded={openGroups.glasses}
+            aria-controls="filter-group-glasses"
+            className="flex w-full items-center justify-between px-3 py-2 text-xs font-medium text-secondary transition-colors hover:text-primary"
+          >
+            <span className="flex items-center gap-1.5">
+              {openGroups.glasses ? (
+                <ChevronDown className="h-3.5 w-3.5 text-muted" />
+              ) : (
+                <ChevronRight className="h-3.5 w-3.5 text-muted" />
+              )}
+              <span>酒杯类型</span>
+            </span>
+            {filters.glasses.length > 0 && (
+              <span className="tabular-nums rounded-full bg-amber/20 px-1.5 py-0.5 text-[10px] text-amber">
+                {filters.glasses.length}
+              </span>
+            )}
+          </button>
+          {openGroups.glasses && (
+            <div id="filter-group-glasses" className="flex flex-wrap gap-1.5 border-t border-white/[0.06] p-2.5">
+              {ALL_GLASSES.map((g) => {
+                const active = filters.glasses.includes(g);
+                return (
+                  <button
+                    key={g}
+                    type="button"
+                    onClick={() => toggleArrayValue("glasses", g)}
+                    aria-pressed={active}
+                    className={chipClass(active)}
+                  >
+                    {GLASS_LABELS[g]}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
-      </div>
 
-      {/* Difficulty */}
-      <div className="space-y-2">
-        <div className="font-medium text-secondary">制作难度</div>
-        <div className="flex flex-wrap gap-1.5">
-          {ALL_DIFFICULTIES.map((d) => {
-            const active = filters.difficulties.includes(d);
-            return (
-              <button
-                key={d}
-                type="button"
-                onClick={() => toggleArrayValue("difficulties", d)}
-                aria-pressed={active}
-                className={`rounded-full border px-2.5 py-1 text-[11.5px] transition-colors ${
-                  active
-                    ? "border-amber bg-amber/20 font-medium text-amber"
-                    : "border-subtle bg-canvas/60 text-secondary hover:border-accent-border hover:text-primary"
-                }`}
-              >
-                {DIFFICULTY_LABELS[d]}
-              </button>
-            );
-          })}
+        {/* Difficulty */}
+        <div className="rounded-xl border border-white/[0.06] bg-canvas/35">
+          <button
+            type="button"
+            onClick={() => toggleGroup("difficulties")}
+            aria-expanded={openGroups.difficulties}
+            aria-controls="filter-group-difficulties"
+            className="flex w-full items-center justify-between px-3 py-2 text-xs font-medium text-secondary transition-colors hover:text-primary"
+          >
+            <span className="flex items-center gap-1.5">
+              {openGroups.difficulties ? (
+                <ChevronDown className="h-3.5 w-3.5 text-muted" />
+              ) : (
+                <ChevronRight className="h-3.5 w-3.5 text-muted" />
+              )}
+              <span>制作难度</span>
+            </span>
+            {filters.difficulties.length > 0 && (
+              <span className="tabular-nums rounded-full bg-amber/20 px-1.5 py-0.5 text-[10px] text-amber">
+                {filters.difficulties.length}
+              </span>
+            )}
+          </button>
+          {openGroups.difficulties && (
+            <div id="filter-group-difficulties" className="flex flex-wrap gap-1.5 border-t border-white/[0.06] p-2.5">
+              {ALL_DIFFICULTIES.map((d) => {
+                const active = filters.difficulties.includes(d);
+                return (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => toggleArrayValue("difficulties", d)}
+                    aria-pressed={active}
+                    className={chipClass(active)}
+                  >
+                    {DIFFICULTY_LABELS[d]}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
-      </div>
 
-      {/* Tags */}
-      <div className="space-y-2">
-        <div className="font-medium text-secondary">场景与风格标签</div>
-        <div className="flex flex-wrap gap-1.5">
-          {POPULAR_TAGS.map((tag) => {
-            const active = filters.tags.includes(tag);
-            return (
-              <button
-                key={tag}
-                type="button"
-                onClick={() => toggleArrayValue("tags", tag)}
-                aria-pressed={active}
-                className={`rounded-full border px-2.5 py-1 text-[11px] transition-colors ${
-                  active
-                    ? "border-amber bg-amber/20 font-medium text-amber"
-                    : "border-subtle bg-canvas/60 text-secondary hover:border-accent-border hover:text-primary"
-                }`}
-              >
-                {tag}
-              </button>
-            );
-          })}
+        {/* Tags */}
+        <div className="rounded-xl border border-white/[0.06] bg-canvas/35">
+          <button
+            type="button"
+            onClick={() => toggleGroup("tags")}
+            aria-expanded={openGroups.tags}
+            aria-controls="filter-group-tags"
+            className="flex w-full items-center justify-between px-3 py-2 text-xs font-medium text-secondary transition-colors hover:text-primary"
+          >
+            <span className="flex items-center gap-1.5">
+              {openGroups.tags ? (
+                <ChevronDown className="h-3.5 w-3.5 text-muted" />
+              ) : (
+                <ChevronRight className="h-3.5 w-3.5 text-muted" />
+              )}
+              <span>场景与风格标签</span>
+            </span>
+            {filters.tags.length > 0 && (
+              <span className="tabular-nums rounded-full bg-amber/20 px-1.5 py-0.5 text-[10px] text-amber">
+                {filters.tags.length}
+              </span>
+            )}
+          </button>
+          {openGroups.tags && (
+            <div id="filter-group-tags" className="flex flex-wrap gap-1.5 border-t border-white/[0.06] p-2.5">
+              {POPULAR_TAGS.map((tag) => {
+                const active = filters.tags.includes(tag);
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => toggleArrayValue("tags", tag)}
+                    aria-pressed={active}
+                    className={`rounded-full border px-2.5 py-1 text-[11px] transition-all duration-150 ${
+                      active
+                        ? "border-amber/70 bg-amber/[0.18] font-medium text-amber shadow-[0_0_16px_-6px_rgba(216,167,96,0.5)]"
+                        : "border-white/[0.07] bg-white/[0.035] text-secondary hover:border-accent-border hover:bg-white/[0.06] hover:text-primary"
+                    }`}
+                  >
+                    {tag}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -418,8 +497,8 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
         {/* Desktop persistent left filter sidebar */}
-        <aside className="hidden w-[280px] shrink-0 rounded-2xl border border-subtle bg-surface p-4 lg:sticky lg:top-20 lg:block lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
-          <div className="mb-4 flex items-center justify-between border-b border-subtle pb-3">
+        <aside className="speakeasy-panel hidden w-[280px] shrink-0 rounded-2xl p-4 lg:sticky lg:top-20 lg:block lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+          <div className="mb-4 flex items-center justify-between border-b border-white/[0.07] pb-3">
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="h-4 w-4 text-amber" />
               <span className="font-serif-zh text-sm font-semibold text-primary">
@@ -446,7 +525,7 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
         {/* Main right column */}
         <div className="min-w-0 flex-1 space-y-4">
           {/* Header + Mobile filter trigger + Sort */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-subtle bg-surface px-4 py-3">
+          <div className="speakeasy-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3.5">
             <div>
               <h1 className="font-serif-zh text-lg font-semibold text-primary">
                 酒单探索
@@ -466,7 +545,7 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
                 onClick={() => setMobileDrawerOpen(true)}
                 aria-expanded={mobileDrawerOpen}
                 aria-controls="filter-drawer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-subtle bg-canvas px-3 py-1.5 text-xs text-primary lg:hidden"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-canvas/65 px-3 py-1.5 text-xs text-primary transition-colors hover:border-accent-border lg:hidden"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5 text-amber" />
                 筛选
@@ -486,10 +565,14 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
                   }))
                 }
                 aria-label="排序方式"
-                className="rounded-lg border border-subtle bg-canvas px-3 py-1.5 text-xs text-primary focus:border-accent-border focus:outline-none"
+                className="rounded-lg border border-white/[0.09] bg-canvas/70 px-3 py-1.5 text-xs text-primary transition-colors hover:border-accent-border focus:border-accent-border focus:outline-none"
               >
-                <option value="recommended">默认精选排序</option>
-                <option value="name">中文名称排序</option>
+                <option value="recommended" className="bg-surface text-primary">
+                  默认精选排序
+                </option>
+                <option value="name" className="bg-surface text-primary">
+                  中文名称排序
+                </option>
               </select>
             </div>
           </div>
@@ -503,7 +586,7 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
                   type="button"
                   onClick={chip.onRemove}
                   aria-label={`移除筛选 ${chip.label}`}
-                  className="inline-flex items-center gap-1 rounded-full border border-accent-border bg-amber/12 px-2.5 py-1 text-[11px] text-amber transition-colors hover:bg-amber/22"
+                  className="inline-flex items-center gap-1 rounded-full border border-accent-border bg-amber/[0.14] px-2.5 py-1 text-[11px] text-amber backdrop-blur-md transition-colors hover:bg-amber/[0.24]"
                 >
                   <span>{chip.label}</span>
                   <X className="h-3 w-3" aria-hidden />
@@ -525,18 +608,18 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
           {filters.barFilter !== "all" && !hydrated ? (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
               {Array.from({ length: 6 }, (_, i) => (
-                <div key={i} className="h-72 animate-pulse rounded-xl border border-subtle bg-surface" />
+                <div key={i} className="speakeasy-panel h-72 animate-pulse rounded-2xl" />
               ))}
             </div>
           ) : results.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-subtle bg-surface px-4 py-14 text-center">
+            <div className="speakeasy-panel flex flex-col items-center justify-center rounded-2xl px-4 py-14 text-center">
               <p className="font-serif-zh text-base text-primary">
                 未找到匹配的鸡尾酒
               </p>
               <button
                 type="button"
                 onClick={resetAll}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-amber px-4 py-2 text-xs font-semibold text-canvas hover:bg-amber-hover"
+                className="speakeasy-btn-primary mt-4 inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 重置所有筛选
@@ -558,11 +641,11 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
                 ))}
               </div>
               {visibleCount < results.length && (
-                <div className="flex justify-center pt-2">
+                <div className="flex justify-center pt-3">
                   <button
                     type="button"
                     onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
-                    className="rounded-xl border border-subtle bg-surface px-6 py-2.5 text-xs text-primary transition-colors hover:border-accent-border hover:text-amber"
+                    className="rounded-xl border border-white/[0.1] bg-surface/65 px-6 py-2.5 text-xs text-primary backdrop-blur-md transition-all duration-200 hover:border-accent-border hover:bg-amber/[0.1] hover:text-amber hover:shadow-[0_0_20px_-8px_rgba(216,167,96,0.4)]"
                   >
                     加载更多（已显示 {visibleCount} / {results.length}）
                   </button>
@@ -576,37 +659,37 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
       {/* Mobile bottom 80vh filter drawer */}
       {mobileDrawerOpen && (
         <FilterDrawer onClose={closeDrawer}>
-            <div className="flex items-center justify-between border-b border-subtle px-4 py-3">
-              <h2 id="filter-drawer-title" className="font-serif-zh text-sm font-semibold text-primary">
-                多维筛选（{results.length} 款）
-              </h2>
-              <button
-                type="button"
-                onClick={() => setMobileDrawerOpen(false)}
-                aria-label="关闭筛选"
-                data-autofocus
-                className="rounded-lg p-1 text-secondary hover:text-primary"
-              >
-                <X className="h-4.5 w-4.5" />
-              </button>
-            </div>
-            <div className="flex-1 overflow-y-auto p-4">{filterPanelBody}</div>
-            <div className="flex items-center gap-2 border-t border-subtle bg-canvas/80 p-3">
-              <button
-                type="button"
-                onClick={resetAll}
-                className="rounded-xl border border-subtle px-4 py-2.5 text-xs text-secondary"
-              >
-                重置
-              </button>
-              <button
-                type="button"
-                onClick={() => setMobileDrawerOpen(false)}
-                className="flex-1 rounded-xl bg-amber py-2.5 text-xs font-semibold text-canvas"
-              >
-                查看 {results.length} 款结果
-              </button>
-            </div>
+          <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3.5">
+            <h2 id="filter-drawer-title" className="font-serif-zh text-sm font-semibold text-primary">
+              多维筛选（{results.length} 款）
+            </h2>
+            <button
+              type="button"
+              onClick={() => setMobileDrawerOpen(false)}
+              aria-label="关闭筛选"
+              data-autofocus
+              className="rounded-lg p-1 text-secondary hover:bg-white/[0.06] hover:text-primary"
+            >
+              <X className="h-4.5 w-4.5" />
+            </button>
+          </div>
+          <div className="flex-1 overflow-y-auto p-4">{filterPanelBody}</div>
+          <div className="flex items-center gap-2 border-t border-white/[0.08] bg-canvas/80 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+            <button
+              type="button"
+              onClick={resetAll}
+              className="rounded-xl border border-white/[0.09] px-4 py-2.5 text-xs text-secondary hover:text-primary"
+            >
+              重置
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileDrawerOpen(false)}
+              className="speakeasy-btn-primary flex-1 rounded-xl py-2.5 text-xs font-semibold"
+            >
+              查看 {results.length} 款结果
+            </button>
+          </div>
         </FilterDrawer>
       )}
     </div>
@@ -635,7 +718,7 @@ function FilterDrawer({ onClose, children }: { onClose: () => void; children: Re
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col justify-end bg-black/75 backdrop-blur-sm lg:hidden"
+      className="fixed inset-0 z-50 flex flex-col justify-end bg-black/75 backdrop-blur-md lg:hidden"
       onClick={onClose}
     >
       <div
@@ -644,7 +727,7 @@ function FilterDrawer({ onClose, children }: { onClose: () => void; children: Re
         role="dialog"
         aria-modal="true"
         aria-labelledby="filter-drawer-title"
-        className="flex h-[82vh] flex-col rounded-t-2xl border-t border-accent-border bg-surface"
+        className="speakeasy-modal flex h-[82vh] flex-col rounded-t-2xl border-b-0"
         onClick={(e) => e.stopPropagation()}
       >
         {children}
