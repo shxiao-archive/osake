@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import Link from "next/link";
 import { Check, GitBranch, LayoutGrid, Plus, Search, X } from "lucide-react";
 import { useUserState } from "@/context/UserStateContext";
 import { CATEGORY_META, CATEGORY_ORDER } from "@/lib/constants";
+import { useHistoryState } from "@/lib/history-state";
 import type { Ingredient, IngredientCategory } from "@/types/cocktail";
 
 interface TreeProps {
@@ -117,11 +118,11 @@ export function IngredientsView({
     return map;
   }, [ingredients]);
   const { hydrated, isInBar, toggleBarIngredient } = useUserState();
-  const [query, setQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<
+  const [query, setQuery] = useHistoryState("query", "");
+  const [selectedCategory, setSelectedCategory] = useHistoryState<
     IngredientCategory | "all"
-  >("all");
-  const [viewMode, setViewMode] = useState<"tree" | "grid">("tree");
+  >("category", "all");
+  const [viewMode, setViewMode] = useHistoryState<"tree" | "grid">("viewMode", "tree");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

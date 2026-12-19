@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import Link from "next/link";
 import { CheckCircle2, Heart, NotebookPen, Star } from "lucide-react";
 import { BackupControls } from "@/components/BackupControls";
 import { CocktailCard } from "@/components/CocktailCard";
 import { useCatalog } from "@/context/CatalogContext";
 import { useUserState } from "@/context/UserStateContext";
+import { useHistoryState } from "@/lib/history-state";
 import { evaluateCocktailMatch } from "@/lib/matching";
 import type { CocktailJournalEntry, CocktailSummary } from "@/types/cocktail";
 
@@ -20,9 +21,9 @@ function formatDateShort(iso?: string): string {
 export function FavoritesView({ cocktails }: { cocktails: CocktailSummary[] }) {
   const { state, hydrated } = useUserState();
   const { bar, hasBar } = useCatalog();
-  const [activeTab, setActiveTab] = useState<"favorites" | "journal">("favorites");
-  const [journalFilter, setJournalFilter] = useState<"all" | "made" | "noted">("all");
-  const [onlyMakeable, setOnlyMakeable] = useState(false);
+  const [activeTab, setActiveTab] = useHistoryState<"favorites" | "journal">("tab", "favorites");
+  const [journalFilter, setJournalFilter] = useHistoryState<"all" | "made" | "noted">("journalFilter", "all");
+  const [onlyMakeable, setOnlyMakeable] = useHistoryState("onlyMakeable", false);
   const cocktailIds = useMemo(() => cocktails.map((c) => c.id), [cocktails]);
   const cocktailMap = useMemo(
     () => new Map(cocktails.map((c) => [c.id, c])),

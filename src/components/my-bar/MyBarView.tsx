@@ -22,6 +22,7 @@ import { RandomPickerModal } from "@/components/RandomPickerModal";
 import { useCatalog } from "@/context/CatalogContext";
 import { useUserState } from "@/context/UserStateContext";
 import { decodeBarSyncPayload, type DecodedBarSync } from "@/lib/bar-sync";
+import { useHistoryState } from "@/lib/history-state";
 import {
   CATEGORY_META,
   CATEGORY_ORDER,
@@ -140,11 +141,12 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
     mixer: false,
     pantry: false,
   });
-  const [resultTab, setResultTab] = useState<"makeable" | "miss1" | "miss2">(
+  const [resultTab, setResultTab] = useHistoryState<"makeable" | "miss1" | "miss2">(
+    "resultTab",
     "makeable"
   );
-  const [mobilePane, setMobilePane] = useState<"picker" | "results">("picker");
-  const [expandedRecId, setExpandedRecId] = useState<string | null>(null);
+  const [mobilePane, setMobilePane] = useHistoryState<"picker" | "results">("mobilePane", "picker");
+  const [expandedRecId, setExpandedRecId] = useHistoryState<string | null>("expandedRec", null);
   const [syncOpen, setSyncOpen] = useState(false);
   const [incomingSync, setIncomingSync] = useState<DecodedBarSync | null>(null);
   const [randomOpen, setRandomOpen] = useState(false);

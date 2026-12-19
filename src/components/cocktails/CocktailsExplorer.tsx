@@ -17,6 +17,7 @@ import {
   QUICK_BASE_SPIRITS,
 } from "@/lib/constants";
 import { INITIAL_FILTERS, parseFilters, serializeFilters } from "@/lib/filters";
+import { useHistoryState, VIEW_STATE_KEY } from "@/lib/history-state";
 import { filterCocktails } from "@/lib/matching";
 import type {
   CocktailFilterState,
@@ -66,8 +67,10 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   // Stable identity: FilterDrawer's focus/scroll effect must run once per open.
   const closeDrawer = useCallback(() => setMobileDrawerOpen(false), []);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const filterKey = serializeFilters(filters);
+  // Page size belongs to one filter set: a new filter set starts again at PAGE_SIZE.
+  const [paging, setPaging] = useHistoryState("paging", { filterKey, count: PAGE_SIZE });
+  const visibleCount = paging.filterKey === filterKey ? paging.count : PAGE_SIZE;
 
   // URL -> state (back/forward, links to /cocktails?…). Ignore stale keys from our own
   // replaceState calls: by then window.location already holds a newer query.
@@ -87,10 +90,13 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
   useEffect(() => {
     const currentUrlKey = new URLSearchParams(window.location.search).toString();
     if (filterKey === currentUrlKey) return;
-    window.history.replaceState(null, "", filterKey ? `?${filterKey}` : window.location.pathname);
+    // Carry our view state over: Next.js only copies its own keys into the replaced entry.
+    window.history.replaceState(
+      { [VIEW_STATE_KEY]: window.history.state?.[VIEW_STATE_KEY] },
+      "",
+      filterKey ? `?${filterKey}` : window.location.pathname
+    );
   }, [filterKey]);
-
-  useEffect(() => setVisibleCount(PAGE_SIZE), [filterKey]);
 
   const results = useMemo(
     () => filterCocktails(cocktails, filters, bar),
@@ -644,7 +650,7 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
                 <div className="flex justify-center pt-3">
                   <button
                     type="button"
-                    onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+                    onClick={() => setPaging({ filterKey, count: visibleCount + PAGE_SIZE })}
                     className="rounded-xl border border-white/[0.1] bg-surface/65 px-6 py-2.5 text-xs text-primary backdrop-blur-md transition-all duration-200 hover:border-accent-border hover:bg-amber/[0.1] hover:text-amber hover:shadow-[0_0_20px_-8px_rgba(216,167,96,0.4)]"
                   >
                     加载更多（已显示 {visibleCount} / {results.length}）
