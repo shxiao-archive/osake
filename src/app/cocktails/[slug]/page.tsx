@@ -124,7 +124,7 @@ export default async function CocktailDetailPage({ params }: Props) {
         </div>
 
         {/* Hero: Photo + Overview */}
-        <section className="grid gap-6 md:grid-cols-12 md:items-start">
+        <section className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start">
           <div className="space-y-2 md:col-span-5">
             <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/[0.1] bg-surface shadow-[0_24px_56px_-18px_rgba(0,0,0,0.88),0_0_44px_-18px_rgba(216,167,96,0.2)]">
               <img

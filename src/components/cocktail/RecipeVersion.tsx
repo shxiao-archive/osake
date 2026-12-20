@@ -284,7 +284,7 @@ export function RecipePanel() {
       </div>
 
       {/* Ingredients & Steps two columns */}
-      <div className="mt-6 grid gap-8 md:grid-cols-12">
+      <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-12">
         <div className="space-y-3 md:col-span-5">
           <div className="flex items-center justify-between">
             <h2 className="font-serif-zh text-base font-semibold text-primary">配料清单</h2>
@@ -378,7 +378,7 @@ export function RecipePanel() {
             ))}
           </ol>
 
-          <div className="grid gap-3 rounded-xl border border-white/[0.07] bg-canvas/45 p-4 text-xs sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 rounded-xl border border-white/[0.07] bg-canvas/45 p-4 text-xs sm:grid-cols-2">
             <div>
               <span className="text-muted">装饰物</span>
               <p className="mt-1 text-sm text-primary">{recipe.garnish_zh}</p>

@@ -207,7 +207,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                             className="h-10 w-10 shrink-0 rounded-lg object-cover ring-1 ring-white/[0.08]"
                           />
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-baseline gap-2">
+                            <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
                               <span className="font-serif-zh truncate text-sm font-medium text-primary">
                                 {c.name_zh}
                               </span>
@@ -258,7 +258,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                               className="h-2.5 w-2.5 shrink-0 rounded-full"
                               style={{ backgroundColor: meta?.color }}
                             />
-                            <div className="flex min-w-0 items-baseline gap-2">
+                            <div className="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-2">
                               <span className="truncate text-sm text-primary">
                                 {ing.name_zh}
                               </span>

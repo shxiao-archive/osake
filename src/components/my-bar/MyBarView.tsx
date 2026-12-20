@@ -79,7 +79,7 @@ function IngredientTreeRow({
             className="h-1.5 w-1.5 shrink-0 rounded-full"
             style={{ backgroundColor: meta.color }}
           />
-          <span className="truncate font-medium">{ingredient.name_zh}</span>
+          <span className="font-medium">{ingredient.name_zh}</span>
           {ingredient.name_zh !== ingredient.name && (
             <span className="font-serif-en hidden truncate text-[11px] italic text-muted sm:inline">
               {ingredient.name}
@@ -272,7 +272,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
       </div>
 
       {/* Main dual-column layout */}
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left: Ingredient Picker (38% -> 5 cols) */}
         <section
           className={`speakeasy-panel space-y-4 rounded-2xl p-4 lg:sticky lg:top-20 lg:col-span-5 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto ${
@@ -506,7 +506,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                       key={rec.ingredient.id}
                       className="rounded-xl border border-white/[0.07] bg-canvas/50 px-3.5 py-2.5 transition-colors hover:border-accent-border/60"
                     >
-                      <div className="flex items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                         <button
                           type="button"
                           onClick={() =>
@@ -515,13 +515,13 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                             )
                           }
                           aria-expanded={expanded}
-                          className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                          className="flex min-w-0 flex-1 basis-full items-center gap-2 text-left sm:basis-0"
                         >
                           <span
                             className="h-2 w-2 shrink-0 rounded-full"
                             style={{ backgroundColor: meta.color }}
                           />
-                          <span className="truncate text-sm font-medium text-primary">
+                          <span className="text-sm font-medium text-primary">
                             {rec.ingredient.name_zh}
                           </span>
                           <span className="tabular-nums shrink-0 rounded-full bg-amber/20 px-2 py-0.5 text-[11px] font-medium text-amber">
@@ -529,7 +529,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                           </span>
                         </button>
 
-                        <div className="flex shrink-0 items-center gap-1.5">
+                        <div className="ml-auto flex shrink-0 items-center gap-1.5">
                           <Link
                             href={`/ingredients/${rec.ingredient.id}`}
                             aria-label={`查看${rec.ingredient.name_zh}原料详情`}

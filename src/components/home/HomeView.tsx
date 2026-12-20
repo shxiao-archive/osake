@@ -79,7 +79,7 @@ export function HomeView({
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
       {/* Compact top utility strip */}
-      <section className="grid gap-4 lg:grid-cols-12">
+      <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Left: Compact Search & Positioning */}
         <div className="speakeasy-panel relative flex flex-col justify-between gap-4 overflow-hidden rounded-2xl p-5 sm:p-6 lg:col-span-7">
           <div

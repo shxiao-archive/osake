@@ -122,7 +122,7 @@ export function CocktailCard({
           href={detailHref}
           className="block after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
         >
-          <h3 className="font-serif-zh truncate text-[16.5px] font-semibold text-primary transition-colors duration-200 group-hover:text-amber">
+          <h3 className="font-serif-zh line-clamp-2 text-[16.5px] font-semibold text-primary transition-colors duration-200 group-hover:text-amber">
             {cocktail.name_zh}
           </h3>
           {cocktail.name_zh !== cocktail.name && (
