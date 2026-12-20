@@ -130,8 +130,8 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
     return map;
   }, [ingredients]);
 
-  const [ingQuery, setIngQuery] = useState("");
-  const [expandedCats, setExpandedCats] = useState<Record<string, boolean>>({
+  const [ingQuery, setIngQuery] = useHistoryState("ingQuery", "");
+  const [expandedCats, setExpandedCats] = useHistoryState<Record<string, boolean>>("expandedCats", {
     "base-spirit": true,
     liqueur: true,
     "fortified-wine": true,
@@ -430,7 +430,7 @@ export function MyBarView({ cocktails }: { cocktails: CocktailSummary[] }) {
                     <button
                       type="button"
                       onClick={() =>
-                        setExpandedCats((p) => ({ ...p, [cat]: !p[cat] }))
+                        setExpandedCats({ ...expandedCats, [cat]: !expandedCats[cat] })
                       }
                       aria-expanded={isOpen}
                       aria-controls={`bar-cat-${cat}`}

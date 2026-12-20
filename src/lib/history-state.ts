@@ -21,11 +21,15 @@ export function useHistoryState<T>(key: string, initial: T): [T, (next: T) => vo
     (next: T) => {
       setValue(next);
       const state = window.history.state ?? {};
-      // No URL argument: Next.js passes this straight through without a router update.
-      window.history.replaceState(
-        { ...state, [VIEW_STATE_KEY]: { ...state[VIEW_STATE_KEY], [key]: next } },
-        ""
-      );
+      try {
+        // No URL argument: Next.js passes this straight through without a router update.
+        window.history.replaceState(
+          { ...state, [VIEW_STATE_KEY]: { ...state[VIEW_STATE_KEY], [key]: next } },
+          ""
+        );
+      } catch {
+        // Safari throws past ~100 history calls per 10s (fast typing); the screen is still right.
+      }
     },
     [key]
   );

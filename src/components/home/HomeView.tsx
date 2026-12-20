@@ -9,6 +9,7 @@ import { RandomPickerModal } from "@/components/RandomPickerModal";
 import { useCatalog } from "@/context/CatalogContext";
 import { useUserState } from "@/context/UserStateContext";
 import { fetchCocktailSummaries, getCachedCocktailSummaries } from "@/lib/client-catalog";
+import { useHistoryState } from "@/lib/history-state";
 import { QUICK_BASE_SPIRITS } from "@/lib/constants";
 import { evaluateCocktailMatch } from "@/lib/matching";
 import type { CocktailSummary } from "@/types/cocktail";
@@ -34,7 +35,7 @@ export function HomeView({
   featuredCocktails: CocktailSummary[];
 }) {
   const router = useRouter();
-  const [searchText, setSearchText] = useState("");
+  const [searchText, setSearchText] = useHistoryState("search", "");
   const [randomOpen, setRandomOpen] = useState(false);
   const [allCocktails, setAllCocktails] = useState<CocktailSummary[] | null>(
     () => getCachedCocktailSummaries()

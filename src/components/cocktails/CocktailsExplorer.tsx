@@ -56,14 +56,14 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
   const [filters, setFilters] = useState<CocktailFilterState>(
     () => parseFilters(new URLSearchParams(urlKey)).filters
   );
-  const [openGroups, setOpenGroups] = useState<Record<CollapsibleGroupKey, boolean>>(() => {
-    const initial = parseFilters(new URLSearchParams(urlKey)).filters;
-    return {
-      glasses: initial.glasses.length > 0,
-      difficulties: initial.difficulties.length > 0,
-      tags: initial.tags.length > 0,
-    };
-  });
+  const [openGroups, setOpenGroups] = useHistoryState<Record<CollapsibleGroupKey, boolean>>(
+    "openGroups",
+    {
+      glasses: filters.glasses.length > 0,
+      difficulties: filters.difficulties.length > 0,
+      tags: filters.tags.length > 0,
+    }
+  );
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   // Stable identity: FilterDrawer's focus/scroll effect must run once per open.
   const closeDrawer = useCallback(() => setMobileDrawerOpen(false), []);
@@ -78,12 +78,15 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
     const currentUrlKey = new URLSearchParams(window.location.search).toString();
     if (urlKey !== currentUrlKey) return;
     const next = parseFilters(new URLSearchParams(urlKey)).filters;
-    setFilters((prev) => (serializeFilters(prev) === serializeFilters(next) ? prev : next));
-    setOpenGroups((prev) => ({
-      glasses: prev.glasses || next.glasses.length > 0,
-      difficulties: prev.difficulties || next.difficulties.length > 0,
-      tags: prev.tags || next.tags.length > 0,
-    }));
+    // Unchanged on mount (state came from this URL): leave groups the user closed alone.
+    if (serializeFilters(next) === filterKey) return;
+    setFilters(next);
+    setOpenGroups({
+      glasses: openGroups.glasses || next.glasses.length > 0,
+      difficulties: openGroups.difficulties || next.difficulties.length > 0,
+      tags: openGroups.tags || next.tags.length > 0,
+    });
+    // Runs only when the URL changes; filterKey/openGroups are read from that render.
   }, [urlKey]);
 
   // state -> URL (replace, so typing doesn't spam the history stack)
@@ -104,7 +107,7 @@ export function CocktailsExplorer({ cocktails }: { cocktails: CocktailSummary[] 
   );
 
   const toggleGroup = (key: CollapsibleGroupKey) => {
-    setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+    setOpenGroups({ ...openGroups, [key]: !openGroups[key] });
   };
 
   const toggleArrayValue = <T extends string>(

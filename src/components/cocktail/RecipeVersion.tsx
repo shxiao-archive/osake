@@ -17,6 +17,7 @@ import { MAX_JOURNAL_NOTE_LENGTH, useUserState } from "@/context/UserStateContex
 import { useCatalog } from "@/context/CatalogContext";
 import { GLASS_LABELS, ICE_LABELS, METHOD_LABELS } from "@/lib/constants";
 import { formatAmount } from "@/lib/format";
+import { useHistoryState, VIEW_STATE_KEY } from "@/lib/history-state";
 import { evaluateRecipeMatch, getDefaultRecipe } from "@/lib/matching";
 import type { Cocktail, Recipe, RecipeIngredient } from "@/types/cocktail";
 
@@ -30,7 +31,7 @@ const RecipeVersionContext = createContext<{
   recipe: Recipe;
   setRecipeId: (id: string) => void;
   servings: number;
-  setServings: React.Dispatch<React.SetStateAction<number>>;
+  setServings: (servings: number) => void;
 } | null>(null);
 
 function useRecipeVersion() {
@@ -47,20 +48,23 @@ export function RecipeVersionProvider({
   cocktail: DetailCocktail;
   children: React.ReactNode;
 }) {
-  const [recipeId, setRecipeId] = useState(() => getDefaultRecipe(cocktail).id);
-  const [servings, setServings] = useState(1);
+  const [recipeId, setRecipeId] = useHistoryState("recipe", getDefaultRecipe(cocktail).id);
+  const [servings, setServings] = useHistoryState("servings", 1);
 
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("recipe");
+    // The version saved on this history entry beats ?recipe= (back already restored it; reload has not).
+    const requested =
+      window.history.state?.[VIEW_STATE_KEY]?.recipe ??
+      new URLSearchParams(window.location.search).get("recipe");
     if (requested && cocktail.recipes.some((r) => r.id === requested)) {
       setRecipeId(requested);
     }
-  }, [cocktail.id, cocktail.recipes]);
+  }, [cocktail.id, cocktail.recipes, setRecipeId]);
 
   const recipe = cocktail.recipes.find((r) => r.id === recipeId) ?? getDefaultRecipe(cocktail);
   const value = useMemo(
     () => ({ cocktail, recipe, setRecipeId, servings, setServings }),
-    [cocktail, recipe, servings]
+    [cocktail, recipe, setRecipeId, servings, setServings]
   );
   return <RecipeVersionContext.Provider value={value}>{children}</RecipeVersionContext.Provider>;
 }
@@ -179,7 +183,7 @@ export function RecipePanel() {
   const { ingredientMap, bar, hasBar } = useCatalog();
 
   const adjustServings = (delta: number) => {
-    setServings((prev) => Math.min(MAX_SERVINGS, Math.max(1, prev + delta)));
+    setServings(Math.min(MAX_SERVINGS, Math.max(1, servings + delta)));
   };
 
   return (
